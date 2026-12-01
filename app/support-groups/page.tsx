@@ -176,8 +176,8 @@ export default function SupportGroupsPage() {
             <a href="https://sobarrco.com" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-slate-950 px-5 py-3 font-bold text-white transition hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-950">
               Visit SoBar website <ExternalLink aria-hidden="true" size={16} />
             </a>
-            <a href="/sobar-november-2026.pdf" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-slate-950 px-5 py-3 font-bold text-slate-950 transition hover:bg-white/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-950">
-              View November 2026 calendar (PDF) <ExternalLink aria-hidden="true" size={16} />
+            <a href="/sobar-december-2026.pdf" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-slate-950 px-5 py-3 font-bold text-slate-950 transition hover:bg-white/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-950">
+              View December 2026 calendar (PDF) <ExternalLink aria-hidden="true" size={16} />
             </a>
           </div>
         </section>
