@@ -622,6 +622,7 @@ export default function Home() {
   const activeCategory = selectedCategory ?? categoryFromUrl;
   const [showSecondChanceModal, setShowSecondChanceModal] = useState(false);
   const [showMCDCLocations, setShowMCDCLocations] = useState(false);
+  const [showRecoveryPodcasts, setShowRecoveryPodcasts] = useState(false);
 
   const categories = CATEGORIES;
   
@@ -728,6 +729,36 @@ Learn something new <span className="text-cyan-200 transition-transform group-ho
             <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-xl text-teal-500">⌕</span>
           </div>
         </div>
+
+        <section className="mb-8 rounded-2xl border border-teal-200 bg-teal-50 p-5 sm:p-6" aria-labelledby="recovery-podcasts-heading">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h3 id="recovery-podcasts-heading" className="text-xl font-bold text-slate-950">Recovery podcasts</h3>
+              <p className="mt-1 text-sm leading-relaxed text-slate-700">Listen to stories and conversations from the recovery community.</p>
+            </div>
+            <button
+              type="button"
+              aria-expanded={showRecoveryPodcasts}
+              aria-controls="recovery-podcast-links"
+              onClick={() => setShowRecoveryPodcasts((isOpen) => !isOpen)}
+              className="inline-flex min-h-11 w-fit items-center justify-center rounded-full bg-teal-700 px-5 py-3 font-bold text-white transition hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
+            >
+              {showRecoveryPodcasts ? 'Hide podcasts' : 'View recovery podcasts'}
+            </button>
+          </div>
+          {showRecoveryPodcasts && (
+            <div id="recovery-podcast-links" className="mt-5 grid gap-3 sm:grid-cols-2">
+              <a href="https://tattedaddicts.com" target="_blank" rel="noopener noreferrer" className="rounded-xl border border-teal-200 bg-white p-4 transition hover:border-teal-500 hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700">
+                <span className="block font-bold text-slate-950">Tatted Addicts</span>
+                <span className="mt-1 block text-sm text-teal-800">tattedaddicts.com</span>
+              </a>
+              <a href="https://notthenormies.podbean.com" target="_blank" rel="noopener noreferrer" className="rounded-xl border border-teal-200 bg-white p-4 transition hover:border-teal-500 hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700">
+                <span className="block font-bold text-slate-950">Not the Normies</span>
+                <span className="mt-1 block text-sm text-teal-800">notthenormies.podbean.com</span>
+              </a>
+            </div>
+          )}
+        </section>
 
         <div role="group" aria-label="Filter resources by category" className="mb-12 grid grid-cols-2 gap-3 pb-3 sm:grid-cols-3 lg:grid-cols-4">
           {categories.map((cat) => {
