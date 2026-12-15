@@ -7,9 +7,11 @@ type DetailHeroProps = {
   description: string
   children?: ReactNode
   aside?: ReactNode
+  backHref?: string
+  backLabel?: string
 }
 
-export function DetailHero({ eyebrow, title, description, children, aside }: DetailHeroProps) {
+export function DetailHero({ eyebrow, title, description, children, aside, backHref = '/', backLabel = 'Back to all resources' }: DetailHeroProps) {
   return (
     <header className="relative isolate overflow-hidden bg-lake-950 text-white">
       <div
@@ -19,10 +21,10 @@ export function DetailHero({ eyebrow, title, description, children, aside }: Det
       <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-1.5 bg-gradient-to-r from-teal-400 via-sun-soft to-sun-bright" />
       <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:py-20">
         <Link
-          href="/"
+          href={backHref}
           className="mb-10 inline-flex min-h-11 items-center gap-2 rounded-full bg-white/10 px-5 text-sm font-bold text-white ring-1 ring-white/20 transition hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
         >
-          <span aria-hidden="true">←</span> Back to all resources
+          <span aria-hidden="true">←</span> {backLabel}
         </Link>
         <div className={aside ? 'grid items-center gap-12 lg:grid-cols-[1.2fr_0.8fr]' : ''}>
           <div>
