@@ -104,7 +104,7 @@ export function LanguageTranslator() {
   }
 
   return (
-    <div className="border-b border-slate-200 bg-white px-5 py-3 sm:px-8">
+    <div className="border-b border-slate-900/5 bg-gradient-to-r from-teal-50 via-white to-orange-50 px-5 py-2 sm:px-8">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-end gap-3">
         <label htmlFor="site-language" className="text-sm font-semibold text-slate-700">Translate this page</label>
         <select
@@ -114,7 +114,7 @@ export function LanguageTranslator() {
             setLanguage(event.target.value)
             setStatus(event.target.value === 'en' ? 'Choose Original to restore the original English page.' : '')
           }}
-          className="min-h-11 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600"
+          className="min-h-11 rounded-full border border-slate-300 bg-white px-4 py-2 text-sm text-slate-900 shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600"
         >
           {languages.map((item) => <option key={item.code} value={item.code}>{item.name}</option>)}
         </select>
@@ -122,7 +122,7 @@ export function LanguageTranslator() {
           type="button"
           onClick={translateCurrentPage}
           disabled={language === 'en'}
-          className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-slate-900 px-4 py-2 text-sm font-bold text-white transition hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex min-h-11 items-center gap-2 rounded-full bg-lake-950 px-5 py-2 text-sm font-bold text-white transition hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 disabled:cursor-not-allowed disabled:opacity-50"
         >
           <Languages aria-hidden="true" className="size-4" />
           Translate
@@ -130,7 +130,7 @@ export function LanguageTranslator() {
         <button
           type="button"
           onClick={showOriginalPage}
-          className="inline-flex min-h-11 items-center rounded-lg border border-teal-700 bg-white px-4 py-2 text-sm font-bold text-teal-900 transition hover:bg-teal-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
+          className="inline-flex min-h-11 items-center rounded-full border border-teal-700 bg-white px-5 py-2 text-sm font-bold text-teal-900 transition hover:bg-teal-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
         >
           Original
         </button>

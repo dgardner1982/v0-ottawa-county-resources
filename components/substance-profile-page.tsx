@@ -3,6 +3,8 @@
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { BackToEducationButton } from '@/components/back-to-education-button';
+import { CrisisStrip } from '@/components/crisis-strip';
+import { DetailHero } from '@/components/detail-hero';
 import { Footer } from '@/components/footer';
 import imageCredits from '@/lib/drug-image-credits.json';
 
@@ -43,70 +45,79 @@ export function SubstanceProfilePage({ profile }: { profile: Profile | undefined
 
   return (
     <>
-      <div className="bg-slate-950 px-5 py-3 text-center text-sm font-semibold text-cyan-100">
-        Call <a className="font-bold text-white underline underline-offset-4" href="tel:211">2-1-1</a> for local resources · Life-threatening emergencies: <a className="font-bold text-white underline underline-offset-4" href="tel:911">9-1-1</a>
-      </div>
-      <header className="bg-[#41cfdf] px-5 pb-10 pt-8 sm:px-8 sm:pt-12">
-        <div className="mx-auto max-w-6xl rounded-3xl bg-gradient-to-br from-slate-950 via-slate-900 to-cyan-950 px-6 py-10 text-white shadow-[0_24px_38px_-20px_rgba(2,8,23,0.95)] sm:px-12 sm:py-14">
-          <BackToEducationButton />
-          <div className={`mt-10 grid items-center gap-10 ${credit ? 'lg:grid-cols-[1.1fr_0.9fr]' : ''}`}>
-            <div className="min-w-0 max-w-4xl">
-              <p className="font-mono text-xs font-bold uppercase tracking-[0.24em] text-cyan-300">Substance education guide</p>
-              <h1 className={`mt-4 max-w-full break-words text-pretty text-5xl font-bold tracking-tight ${credit ? 'sm:text-6xl' : 'sm:text-7xl'}`}>{activeProfile.name}</h1>
-              <p className="mt-5 max-w-3xl text-pretty text-lg leading-8 text-slate-300 sm:text-xl">{activeProfile.subtitle}</p>
+      <CrisisStrip />
+      <DetailHero
+        eyebrow="Substance education guide"
+        title={activeProfile.name}
+        description={activeProfile.subtitle}
+        backHref="/education"
+        backLabel="Back to education guides"
+        aside={
+          credit ? (
+            <figure className="w-full">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl bg-lake-900 shadow-2xl shadow-black/40 ring-1 ring-white/20">
+                <Image src={imageSrc} alt="" fill sizes="(min-width: 1024px) 40vw, 100vw" aria-hidden="true" className="scale-125 object-cover opacity-60 blur-2xl" />
+                <Image src={imageSrc} alt={`${isStructure ? 'Chemical structure of' : 'Representative photo of'} ${activeProfile.name}`} fill priority sizes="(min-width: 1024px) 40vw, 100vw" className="object-contain p-3" />
+                <span className="absolute left-3 top-3 rounded-full bg-lake-950/85 px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.18em] text-sun-soft">{isStructure ? 'Chemical structure' : 'What it looks like'}</span>
+              </div>
+              <figcaption className="mt-3 text-xs leading-5 text-teal-50/70">
+                Image: {credit.artist ? `${credit.artist} · ` : ''}{credit.license} ·{' '}
+                <a className="underline underline-offset-2 hover:text-white" href={credit.page} target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>. Appearance varies; illicit products may look different or be counterfeit.
+              </figcaption>
+            </figure>
+          ) : undefined
+        }
+      />
+      <main className="mx-auto max-w-7xl space-y-8 px-5 py-12 sm:px-8 lg:py-16">
+        <section className="grid gap-8 lg:grid-cols-[1.3fr_0.7fr]">
+          <article className="rounded-3xl border border-slate-900/5 bg-white p-7 shadow-xl shadow-slate-900/5 sm:p-10">
+            <p className="mb-2 text-xs font-extrabold uppercase tracking-[0.2em] text-teal-700">How it works</p>
+            <h2 className="mb-6 text-balance font-display text-3xl font-extrabold tracking-tight text-lake-950 sm:text-4xl">{activeProfile.mechanismTitle}</h2>
+            <p className="text-base leading-8 text-slate-700">{activeProfile.mechanism}</p>
+          </article>
+          <aside className="relative overflow-hidden rounded-3xl bg-lake-950 p-7 text-white shadow-xl shadow-slate-900/10 sm:p-10">
+            <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(24rem_14rem_at_100%_0%,rgba(255,122,69,0.32),transparent_70%)]" />
+            <div className="relative">
+              <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-sun-soft">Key point</p>
+              <h2 className="mt-4 font-display text-3xl font-extrabold">{activeProfile.highlightTitle}</h2>
+              <p className="mt-5 leading-7 text-teal-50/80">{activeProfile.highlight}</p>
             </div>
-            {credit && (
-              <figure className="w-full">
-                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-slate-800 ring-1 ring-white/20 shadow-[0_18px_28px_-16px_rgba(0,0,0,0.9)]">
-                  <Image src={imageSrc} alt="" fill sizes="(min-width: 1024px) 40vw, 100vw" aria-hidden="true" className="scale-125 object-cover opacity-60 blur-2xl" />
-                  <Image src={imageSrc} alt={`${isStructure ? 'Chemical structure of' : 'Representative photo of'} ${activeProfile.name}`} fill priority sizes="(min-width: 1024px) 40vw, 100vw" className="object-contain p-3" />
-                  <span className="absolute left-3 top-3 rounded-full bg-slate-950/80 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-cyan-200">{isStructure ? 'Chemical structure' : 'What it looks like'}</span>
-                </div>
-                <figcaption className="mt-3 text-xs leading-5 text-slate-400">
-                  Image: {credit.artist ? `${credit.artist} · ` : ''}{credit.license} ·{' '}
-                  <a className="underline underline-offset-2 hover:text-white" href={credit.page} target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>. Appearance varies; illicit products may look different or be counterfeit.
-                </figcaption>
-              </figure>
-            )}
+          </aside>
+        </section>
+
+        <section className="rounded-3xl border border-slate-900/5 bg-white p-7 shadow-xl shadow-slate-900/5 sm:p-10">
+          <p className="mb-2 text-xs font-extrabold uppercase tracking-[0.2em] text-teal-700">Immediate effects</p>
+          <h2 className="mb-8 text-balance font-display text-3xl font-extrabold tracking-tight text-lake-950 sm:text-4xl">Recognize the effects</h2>
+          <div className="grid gap-6 md:grid-cols-3">
+            {tabs.map(([title, items]) => (
+              <div key={title} className="rounded-2xl bg-slate-50 p-5 ring-1 ring-slate-900/5">
+                <h3 className="mb-4 flex items-center gap-2 font-display text-xl font-extrabold text-lake-950">
+                  <span aria-hidden="true" className="h-6 w-1.5 rounded-full bg-gradient-to-b from-teal-400 to-sun-bright" />
+                  {title}
+                </h3>
+                <ul className="space-y-3">
+                  {items.map((item) => (
+                    <li key={item} className="rounded-xl bg-white p-4 text-sm leading-6 text-slate-700 shadow-sm ring-1 ring-slate-900/5">{item}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
+        </section>
+
+        <section className="overflow-hidden rounded-3xl border border-slate-900/5 bg-white shadow-xl shadow-slate-900/5">
+          <div aria-hidden="true" className="h-1.5 bg-gradient-to-r from-teal-400 via-sun-soft to-sun-bright" />
+          <div className="p-7 sm:p-10">
+            <p className="mb-2 text-xs font-extrabold uppercase tracking-[0.2em] text-orange-700">Long-term consequences</p>
+            <h2 className="mb-6 max-w-3xl text-balance font-display text-3xl font-extrabold tracking-tight text-lake-950 sm:text-4xl">{activeProfile.riskTitle}</h2>
+            <p className="max-w-4xl text-base leading-8 text-slate-700">{activeProfile.risk}</p>
+          </div>
+        </section>
+
+        <div className="flex justify-center pt-4">
+          <BackToEducationButton variant="light" />
         </div>
-      </header>
-      <main className="min-h-screen bg-[#41cfdf]">
-        <div className="mx-auto max-w-6xl space-y-8 px-5 pb-16 sm:px-8 lg:pb-20">
-          <section className="grid gap-8 lg:grid-cols-[1.3fr_0.7fr]">
-            <article className="rounded-3xl bg-white p-7 shadow-[0_18px_28px_-16px_rgba(2,8,23,0.75)] sm:p-10">
-              <p className="mb-2 font-mono text-xs font-bold uppercase tracking-[0.22em] text-cyan-700">· How it works</p>
-              <h2 className="mb-7 text-balance text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">{activeProfile.mechanismTitle}</h2>
-              <p className="text-base leading-7 text-slate-700">{activeProfile.mechanism}</p>
-            </article>
-            <aside className={`rounded-3xl ${activeProfile.highlightClass ?? 'bg-slate-950'} p-7 text-white shadow-[0_18px_28px_-16px_rgba(2,8,23,0.9)] sm:p-10`}>
-              <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-cyan-300">Key point</p>
-              <h2 className="mt-4 text-3xl font-bold">{activeProfile.highlightTitle}</h2>
-              <p className="mt-5 leading-7 text-slate-300">{activeProfile.highlight}</p>
-            </aside>
-          </section>
-          <section className="rounded-3xl bg-[#51eee4] p-7 shadow-[0_18px_28px_-16px_rgba(2,8,23,0.75)] sm:p-10">
-            <p className="mb-2 font-mono text-xs font-bold uppercase tracking-[0.22em] text-cyan-700">· Immediate effects</p>
-            <h2 className="mb-7 text-balance text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">Recognize the effects</h2>
-            <div className="grid gap-4 md:grid-cols-3">
-              {tabs.map(([title, items]) => (
-                <div key={title}>
-                  <h3 className={`mb-4 text-xl font-black ${activeProfile.accent}`}>{title}</h3>
-                  <ul className="space-y-3 text-slate-600">{items.map((item) => <li key={item} className={`rounded-xl border border-slate-200 border-l-4 ${activeProfile.accent.replace('text-', 'border-')} ${activeProfile.soft} p-4 leading-6`}>{item}</li>)}</ul>
-                </div>
-              ))}
-            </div>
-          </section>
-          <section className="grid w-full gap-8 lg:grid-cols-2">
-            <article className={`rounded-[20px] border-[10px] border-[#dd3dcb] bg-[linear-gradient(0deg,#e34c92_0%,#c248eb_50%,#ce6ee4_100%)] p-7 shadow-[0_18px_28px_-16px_rgba(2,8,23,0.55)] sm:p-10 sm:pl-[110px] sm:pr-0`}>
-              <p className={`mb-2 font-mono text-xs font-bold uppercase tracking-[0.22em] ${activeProfile.accent}`}>· Long-term consequences</p>
-              <h2 className="mb-7 text-balance text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">{activeProfile.riskTitle}</h2>
-              <p className="leading-7 text-slate-700">{activeProfile.risk}</p>
-            </article>
-          </section>
-        </div>
-      <div className="flex items-center justify-evenly bg-transparent pt-4 text-left"><BackToEducationButton variant="light" /></div>
-</main>
+      </main>
       <Footer />
     </>
   );

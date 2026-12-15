@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import Link from 'next/link'
 import { CalendarDays, Home } from 'lucide-react'
-import { Geist, Geist_Mono } from 'next/font/google'
+import { Geist, Geist_Mono, Bricolage_Grotesque } from 'next/font/google'
 import { AnalyticsWrapper } from './analytics'
 import { NavigationHistoryManager } from '@/components/navigation-history-manager'
 import { AccessibilityControls } from '@/components/accessibility-controls'
@@ -9,8 +9,13 @@ import { LanguageTranslator } from '@/components/language-translator'
 import { SiteGuideChat } from '@/components/site-guide-chat'
 import './globals.css'
 
-const _geist = Geist({ subsets: ["latin"] });
-const _geistMono = Geist_Mono({ subsets: ["latin"] });
+const geist = Geist({ subsets: ['latin'], variable: '--font-geist-sans' })
+const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono' })
+const bricolage = Bricolage_Grotesque({
+  subsets: ['latin'],
+  variable: '--font-bricolage',
+  weight: ['500', '600', '700', '800'],
+})
 
 export const metadata: Metadata = {
   title: 'Ottawa County Recovery Resource and Education Hub | Community Directory',
@@ -50,20 +55,20 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="bg-background">
-      <body className="font-sans antialiased">
+      <body className={`${geist.variable} ${geistMono.variable} ${bricolage.variable} font-sans antialiased`}>
         <a href="#main-content" className="sr-only z-[100] rounded-md bg-white px-4 py-3 font-bold text-slate-950 focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Skip to main content</a>
-        <nav aria-label="Primary navigation" className="sticky top-0 z-[60] border-b border-slate-200/80 bg-white/90 px-4 py-3 shadow-[0_10px_30px_-24px_rgba(15,23,42,0.7)] backdrop-blur-xl">
+        <nav aria-label="Primary navigation" className="sticky top-0 z-[60] border-b border-slate-900/5 bg-white/80 px-4 py-3 shadow-[0_8px_30px_-18px_rgba(6,32,44,0.35)] backdrop-blur-xl">
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
             <Link href="/" className="group flex min-w-0 items-center gap-3" aria-label="Go to Ottawa County Recovery Alliance homepage">
-              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-slate-950 text-teal-300 shadow-lg shadow-slate-950/15 transition group-hover:-translate-y-0.5 group-hover:bg-teal-700 group-hover:text-white">
+              <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-teal-500 via-teal-700 to-lake-900 text-white shadow-lg shadow-teal-900/25 ring-1 ring-white/30 transition duration-300 group-hover:-translate-y-0.5 group-hover:rotate-3 group-hover:shadow-orange-500/30">
                 <Home aria-hidden="true" className="h-5 w-5" />
               </span>
               <span className="hidden min-w-0 sm:block">
-                <span className="block truncate text-sm font-black tracking-tight text-slate-950">Ottawa County Recovery Alliance</span>
-                <span className="block text-xs font-semibold uppercase tracking-[0.18em] text-teal-700">Find your next step</span>
+                <span className="block truncate font-display text-base font-bold tracking-tight text-lake-950">Ottawa County Recovery Alliance</span>
+                <span className="block text-xs font-semibold text-sun">Find your next step</span>
               </span>
             </Link>
-            <Link href="/calendar" className="inline-flex items-center gap-2 rounded-full bg-fuchsia-600 px-4 py-2.5 text-sm font-bold text-white shadow-lg shadow-fuchsia-600/20 transition hover:-translate-y-0.5 hover:bg-fuchsia-700" aria-label="Open Ottawa County Recovery Events Calendar">
+            <Link href="/calendar" className="btn-sun" aria-label="Open Ottawa County Recovery Events Calendar">
               <CalendarDays aria-hidden="true" className="h-4 w-4" />
               <span>Events calendar</span>
             </Link>
@@ -71,7 +76,7 @@ export default function RootLayout({
         </nav>
         <LanguageTranslator />
         <NavigationHistoryManager />
-        <div id="main-content" tabIndex={-1} className="border border-[#eefb12] shadow-[0_10px_15px_-3px_rgb(0_0_0_/_0.1),0_4px_6px_-4px_rgb(0_0_0_/_0.1)]">
+        <div id="main-content" tabIndex={-1}>
           {children}
         </div>
         <footer className="border-t border-slate-800/70 bg-slate-950 px-5 py-8 text-center text-slate-300 sm:px-8">

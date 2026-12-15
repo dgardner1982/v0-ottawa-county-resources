@@ -4,39 +4,39 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: #f0fdfb;
-  --foreground: #1a1a1a;
+  --background: #f4f8f8;
+  --foreground: #18323b;
   --card: #ffffff;
-  --card-foreground: #1a1a1a;
+  --card-foreground: #18323b;
   --popover: #ffffff;
-  --popover-foreground: #1a1a1a;
-  --primary: #12a89d;
+  --popover-foreground: #18323b;
+  --primary: #146a70;
   --primary-foreground: #ffffff;
-  --secondary: #f97316;
-  --secondary-foreground: #ffffff;
-  --muted: #e0e7ff;
-  --muted-foreground: #6b7280;
-  --accent: #7c3aed;
+  --secondary: #e9f1f2;
+  --secondary-foreground: #18323b;
+  --muted: #e9f1f2;
+  --muted-foreground: #52666d;
+  --accent: #b42332;
   --accent-foreground: #ffffff;
-  --destructive: #dc2626;
+  --destructive: #b42332;
   --destructive-foreground: #ffffff;
-  --border: #e5e7eb;
-  --input: #f3f4f6;
-  --ring: #12a89d;
-  --chart-1: #12a89d;
-  --chart-2: #f97316;
-  --chart-3: #7c3aed;
-  --chart-4: #06b6d4;
-  --chart-5: #8b5cf6;
+  --border: #d7e2e4;
+  --input: #ffffff;
+  --ring: #146a70;
+  --chart-1: #146a70;
+  --chart-2: #18323b;
+  --chart-3: #b42332;
+  --chart-4: #52666d;
+  --chart-5: #d7e2e4;
   --radius: 0.625rem;
   --sidebar: #ffffff;
-  --sidebar-foreground: #1a1a1a;
-  --sidebar-primary: #12a89d;
+  --sidebar-foreground: #18323b;
+  --sidebar-primary: #146a70;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #f97316;
-  --sidebar-accent-foreground: #ffffff;
-  --sidebar-border: #e5e7eb;
-  --sidebar-ring: #12a89d;
+  --sidebar-accent: #e9f1f2;
+  --sidebar-accent-foreground: #18323b;
+  --sidebar-border: #d7e2e4;
+  --sidebar-ring: #146a70;
 }
 
 .dark {
@@ -75,8 +75,15 @@
 }
 
 @theme inline {
-  --font-sans: 'Geist', 'Geist Fallback';
-  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --font-sans: var(--font-geist-sans), 'Geist', system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), 'Geist Mono', ui-monospace, monospace;
+  --font-display: var(--font-bricolage), var(--font-geist-sans), system-ui, sans-serif;
+  --color-lake-950: #06202c;
+  --color-lake-900: #0a3342;
+  --color-lake-800: #0d4a5a;
+  --color-sun: #e8552b;
+  --color-sun-bright: #ff7a45;
+  --color-sun-soft: #ffb454;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -151,7 +158,6 @@
   }
   body {
     @apply bg-background text-foreground;
-    background-image: radial-gradient(circle at 12% 0%, rgba(20, 184, 166, 0.08), transparent 28rem), radial-gradient(circle at 88% 18%, rgba(14, 165, 233, 0.06), transparent 24rem);
   }
   ::selection {
     background: rgba(20, 184, 166, 0.24);
@@ -332,6 +338,149 @@ html[data-reduced-motion='true'] *::after {
 
 .hover\:text-primary:hover {
   @apply text-primary;
+}
+
+/* ---------- Lake Michigan dawn design language ---------- */
+h1, h2, h3 {
+  font-family: var(--font-display);
+}
+
+@keyframes float-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes wave-drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes ping-soft {
+  0% { transform: scale(1); opacity: 0.7; }
+  80%, 100% { transform: scale(2.4); opacity: 0; }
+}
+
+.animate-float-soft { animation: float-soft 6s ease-in-out infinite; }
+.animate-rise-in { animation: rise-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-ping-soft { animation: ping-soft 2.2s ease-out infinite; }
+
+.hero-lake {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(70rem 26rem at 50% 112%, rgba(255, 122, 69, 0.6), rgba(255, 180, 84, 0.2) 48%, transparent 72%),
+    radial-gradient(42rem 26rem at 8% -4%, rgba(90, 209, 230, 0.22), transparent 62%),
+    radial-gradient(42rem 26rem at 92% -4%, rgba(20, 184, 166, 0.26), transparent 62%),
+    linear-gradient(180deg, #06202c 0%, #0a3342 52%, #0d4a5a 100%);
+}
+
+.hero-lake::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 40%, #000 25%, transparent 80%);
+  mask-image: radial-gradient(ellipse 70% 70% at 50% 40%, #000 25%, transparent 80%);
+}
+
+.wave-track {
+  display: flex;
+  width: 200%;
+  animation: wave-drift 26s linear infinite;
+}
+
+.logo-frame {
+  border-radius: 2rem;
+  padding: 4px;
+  background: linear-gradient(135deg, #ffd08a, #ff7a45 45%, #2dd4bf);
+  box-shadow:
+    0 40px 90px -30px rgba(255, 122, 69, 0.65),
+    0 0 0 10px rgba(255, 255, 255, 0.06);
+}
+
+.glass-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 1.5rem;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.05));
+  padding: 1.5rem 1.25rem 1.25rem;
+  text-align: center;
+  color: #ffffff;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 18px 40px -26px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), border-color 300ms ease, background 300ms ease, box-shadow 300ms ease;
+}
+
+.glass-tile:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 180, 84, 0.7);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.08));
+  box-shadow: 0 28px 50px -24px rgba(255, 122, 69, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.btn-sun {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #ff9a4d, #e8552b);
+  padding: 0.625rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #ffffff;
+  box-shadow: 0 12px 26px -12px rgba(232, 85, 43, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 250ms ease, box-shadow 250ms ease, filter 250ms ease;
+}
+
+.btn-sun:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow: 0 18px 30px -12px rgba(232, 85, 43, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.section-title-bar {
+  display: block;
+  height: 4px;
+  width: 4.5rem;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #ff9a4d, #e8552b 55%, #14b8a6);
+}
+
+.dir-card {
+  position: relative;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(15, 52, 66, 0.08);
+  border-radius: 1.5rem;
+  background: #ffffff;
+  padding: 1.5rem;
+  box-shadow: 0 1px 2px rgba(6, 32, 44, 0.04), 0 18px 40px -30px rgba(6, 32, 44, 0.45);
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 300ms ease, border-color 300ms ease;
+  animation: rise-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.dir-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(15, 52, 66, 0.16);
+  box-shadow: 0 2px 4px rgba(6, 32, 44, 0.05), 0 32px 60px -28px rgba(6, 32, 44, 0.55);
 }
 
 /* Shared emergency banner treatment across every route. */
