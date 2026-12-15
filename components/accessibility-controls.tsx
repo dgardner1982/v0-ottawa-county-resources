@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { Accessibility as AccessibilityIcon } from 'lucide-react'
 
 export function AccessibilityControls() {
   const [open, setOpen] = useState(false)
@@ -16,7 +17,7 @@ export function AccessibilityControls() {
   }, [textScale, highContrast, reducedMotion])
 
   return (
-    <div className="fixed bottom-5 left-5 z-[70]" onKeyDown={(event) => {
+    <div className="fixed bottom-4 left-4 z-[70]" onKeyDown={(event) => {
       if (event.key === 'Escape' && open) {
         setOpen(false)
         triggerRef.current?.focus()
@@ -50,8 +51,9 @@ export function AccessibilityControls() {
           </div>
         </section>
       )}
-      <button ref={triggerRef} type="button" aria-expanded={open} aria-controls={open ? 'accessibility-panel' : undefined} onClick={() => setOpen((value) => !value)} className="min-h-12 rounded-full border-2 border-white bg-slate-950 px-5 py-3 font-bold text-white shadow-xl focus-visible:outline-offset-4">
-        Accessibility
+      <button ref={triggerRef} type="button" aria-label={open ? 'Close accessibility settings' : 'Open accessibility settings'} aria-expanded={open} aria-controls={open ? 'accessibility-panel' : undefined} onClick={() => setOpen((value) => !value)} className="inline-flex min-h-12 min-w-12 items-center justify-center gap-2 rounded-full border-2 border-white bg-slate-950 px-3 py-3 font-bold text-white shadow-xl focus-visible:outline-offset-4 sm:px-5">
+        <AccessibilityIcon aria-hidden="true" size={18} />
+        <span className="hidden sm:inline">Accessibility</span>
       </button>
     </div>
   )
