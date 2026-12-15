@@ -160,16 +160,16 @@ export default function SupportGroupsPage() {
   return (
     <>
       <div className="sticky top-0 z-50 flex flex-nowrap items-center justify-center gap-x-2 overflow-hidden whitespace-nowrap border-b border-white/20 bg-slate-950 px-2 py-2 text-center text-[10px] font-bold uppercase tracking-[0.04em] text-white shadow-lg sm:px-4 sm:text-xs">
-  <span className="text-2xl"><span className="mr-2 inline-block h-2 w-2 animate-pulse rounded-full bg-[#fb7185]" />Call <a href="tel:211" className="text-[#24f2a2] underline underline-offset-4 hover:text-white">2-1-1</a> for local resources</span>
+  <span className="text-xs sm:text-sm"><span className="mr-2 inline-block h-2 w-2 animate-pulse rounded-full bg-[#fb7185]" />Call <a href="tel:211" className="text-[#24f2a2] underline underline-offset-4 hover:text-white">2-1-1</a> for local resources</span>
   <span className="hidden text-slate-500 sm:inline">/</span>
-  <span className="text-2xl"><span className="mr-2 inline-block h-2 w-2 animate-pulse rounded-full bg-[#fb7185]" />Life-threatening emergency? <a href="tel:911" className="text-[#ff4d4d] underline underline-offset-4 hover:text-white">Call 9-1-1</a></span>
+  <span className="text-xs sm:text-sm"><span className="mr-2 inline-block h-2 w-2 animate-pulse rounded-full bg-[#fb7185]" />Life-threatening emergency? <a href="tel:911" className="text-[#ff4d4d] underline underline-offset-4 hover:text-white">Call 9-1-1</a></span>
   <span className="hidden text-slate-500 sm:inline">/</span>
-  <span className="text-2xl"><span className="mr-2 inline-block h-2 w-2 animate-pulse rounded-full bg-[#fb7185]" />Suicide crisis support: <a href="tel:988" className="text-[#ff5454] underline underline-offset-4 hover:text-white">Call 9-8-8</a></span>
+  <span className="text-xs sm:text-sm"><span className="mr-2 inline-block h-2 w-2 animate-pulse rounded-full bg-[#fb7185]" />Suicide crisis support: <a href="tel:988" className="text-[#ff5454] underline underline-offset-4 hover:text-white">Call 9-8-8</a></span>
   </div>
       <header className="relative isolate overflow-hidden bg-slate-950 text-white"><div className="absolute -left-24 top-8 -z-10 h-72 w-72 animate-float-orb rounded-full bg-fuchsia-500/25 blur-3xl" /><div className="absolute -right-20 bottom-0 -z-10 h-96 w-96 animate-float-orb rounded-full bg-teal-400/25 blur-3xl [animation-delay:2s]" /><div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_70%_15%,rgba(217,70,239,0.16),transparent_34%),linear-gradient(135deg,#020617_0%,#0f172a_58%,#32194d_100%)]" /><div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-20"><div className="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]"><div className="animate-slide-in-up text-left"><div className="mb-7 inline-flex items-center gap-3 rounded-full border border-fuchsia-300/30 bg-fuchsia-300/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-fuchsia-200 backdrop-blur"><span className="h-2 w-2 rounded-full bg-fuchsia-300 shadow-[0_0_14px_#f0abfc]" /> You do not have to do this alone</div><h1 className="text-balance text-5xl font-black leading-[0.98] tracking-[-0.045em] text-white sm:text-7xl">Find a community that <span className="bg-gradient-to-r from-fuchsia-300 via-pink-200 to-amber-200 bg-clip-text text-transparent">gets it.</span></h1><p className="mt-7 max-w-2xl text-pretty text-lg leading-8 text-slate-300 sm:text-xl">Peer support creates connection, accountability, and a place to be understood—wherever you are in your journey.</p><div className="mt-9 grid max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2"><Link href="/" className="group inline-flex items-center justify-center gap-3 rounded-full bg-teal-300 px-6 py-3.5 font-bold text-slate-950 shadow-[0_10px_35px_-12px_#5eead4] transition duration-300 hover:-translate-y-1 hover:bg-white">Explore resources <span className="transition-transform group-hover:translate-x-1">→</span></Link><Link href="/education" className="group inline-flex items-center justify-center gap-3 rounded-full border border-white/20 bg-white/5 px-6 py-3.5 font-bold text-cyan-200 backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-cyan-200/70 hover:bg-white/10 hover:text-white">Learn something new <span className="text-cyan-200 transition-transform group-hover:translate-x-1 group-hover:text-white">→</span></Link><Link href="/support-groups" className="group inline-flex w-full items-center justify-center gap-3 rounded-full border border-fuchsia-200/40 bg-fuchsia-200/10 px-6 py-3.5 font-bold text-fuchsia-100 backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-fuchsia-200 hover:bg-fuchsia-200/20">Explore support groups <span className="transition-transform group-hover:translate-x-1">→</span></Link><Link href="/get-involved" className="group inline-flex w-full items-center justify-center gap-3 rounded-full border border-fuchsia-200/40 bg-fuchsia-200/10 px-6 py-3.5 font-bold text-fuchsia-100 backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-fuchsia-200 hover:bg-fuchsia-200/20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fuchsia-200">Explore ways to get involved <span className="transition-transform group-hover:translate-x-1">→</span></Link></div></div><div className="relative animate-scale-in [animation-delay:180ms]"><div className="absolute -inset-6 rounded-[2rem] bg-gradient-to-tr from-fuchsia-400/20 via-transparent to-teal-400/20 blur-2xl" /><div className="animate-border-glow relative overflow-hidden rounded-[2rem] border border-white/15 bg-white/10 p-3 backdrop-blur-xl"><Link href="/" aria-label="Go to Ottawa County Recovery Alliance homepage" className="block transition duration-500 hover:scale-[1.02]"><SpinningLogo /></Link></div></div></div></div></header>
 
-      <main id="groups" className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-20">
-        <section aria-labelledby="sobar-community" className="relative mb-12 min-h-52 overflow-hidden rounded-[1.75rem] bg-transparent p-8 shadow-[0_24px_55px_-30px_rgba(192,38,211,0.8)] sm:p-10" style={{ backgroundImage: 'linear-gradient(135deg, #eefc6d 25%, #a0a047 50%, #f5ff54 100%)' }}>
+      <main id="groups" className="mx-auto max-w-7xl px-5 py-12 sm:px-8 lg:py-16">
+        <section aria-labelledby="sobar-community" className="relative mb-12 overflow-hidden rounded-2xl border border-teal-200 bg-teal-50 p-7 sm:p-9">
           <h2 id="sobar-community" className="mb-3 text-3xl font-bold text-[#0c0b0b]">SoBar Recovery Community Center</h2>
           <p className="text-lg font-bold leading-relaxed text-[#151515]">SoBar provides a welcoming, judgment free environment where people in recovery and those seeking recovery can connect with peers, attend support meetings, and sober social events. SoBar also provides recovery coaching and resource navigation.</p>
           <div className="mt-6 flex flex-wrap gap-3">
@@ -199,7 +199,7 @@ export default function SupportGroupsPage() {
               {section.groups.map((group, gIdx) => (
                 <div
                   key={gIdx}
-                  style={{ animationDelay: `${Math.min(gIdx * 55, 400)}ms` }} className={`resource-card group relative overflow-hidden bg-${section.color}-100 border border-white/80 rounded-[1.35rem] p-6 shadow-[0_18px_40px_-30px_rgba(15,23,42,0.8)] hover:-translate-y-2 hover:shadow-[0_25px_48px_-28px_rgba(15,23,42,0.85)] transition duration-500`}
+                  style={{ animationDelay: `${Math.min(gIdx * 55, 400)}ms` }} className="resource-card flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md"
                 >
                   <h3 className="text-xl font-bold text-gray-900 mb-2">{group.name}</h3>
                   <p className="text-gray-700 mb-4 leading-relaxed">{group.description}</p>
@@ -209,7 +209,7 @@ export default function SupportGroupsPage() {
                         href={group.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`flex items-center gap-2 text-${section.color}-700 font-semibold hover:text-${section.color}-900 transition`}
+                        className="inline-flex min-h-11 items-center gap-2 font-semibold text-teal-800 underline-offset-4 hover:text-teal-950 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
                       >
                         Visit <ExternalLink size={16} />
                       </a>
@@ -219,7 +219,7 @@ export default function SupportGroupsPage() {
                         href={group.findMeetings}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`flex items-center gap-2 text-${section.color}-700 font-semibold hover:text-${section.color}-900 transition`}
+                        className="inline-flex min-h-11 items-center gap-2 font-semibold text-teal-800 underline-offset-4 hover:text-teal-950 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
                       >
                         Find Meetings <ExternalLink size={16} />
                       </a>

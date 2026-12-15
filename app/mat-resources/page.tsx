@@ -280,7 +280,7 @@ export default function MATResourcesPage() {
 
         <div className="grid gap-8 mb-8">
           {MAT_PROVIDERS.map((provider, idx) => (
-            <div key={idx} style={{ animationDelay: `${idx * 90}ms` }} className="group animate-slide-in-up rounded-2xl border border-teal-200/80 bg-white/90 p-8 shadow-lg shadow-teal-100/50 backdrop-blur transition duration-300 hover:-translate-y-2 hover:border-cyan-400 hover:shadow-2xl hover:shadow-cyan-200/60">
+            <article key={idx} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md sm:p-8">
               <div className="flex justify-between items-start mb-4">
                 <div>
                   <h3 className="text-2xl font-bold text-gray-900">{provider.name}</h3>
@@ -329,7 +329,7 @@ export default function MATResourcesPage() {
                   </div>
                 </div>
               </div>
-            </div>
+            </article>
           ))}
         </div>
 

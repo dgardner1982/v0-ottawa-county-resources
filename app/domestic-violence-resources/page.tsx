@@ -34,38 +34,40 @@ export default function DomesticViolenceResources() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-rose-50 to-red-50">
-      <div className="max-w-6xl mx-auto px-4 py-12">
-        <Link href="/" className="text-rose-600 hover:text-rose-800 font-semibold mb-8 inline-block">
-          ← Back to Resources
+    <main className="min-h-screen bg-slate-50 text-slate-900">
+      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+        <Link href="/" className="mb-8 inline-flex min-h-11 items-center font-semibold text-rose-800 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rose-700">
+          ← Back to all resources
         </Link>
 
-        <div className="mb-12">
-          <h1 className="text-4xl md:text-5xl font-bold text-rose-900 mb-4">
-            Domestic Violence Resources
-          </h1>
-          <p className="text-lg text-gray-700 mb-6">
-            If you or someone you know is experiencing domestic violence, help is available. These organizations provide crisis intervention, shelter, legal advocacy, and support services to survivors and their children.
-          </p>
-          <div className="bg-rose-600 text-white p-6 rounded-lg">
-            <h2 className="text-2xl font-bold mb-3">If you are in immediate danger, call 911</h2>
-            <p className="text-lg">
-              All of these organizations provide 24-hour crisis lines. You can call anytime, day or night, for immediate support and safety planning.
+        <div className="mb-12 grid gap-8 lg:grid-cols-[1fr_0.72fr] lg:items-end">
+          <div>
+            <p className="mb-3 text-sm font-bold tracking-wide text-rose-800">Support in Ottawa County and nearby</p>
+            <h1 className="max-w-3xl text-balance text-4xl font-bold tracking-tight text-slate-950 sm:text-6xl">
+              Domestic violence resources
+            </h1>
+            <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-700">
+              If you or someone you know is experiencing domestic violence, confidential help is available. Connect with crisis support, shelter, legal advocacy, and safety planning.
             </p>
           </div>
+          <section aria-labelledby="urgent-help" className="rounded-2xl bg-rose-800 p-6 text-white sm:p-8">
+            <h2 id="urgent-help" className="text-2xl font-bold">In immediate danger?</h2>
+            <p className="mt-2 leading-7 text-rose-50">Call emergency services. For confidential support and safety planning, contact a 24-hour help line below.</p>
+            <a href="tel:911" className="mt-5 inline-flex min-h-12 items-center justify-center rounded-lg bg-white px-5 py-3 font-bold text-rose-900 transition hover:bg-rose-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Call 9-1-1</a>
+          </section>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
           {resources.map((resource) => (
             <div
               key={resource.name}
-              className="bg-white rounded-lg shadow-lg hover:shadow-xl transition overflow-hidden border-l-4 border-rose-600"
+              className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-lg"
             >
-              <div className="bg-rose-100 px-6 py-4">
-                <h3 className="text-xl font-bold text-rose-900">{resource.name}</h3>
+              <div className="border-b border-slate-200 px-6 py-5">
+                <h3 className="text-xl font-bold leading-snug text-slate-950">{resource.name}</h3>
               </div>
 
-              <div className="p-6 space-y-4">
+              <div className="flex flex-1 flex-col gap-5 p-6">
                 <div>
                   <p className="text-gray-600 mb-2">{resource.details}</p>
                 </div>
@@ -75,7 +77,7 @@ export default function DomesticViolenceResources() {
                     <MapPin size={20} className="text-rose-600 flex-shrink-0 mt-0.5" />
                     <div>
                       <p className="font-semibold text-gray-900">Address</p>
-                      <p className="text-gray-700">{resource.address}</p>
+                      <a className="text-slate-700 underline decoration-slate-300 underline-offset-4 hover:text-rose-800" href={`https://maps.google.com/?q=${encodeURIComponent(resource.address)}`} target="_blank" rel="noopener noreferrer">{resource.address}</a>
                     </div>
                   </div>
                 )}
@@ -85,12 +87,12 @@ export default function DomesticViolenceResources() {
                     <Phone size={20} className="text-rose-600 flex-shrink-0 mt-0.5" />
                     <div>
                       <p className="font-semibold text-gray-900">24-Hour Help Line</p>
-                      <p className="text-gray-700 font-semibold">{resource.phone}</p>
+                      <a href={`tel:${resource.phone.replace(/\D/g, '')}`} className="inline-flex min-h-11 items-center font-bold text-rose-800 underline underline-offset-4">{resource.phone}</a>
                       {resource.tollfree && (
-                        <p className="text-gray-600 text-sm">Toll-Free: {resource.tollfree}</p>
+                        <p className="text-sm text-slate-600">Toll-free: <a href={`tel:${resource.tollfree.replace(/\D/g, '')}`} className="font-semibold text-rose-800 underline underline-offset-4">{resource.tollfree}</a></p>
                       )}
                       {resource.officePhone && (
-                        <p className="text-gray-600 text-sm">Office: {resource.officePhone}</p>
+                        <p className="text-sm text-slate-600">Office: <a href={`tel:${resource.officePhone.replace(/\D/g, '')}`} className="font-semibold text-rose-800 underline underline-offset-4">{resource.officePhone}</a></p>
                       )}
                     </div>
                   </div>
@@ -143,6 +145,6 @@ export default function DomesticViolenceResources() {
           </Link>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

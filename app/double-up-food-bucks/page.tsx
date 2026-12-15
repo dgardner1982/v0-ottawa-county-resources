@@ -5,8 +5,8 @@ import { ChevronLeft } from 'lucide-react';
 
 export default function DoubleUpFoodBucksPage() {
   return (
-    <main className="min-h-screen bg-gradient-to-b from-amber-50 to-orange-50 py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-4xl mx-auto">
+    <main className="min-h-screen bg-slate-50 px-4 py-8 text-slate-900 sm:px-6 sm:py-12 lg:px-8">
+      <div className="mx-auto max-w-5xl">
         {/* Back Button */}
         <Link href="/" className="inline-flex items-center text-amber-700 hover:text-amber-900 font-semibold mb-8 transition">
           <ChevronLeft className="w-5 h-5 mr-2" />
@@ -14,9 +14,10 @@ export default function DoubleUpFoodBucksPage() {
         </Link>
 
         {/* Header */}
-        <div className="mb-12">
-          <h1 className="text-4xl sm:text-5xl font-bold text-amber-900 mb-4">Double Up Food Bucks 2026</h1>
-          <p className="text-xl text-amber-800">Making Fresh Produce More Affordable for Ottawa County Families</p>
+        <div className="mb-12 border-b border-amber-200 pb-8">
+          <p className="mb-3 text-sm font-bold tracking-wide text-amber-800">Food assistance · Ottawa County</p>
+          <h1 className="max-w-4xl text-balance text-4xl font-bold tracking-tight text-slate-950 sm:text-6xl">Double Up Food Bucks 2026</h1>
+          <p className="mt-4 max-w-3xl text-xl leading-8 text-slate-700">Making fresh produce more affordable for Ottawa County families.</p>
         </div>
 
         {/* Introduction */}
