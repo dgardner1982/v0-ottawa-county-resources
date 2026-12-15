@@ -217,7 +217,7 @@ export default function EducationPage() {
           </div>
         }
       >
-        <a href="#guides" className="btn-sun">Browse substance guides</a>
+        <a href="#guides" className="btn-sun text-base">Browse substance guides</a>
         <Link href="/support-groups" className="inline-flex min-h-12 items-center rounded-full bg-white/10 px-6 font-extrabold text-white ring-1 ring-white/25 transition hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Support groups</Link>
         <Link href="/get-involved" className="inline-flex min-h-12 items-center rounded-full bg-white/10 px-6 font-extrabold text-white ring-1 ring-white/25 transition hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Get involved</Link>
       </DetailHero>
