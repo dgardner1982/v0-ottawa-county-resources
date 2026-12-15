@@ -1,19 +1,31 @@
 export function Footer() {
   return (
-    <footer className="mt-16 border-t border-teal-300/15 bg-slate-950 px-5 py-12 text-white sm:px-8">
-      <div className="mx-auto max-w-7xl text-center">
-        <p className="text-xs font-black uppercase tracking-[0.24em] text-teal-300">Ottawa County, Michigan</p>
-        <p className="mt-3 text-2xl font-black tracking-tight">Ottawa County Recovery Alliance</p>
-        <p className="mx-auto mb-8 mt-4 max-w-3xl text-base leading-7 text-slate-300">
+    <footer className="relative mt-16 overflow-hidden bg-lake-950 px-5 pb-12 pt-20 text-white sm:px-8">
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-teal-400 via-sun-soft to-sun-bright"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-[radial-gradient(60rem_22rem_at_50%_-10%,rgba(255,122,69,0.28),transparent_70%),radial-gradient(40rem_20rem_at_100%_100%,rgba(20,184,166,0.22),transparent_70%)]"
+      />
+      <div className="relative mx-auto max-w-7xl text-center">
+        <p className="text-xs font-extrabold uppercase tracking-[0.28em] text-sun-soft">Ottawa County, Michigan</p>
+        <p className="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">Ottawa County Recovery Alliance</p>
+        <p className="mx-auto mb-10 mt-5 max-w-3xl text-base leading-7 text-teal-50/75">
           The Ottawa County Recovery Alliance is a diverse group of dedicated stakeholders, including healthcare professionals, treatment providers, law enforcement, lawyers, individuals in recovery, and community advocates. Together, we bring our collective expertise and experience to encourage an environment of healing and recovery.
         </p>
-        <div className="border-t border-white/10 pt-7">
-          <p className="mb-2 text-lg font-bold text-white">Interested in joining the coalition?</p>
-          <p className="text-base text-slate-300">
-            Contact Daniel Gardner at <a href="mailto:dgardner@ottawacmh.org" className="font-semibold text-teal-300 underline decoration-teal-300/40 underline-offset-4 transition hover:text-white">dgardner@ottawacmh.org</a>
+        <div className="mx-auto max-w-2xl rounded-3xl border border-white/15 bg-white/5 px-6 py-7 backdrop-blur">
+          <p className="mb-2 font-display text-xl font-bold text-white">Interested in joining the coalition?</p>
+          <p className="text-base text-teal-50/80">
+            Contact Daniel Gardner at <a href="mailto:dgardner@ottawacmh.org" className="font-semibold text-sun-soft underline decoration-sun-soft/40 underline-offset-4 transition hover:text-white">dgardner@ottawacmh.org</a>
           </p>
         </div>
-        <p className="mt-8 text-sm font-semibold uppercase tracking-[0.08em] text-[#35e15c]">Crisis Support: 2-1-1 for Resources <span className="mx-2 text-slate-600">|</span> 988 for Suicide Crisis <span className="mx-2 text-slate-600">|</span> 911 for Emergencies</p>
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-3 text-sm font-bold uppercase tracking-[0.08em]">
+          <a href="tel:211" className="rounded-full bg-white/8 px-5 py-2.5 text-[#24f2a2] ring-1 ring-white/15 transition hover:bg-white/15">2-1-1 for resources</a>
+          <a href="tel:988" className="rounded-full bg-white/8 px-5 py-2.5 text-sun-soft ring-1 ring-white/15 transition hover:bg-white/15">988 for suicide crisis</a>
+          <a href="tel:911" className="rounded-full bg-white/8 px-5 py-2.5 text-[#ff6b6b] ring-1 ring-white/15 transition hover:bg-white/15">911 for emergencies</a>
+        </div>
       </div>
     </footer>
   )

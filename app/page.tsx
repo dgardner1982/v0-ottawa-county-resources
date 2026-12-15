@@ -2,7 +2,7 @@
 
 import { useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
-import { Phone, MapPin, Globe, Search, X } from 'lucide-react';
+import { Phone, MapPin, Globe, Search, X, ArrowRight, BookOpen, Users, HeartHandshake, Clock } from 'lucide-react';
 import { Footer } from '@/components/footer';
 import { ContactForm } from '@/components/contact-form';
 import { SpinningLogo } from '@/components/spinning-logo';
@@ -609,6 +609,41 @@ const CATEGORIES = [
   ),
 ];
 
+type Accent = { chip: string; shadow: string; dot: string; bar: string; pill: string; icon: string; btn: string };
+
+const ACCENTS: Record<string, Accent> = {
+  teal: { chip: 'from-teal-500 to-teal-800', shadow: 'shadow-teal-800/30', dot: 'bg-teal-500', bar: 'from-teal-300 via-teal-500 to-teal-700', pill: 'bg-teal-50 text-teal-800 ring-teal-200', icon: 'bg-teal-50 text-teal-700', btn: 'from-teal-600 to-teal-800 shadow-teal-900/30' },
+  sky: { chip: 'from-sky-500 to-blue-700', shadow: 'shadow-blue-700/30', dot: 'bg-sky-500', bar: 'from-sky-300 via-sky-500 to-blue-600', pill: 'bg-sky-50 text-sky-800 ring-sky-200', icon: 'bg-sky-50 text-sky-700', btn: 'from-sky-600 to-blue-700 shadow-blue-900/30' },
+  violet: { chip: 'from-violet-500 to-purple-800', shadow: 'shadow-violet-800/30', dot: 'bg-violet-500', bar: 'from-fuchsia-300 via-violet-500 to-purple-700', pill: 'bg-violet-50 text-violet-800 ring-violet-200', icon: 'bg-violet-50 text-violet-700', btn: 'from-violet-600 to-purple-800 shadow-violet-900/30' },
+  emerald: { chip: 'from-emerald-500 to-green-800', shadow: 'shadow-emerald-800/30', dot: 'bg-emerald-500', bar: 'from-lime-300 via-emerald-500 to-green-700', pill: 'bg-emerald-50 text-emerald-800 ring-emerald-200', icon: 'bg-emerald-50 text-emerald-700', btn: 'from-emerald-600 to-green-800 shadow-emerald-900/30' },
+  amber: { chip: 'from-amber-500 to-orange-700', shadow: 'shadow-orange-700/30', dot: 'bg-amber-500', bar: 'from-yellow-300 via-amber-500 to-orange-600', pill: 'bg-amber-50 text-amber-900 ring-amber-200', icon: 'bg-amber-50 text-amber-700', btn: 'from-amber-600 to-orange-700 shadow-orange-900/30' },
+  rose: { chip: 'from-rose-500 to-red-700', shadow: 'shadow-rose-700/30', dot: 'bg-rose-500', bar: 'from-pink-300 via-rose-500 to-red-600', pill: 'bg-rose-50 text-rose-800 ring-rose-200', icon: 'bg-rose-50 text-rose-700', btn: 'from-rose-600 to-red-700 shadow-rose-900/30' },
+  orange: { chip: 'from-orange-500 to-red-600', shadow: 'shadow-orange-700/30', dot: 'bg-orange-500', bar: 'from-amber-300 via-orange-500 to-red-500', pill: 'bg-orange-50 text-orange-900 ring-orange-200', icon: 'bg-orange-50 text-orange-700', btn: 'from-orange-500 to-red-600 shadow-orange-900/30' },
+  indigo: { chip: 'from-indigo-500 to-blue-800', shadow: 'shadow-indigo-800/30', dot: 'bg-indigo-500', bar: 'from-blue-300 via-indigo-500 to-indigo-700', pill: 'bg-indigo-50 text-indigo-800 ring-indigo-200', icon: 'bg-indigo-50 text-indigo-700', btn: 'from-indigo-600 to-blue-800 shadow-indigo-900/30' },
+};
+
+const CATEGORY_ACCENT: Record<string, string> = {
+  All: 'teal',
+  'Mental Health': 'violet',
+  Housing: 'sky',
+  Food: 'emerald',
+  'Substance Recovery': 'teal',
+  Seniors: 'amber',
+  Employment: 'indigo',
+  Legal: 'indigo',
+  'Health Care': 'rose',
+  'Clothing and Furniture': 'violet',
+  'Prenatal/Maternal': 'rose',
+  'Medicated Assisted Treatment': 'orange',
+  Dental: 'sky',
+  'Parenting/Youth': 'amber',
+  'Domestic Violence': 'rose',
+  'Overdose Prevention/Free Naloxone(Narcan)': 'orange',
+  'Local Recovery Podcasts': 'violet',
+  'Harm Reduction': 'orange',
+  'Government Services': 'indigo',
+};
+
 function subscribeToCategoryUrl(onChange: () => void) {
   window.addEventListener('popstate', onChange);
   return () => window.removeEventListener('popstate', onChange);
@@ -641,55 +676,116 @@ export default function Home() {
 
   return (
     <>
-  <aside aria-label="Urgent support" className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-b border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-950">
-    <span>Local resources: <a href="tel:211" className="font-bold underline underline-offset-4 hover:text-red-700">Call 2-1-1</a></span>
-    <span>Life-threatening emergency: <a href="tel:911" className="font-bold underline underline-offset-4 hover:text-red-700">Call 9-1-1</a></span>
-    <span>Suicide crisis support: <a href="tel:988" className="font-bold underline underline-offset-4 hover:text-red-700">Call 9-8-8</a></span>
+  <aside aria-label="Urgent support" className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 border-b border-white/10 bg-lake-950 px-4 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-white sm:text-sm">
+    <a href="tel:211" className="inline-flex min-h-8 items-center gap-2 rounded-full bg-white/8 px-4 py-1.5 ring-1 ring-white/15 transition hover:bg-white/15">
+      <span className="text-slate-300">Local resources</span>
+      <span className="font-extrabold text-[#24f2a2]">Call 2-1-1</span>
+    </a>
+    <a href="tel:911" className="inline-flex min-h-8 items-center gap-2 rounded-full bg-white/8 px-4 py-1.5 ring-1 ring-white/15 transition hover:bg-white/15">
+      <span className="text-slate-300">Emergency</span>
+      <span className="font-extrabold text-[#ff6b6b]">Call 9-1-1</span>
+    </a>
+    <a href="tel:988" className="inline-flex min-h-8 items-center gap-2 rounded-full bg-white/8 px-4 py-1.5 ring-1 ring-white/15 transition hover:bg-white/15">
+      <span className="text-slate-300">Suicide crisis</span>
+      <span className="font-extrabold text-sun-soft">Call 9-8-8</span>
+    </a>
   </aside>
 
-      <header className="bg-slate-950 text-white">
-        <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-16 lg:py-20">
-          <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
-            <div className="text-left">
-              <p className="mb-5 text-sm font-semibold text-teal-200">Ottawa County, Michigan</p>
-              <h1 className="max-w-3xl text-balance text-5xl font-bold leading-tight tracking-tight text-white sm:text-6xl lg:text-7xl">
-                Find your next step forward.
-              </h1>
-              <p className="mt-6 max-w-2xl text-pretty text-lg leading-8 text-slate-300 sm:text-xl">
-                A central destination for recovery resources, education, and community support. Built to help you find the right resource without the runaround.
-              </p>
-              <div className="mt-8 flex flex-col items-start gap-5">
-                <Link href="#resources" className="inline-flex min-h-12 items-center justify-center rounded-md bg-teal-700 px-6 py-3 font-semibold text-white transition-colors hover:bg-teal-600 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
-                  Explore resources
+      <header className="hero-lake text-white">
+        <div className="mx-auto flex max-w-6xl flex-col items-center px-5 pb-36 pt-14 text-center sm:px-8 sm:pt-16 lg:pb-44 lg:pt-20">
+          <p className="animate-rise-in inline-flex items-center gap-3 rounded-full border border-white/20 bg-white/10 px-5 py-2 text-sm font-semibold tracking-wide text-teal-50 backdrop-blur">
+            <span className="relative flex size-2.5">
+              <span className="animate-ping-soft absolute inline-flex size-full rounded-full bg-sun-soft" />
+              <span className="relative inline-flex size-2.5 rounded-full bg-sun-soft" />
+            </span>
+            Ottawa County, Michigan
+          </p>
+
+          <div className="animate-rise-in mt-9 w-full max-w-[21rem] [animation-delay:120ms] sm:max-w-md">
+            <div className="animate-float-soft logo-frame">
+              <div className="overflow-hidden rounded-[1.7rem] bg-white p-2.5">
+                <Link href="/" aria-label="Go to Ottawa County Recovery Alliance homepage" className="block">
+                  <SpinningLogo />
                 </Link>
-                <div className="grid w-full max-w-lg grid-cols-2 gap-x-6 gap-y-2">
-                  <Link href="/education" className="inline-flex min-h-11 items-center text-sm font-semibold text-slate-200 underline decoration-slate-500 underline-offset-4 transition-colors hover:text-white">
-                    Learn something new
-                  </Link>
-                  <Link href="/support-groups" className="inline-flex min-h-11 items-center text-sm font-semibold text-slate-200 underline decoration-slate-500 underline-offset-4 transition-colors hover:text-white">
-                    Explore support groups
-                  </Link>
-                  <Link href="/get-involved" className="inline-flex min-h-11 items-center text-sm font-semibold text-slate-200 underline decoration-slate-500 underline-offset-4 transition-colors hover:text-white">
-                    Explore ways to get involved
-                  </Link>
-                </div>
               </div>
             </div>
-            <div className="overflow-hidden rounded-xl border border-white/15 bg-white p-3">
-              <Link href="/" aria-label="Go to Ottawa County Recovery Alliance homepage" className="block">
-                <SpinningLogo />
-              </Link>
-            </div>
           </div>
+
+          <h1 className="animate-rise-in mt-12 max-w-4xl text-balance text-5xl font-extrabold leading-[1.02] tracking-tight text-white [animation-delay:220ms] sm:text-6xl lg:text-7xl">
+            Find your{' '}
+            <span className="bg-gradient-to-r from-amber-200 via-orange-300 to-rose-300 bg-clip-text text-transparent">next step</span>{' '}
+            forward.
+          </h1>
+          <p className="animate-rise-in mt-6 max-w-2xl text-pretty text-lg leading-8 text-teal-50/85 [animation-delay:320ms] sm:text-xl">
+            A central destination for recovery resources, education, and community support. Built to help you find the right resource without the runaround.
+          </p>
+
+          <nav aria-label="Start here" className="animate-rise-in mt-12 grid w-full max-w-5xl grid-cols-1 gap-4 [animation-delay:420ms] sm:grid-cols-2 lg:grid-cols-4">
+            <Link href="#resources" className="glass-tile group">
+              <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-teal-300 to-teal-600 text-white shadow-lg shadow-teal-950/40">
+                <Search aria-hidden="true" className="size-6" />
+              </span>
+              <span className="flex min-w-0 flex-1 flex-col">
+                <span className="font-display text-base font-bold leading-tight">Explore resources</span>
+                <span className="mt-1 text-sm text-teal-50/70">Browse the directory</span>
+              </span>
+              <ArrowRight aria-hidden="true" className="size-5 shrink-0 text-sun-soft transition-transform duration-300 group-hover:translate-x-1" />
+            </Link>
+            <Link href="/education" className="glass-tile group">
+              <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-sky-300 to-blue-600 text-white shadow-lg shadow-blue-950/40">
+                <BookOpen aria-hidden="true" className="size-6" />
+              </span>
+              <span className="flex min-w-0 flex-1 flex-col">
+                <span className="font-display text-base font-bold leading-tight">Learn something new</span>
+                <span className="mt-1 text-sm text-teal-50/70">Education guides</span>
+              </span>
+              <ArrowRight aria-hidden="true" className="size-5 shrink-0 text-sun-soft transition-transform duration-300 group-hover:translate-x-1" />
+            </Link>
+            <Link href="/support-groups" className="glass-tile group">
+              <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-fuchsia-300 to-violet-600 text-white shadow-lg shadow-violet-950/40">
+                <Users aria-hidden="true" className="size-6" />
+              </span>
+              <span className="flex min-w-0 flex-1 flex-col">
+                <span className="font-display text-base font-bold leading-tight">Explore support groups</span>
+                <span className="mt-1 text-sm text-teal-50/70">Find your community</span>
+              </span>
+              <ArrowRight aria-hidden="true" className="size-5 shrink-0 text-sun-soft transition-transform duration-300 group-hover:translate-x-1" />
+            </Link>
+            <Link href="/get-involved" className="glass-tile group">
+              <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-amber-300 to-orange-600 text-white shadow-lg shadow-orange-950/40">
+                <HeartHandshake aria-hidden="true" className="size-6" />
+              </span>
+              <span className="flex min-w-0 flex-1 flex-col">
+                <span className="font-display text-base font-bold leading-tight">Explore ways to get involved</span>
+                <span className="mt-1 text-sm text-teal-50/70">Give back locally</span>
+              </span>
+              <ArrowRight aria-hidden="true" className="size-5 shrink-0 text-sun-soft transition-transform duration-300 group-hover:translate-x-1" />
+            </Link>
+          </nav>
+        </div>
+
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-20 overflow-hidden sm:h-28">
+          <div className="wave-track absolute bottom-0 h-full opacity-40">
+            <svg viewBox="0 0 1440 120" preserveAspectRatio="none" className="h-full w-1/2 fill-white/40">
+              <path d="M0,64 C180,110 360,18 540,52 C720,86 900,112 1080,60 C1260,8 1350,40 1440,64 L1440,120 L0,120 Z" />
+            </svg>
+            <svg viewBox="0 0 1440 120" preserveAspectRatio="none" className="h-full w-1/2 fill-white/40">
+              <path d="M0,64 C180,110 360,18 540,52 C720,86 900,112 1080,60 C1260,8 1350,40 1440,64 L1440,120 L0,120 Z" />
+            </svg>
+          </div>
+          <svg viewBox="0 0 1440 120" preserveAspectRatio="none" className="absolute bottom-0 h-3/4 w-full fill-background">
+            <path d="M0,70 C240,20 480,110 720,70 C960,30 1200,100 1440,60 L1440,120 L0,120 Z" />
+          </svg>
         </div>
       </header>
 
-      <main id="resources" className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
-        <div className="mb-8 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+      <main id="resources" className="mx-auto max-w-7xl px-5 pb-16 pt-6 sm:px-8 lg:pb-24 lg:pt-10">
+        <div className="mb-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="mb-2 text-sm font-semibold text-teal-800">Ottawa County directory</p>
-            <h2 className="text-balance text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">Start where you are.</h2>
-            <p className="mt-3 max-w-xl text-base leading-7 text-slate-600">Search by need, browse by category, and connect directly with people who can help.</p>
+            <p className="mb-3 text-sm font-bold uppercase tracking-[0.18em] text-sun">Ottawa County directory</p>
+            <h2 className="text-balance text-4xl font-extrabold tracking-tight text-lake-950 sm:text-5xl">Start where you are.</h2>
+            <span className="section-title-bar mt-4" aria-hidden="true" />
+            <p className="mt-4 max-w-xl text-base leading-7 text-slate-600">Search by need, browse by category, and connect directly with people who can help.</p>
           </div>
           <div className="relative w-full lg:max-w-md">
             <label htmlFor="resource-search" className="sr-only">Search resources</label>
@@ -699,27 +795,31 @@ export default function Home() {
               placeholder="Search resources..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="min-h-12 w-full rounded-md border border-slate-300 bg-white px-4 py-3 pr-12 text-base outline-none transition-colors placeholder:text-slate-500 focus:border-teal-700 focus:ring-2 focus:ring-teal-700/20"
+              className="min-h-14 w-full rounded-full border border-slate-200 bg-white px-6 py-3 pr-14 text-base shadow-[0_18px_40px_-26px_rgba(6,32,44,0.6)] outline-none transition placeholder:text-slate-500 focus:border-teal-600 focus:ring-4 focus:ring-teal-500/20"
             />
-            <Search aria-hidden="true" className="pointer-events-none absolute right-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-500" />
+            <span aria-hidden="true" className="pointer-events-none absolute right-2.5 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-gradient-to-br from-teal-500 to-teal-800 text-white">
+              <Search className="size-5" />
+            </span>
           </div>
         </div>
 
-        <div role="group" aria-label="Filter resources by category" className="mb-10 flex flex-wrap gap-2">
+        <div role="group" aria-label="Filter resources by category" className="mb-12 flex flex-wrap gap-2.5">
           {categories.map((cat) => {
-            const colors = getCategoryColor();
+            const accent = ACCENTS[CATEGORY_ACCENT[cat] ?? 'teal'];
+            const isActive = activeCategory === cat;
             return (
               <button
                 key={cat}
                 type="button"
-                aria-pressed={activeCategory === cat}
+                aria-pressed={isActive}
                 onClick={() => setSelectedCategory(cat)}
-                className={`min-h-11 rounded-md border px-4 py-2 text-sm font-medium leading-tight transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 ${
-                  activeCategory === cat
-                    ? `${colors.button} border-teal-800 text-white`
-                    : "border-slate-300 bg-white text-slate-700 hover:border-teal-700 hover:text-teal-800"
+                className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold leading-tight transition duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 ${
+                  isActive
+                    ? `border-transparent bg-gradient-to-br ${accent.chip} text-white shadow-lg ${accent.shadow}`
+                    : "border-slate-200 bg-white text-slate-700 shadow-sm hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md"
                 }`}
               >
+                <span aria-hidden="true" className={`size-2 rounded-full ${isActive ? 'bg-white/90' : accent.dot}`} />
                 {cat}
               </button>
             );
@@ -879,20 +979,25 @@ export default function Home() {
           </div>
         )}
 
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {filtered.length > 0 ? (
             filtered.map((resource, idx) => {
+              const accent = ACCENTS[CATEGORY_ACCENT[resource.category] ?? 'teal'];
               return (
-                <article key={idx} className="flex h-full flex-col rounded-lg border border-slate-200 bg-white p-5">
-                  <div className="mb-3">
-                    <p className="mb-2 text-xs font-semibold text-teal-800">{resource.category}</p>
-                    <h3 className="text-lg font-semibold leading-snug text-slate-900">{resource.name}</h3>
+                <article key={idx} className="dir-card">
+                  <span aria-hidden="true" className={`absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r ${accent.bar}`} />
+                  <div className="mb-4 mt-1">
+                    <p className={`mb-3 inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-bold ring-1 ${accent.pill}`}>
+                      <span aria-hidden="true" className={`size-1.5 rounded-full ${accent.dot}`} />
+                      {resource.category}
+                    </p>
+                    <h3 className="text-xl font-bold leading-snug tracking-tight text-lake-950">{resource.name}</h3>
                   </div>
-                  <p className="mb-5 text-sm leading-6 text-slate-700">{resource.info}</p>
-                  <div className="space-y-3 text-sm leading-6">
+                  <p className="mb-6 text-sm leading-6 text-slate-600">{resource.info}</p>
+                  <div className="mb-6 space-y-3 text-sm leading-6">
                     {resource.address && (
                       <div className="flex gap-3 items-start">
-                        <MapPin size={18} className="text-teal-600 flex-shrink-0 mt-0.5" />
+                        <span className={`flex size-8 shrink-0 items-center justify-center rounded-lg ${accent.icon}`}><MapPin size={16} /></span>
                         {resource.address === "Multiple Locations" && resource.locations ? (
                           <div className="flex flex-col gap-1">
                             <button
@@ -916,13 +1021,13 @@ export default function Home() {
                     )}
                     {resource.phone !== "See Locations" && (
                       <div className="flex gap-3 items-center">
-                        {resource.name !== "Smile Help Now" && <Phone size={18} className="text-teal-600 flex-shrink-0" />}
+                        {resource.name !== "Smile Help Now" && <span className={`flex size-8 shrink-0 items-center justify-center rounded-lg ${accent.icon}`}><Phone size={16} /></span>}
                         <PhoneLink phoneNumber={resource.phone} displayText={resource.phone} />
                       </div>
                     )}
                     {resource.website && (
                       <div className="flex gap-3 items-center">
-                        <Globe size={18} className="text-teal-600 flex-shrink-0" />
+                        <span className={`flex size-8 shrink-0 items-center justify-center rounded-lg ${accent.icon}`}><Globe size={16} /></span>
                         <a href={resource.website} target="_blank" rel="noopener noreferrer" className="text-teal-800 font-medium underline underline-offset-2 hover:text-teal-950">
                           {(() => {
                             try {
@@ -936,7 +1041,7 @@ export default function Home() {
                     )}
                     {resource.secondaryWebsite && (
                       <div className="flex gap-3 items-center">
-                        <Globe size={18} className="text-teal-600 flex-shrink-0" />
+                        <span className={`flex size-8 shrink-0 items-center justify-center rounded-lg ${accent.icon}`}><Globe size={16} /></span>
                         <a href={resource.secondaryWebsite} target="_blank" rel="noopener noreferrer" className="text-teal-800 font-medium underline underline-offset-2 hover:text-teal-950">
                           Find a meeting
                         </a>
@@ -950,7 +1055,7 @@ export default function Home() {
                     {resource.officeAddress && (
                       <div className="pt-3 border-t border-gray-300 mt-3">
                         <div className="flex gap-3 items-start">
-                          <MapPin size={18} className="text-teal-600 flex-shrink-0 mt-0.5" />
+                          <span className={`flex size-8 shrink-0 items-center justify-center rounded-lg ${accent.icon}`}><MapPin size={16} /></span>
                           <a 
                             href={`https://maps.google.com/?q=${encodeURIComponent(resource.officeAddress.replace(/Office, /, '').replace(/Spring Lake, /, ''))}`}
                             target="_blank"
@@ -964,13 +1069,13 @@ export default function Home() {
                     )}
                     {resource.officePhone && (
                       <div className="flex gap-3 items-center">
-                        <Phone size={18} className="text-teal-600 flex-shrink-0" />
+                        <span className={`flex size-8 shrink-0 items-center justify-center rounded-lg ${accent.icon}`}><Phone size={16} /></span>
                         <PhoneLink phoneNumber={resource.officePhone} displayText={resource.officePhone} />
                       </div>
                     )}
                     {resource.officeWebsite && (
                       <div className="flex gap-3 items-center">
-                        <Globe size={18} className="text-teal-600 flex-shrink-0" />
+                        <span className={`flex size-8 shrink-0 items-center justify-center rounded-lg ${accent.icon}`}><Globe size={16} /></span>
                         <a href={resource.officeWebsite} target="_blank" rel="noopener noreferrer" className="text-teal-700 font-bold hover:underline">
                           {(() => {
                             try {
@@ -994,8 +1099,8 @@ export default function Home() {
                     )}
                   </div>
                   {resource.link ? (
-                    <Link href={resource.link}>
-                      <button className="mt-auto block min-h-11 w-full rounded-md bg-teal-800 px-4 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-teal-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-800 cursor-pointer">
+                    <Link href={resource.link} className="mt-auto block">
+                      <button className={`mt-auto inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-br ${accent.btn} px-5 py-3 text-center text-sm font-bold text-white shadow-lg transition duration-200 hover:-translate-y-0.5 hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-800`}>
                         See Locations
                       </button>
                     </Link>
@@ -1010,8 +1115,9 @@ export default function Home() {
                           alert(`Phone number copied: ${resource.phone}`);
                         }
                       }}
-                      className="mt-auto block min-h-11 w-full rounded-md bg-teal-800 px-4 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-teal-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-800 cursor-pointer"
+                      className={`mt-auto inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-br ${accent.btn} px-5 py-3 text-center text-sm font-bold text-white shadow-lg transition duration-200 hover:-translate-y-0.5 hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-800`}
                     >
+                      <Phone size={16} aria-hidden="true" />
                       Call Now
                     </a>
                   )}
