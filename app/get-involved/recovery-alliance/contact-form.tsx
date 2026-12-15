@@ -2,7 +2,7 @@
 
 import { FormEvent, useState } from "react"
 
-export default function ContactForm({ onCancel }: { onCancel: () => void }) {
+export default function ContactForm({ organization, onCancel }: { organization: "Ottawa County Recovery Alliance" | "OSAP"; onCancel: () => void }) {
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle")
   const [errorMessage, setErrorMessage] = useState("")
 
@@ -19,6 +19,7 @@ export default function ContactForm({ onCancel }: { onCancel: () => void }) {
         name: form.get("name"),
         email: form.get("email"),
         message: form.get("message"),
+        organization,
       }),
     })
 
