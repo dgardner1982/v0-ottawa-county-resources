@@ -69,14 +69,14 @@ const substanceSlugs = [
   'mescaline', 'methadone', 'methamphetamine', 'modafinil', 'morphine', 'nicotine', 'nitazine',
   'nitrous-oxide', 'oxycodone', 'oxymorphone', 'parafluorofentanyl', 'pcp', 'phenibut', 'pregabalin',
   'psilocybin', 'ritalin', 'salvia', 'solvents-aerosols', 'suboxone', 'synthetic-cannabinoids',
-  '5-meo-dmt', 'amanita-muscaria', 'ayahuasca', 'blue-lotus', 'caffeine', 'datura', 'ephedrine', 'ibogaine', 'kanna', 'khat', 'mda', 'mgm-15', 'nbome', 'phentermine', 'propylhexedrine',
+  '5-meo-dmt', 'amanita-muscaria', 'ayahuasca', 'blue-lotus', 'caffeine', 'datura', 'ephedrine', 'ibogaine', 'kanna', 'khat', 'loperamide', 'mda', 'mgm-15', 'nbome', 'phentermine', 'promethazine', 'propylhexedrine', 'sarms',
   'synthetic-cathinones', 'tapentadol', 'thc', 'tianeptine', 'tramadol', 'vyvanse', 'xylazine', 'zaleplon', 'zolpidem',
 ]
 
 const substanceNames: Record<string, string> = {
   '2c-b': '2C-B', '7-hydroxymitragynine': '7-Hydroxymitragynine', dmt: 'DMT', ghb: 'GHB',
   lsd: 'LSD', mdma: 'MDMA', pcp: 'PCP', thc: 'THC', gbl: 'GBL', '1-4-butanediol': '1,4-Butanediol',
-  '5-meo-dmt': '5-MeO-DMT', mda: 'MDA', 'mgm-15': 'MGM-15', nbome: 'NBOMe', ephedrine: 'Ephedrine and Pseudoephedrine',
+  '5-meo-dmt': '5-MeO-DMT', mda: 'MDA', 'mgm-15': 'MGM-15', nbome: 'NBOMe', sarms: 'SARMs', ephedrine: 'Ephedrine and Pseudoephedrine',
 }
 
 const substanceAliases: Record<string, string[]> = {
@@ -97,6 +97,9 @@ const substanceAliases: Record<string, string[]> = {
   '1-4-butanediol': ['1,4-butanediol', 'butanediol', '1,4-bdo', 'bdo'],
   eszopiclone: ['lunesta'],
   zaleplon: ['sonata'],
+  loperamide: ['imodium', 'poor mans methadone'],
+  promethazine: ['phenergan', 'lean', 'purple drank', 'sizzurp'],
+  sarms: ['ostarine', 'mk-2866', 'ligandrol', 'lgd-4033', 'rad-140', 'testolone', 'andarine', 'selective androgen receptor modulators'],
   nbome: ['25i-nbome', '25c-nbome', 'n-bomb', 'nbomb'],
   'mgm-15': ['mgm15', 'dihydro-7-hydroxymitragynine'],
   'blue-lotus': ['nymphaea caerulea', 'blue lily'],

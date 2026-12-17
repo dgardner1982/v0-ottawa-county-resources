@@ -125,6 +125,9 @@ export default function EducationPage() {
     { name: "Zaleplon", symbol: Pill, slug: "zaleplon", color: "border-violet-600", bgColor: "bg-violet-50" },
     { name: "Baclofen", symbol: Pill, slug: "baclofen", color: "border-slate-700", bgColor: "bg-slate-50" },
     { name: "Diphenhydramine", symbol: Pill, slug: "diphenhydramine", color: "border-amber-600", bgColor: "bg-amber-50" },
+    { name: "Loperamide (Imodium)", symbol: Pill, slug: "loperamide", color: "border-rose-600", bgColor: "bg-rose-50" },
+    { name: "Promethazine (Phenergan)", symbol: Pill, slug: "promethazine", color: "border-purple-600", bgColor: "bg-purple-50" },
+    { name: "SARMs", symbol: Zap, slug: "sarms", color: "border-orange-600", bgColor: "bg-orange-50" },
     { name: "Xylazine", symbol: FlaskConical, slug: "xylazine", color: "border-purple-500", bgColor: "bg-purple-50" },
     { name: "MGM-15", symbol: Leaf, slug: "mgm-15", color: "border-lime-600", bgColor: "bg-lime-50" },
     { name: "Blue Lotus", symbol: Leaf, slug: "blue-lotus", color: "border-sky-600", bgColor: "bg-sky-50" },
@@ -233,16 +236,19 @@ export default function EducationPage() {
     'phentermine': '/drug-images/phentermine.jpg',
     'mda': '/drug-images/mda.jpg',
     'khat': '/drug-images/khat.jpg',
+    'loperamide': '/drug-images/loperamide.jpg',
+    'promethazine': '/drug-images/promethazine.jpg',
+    'sarms': '/drug-images/sarms.jpg',
   };
 
   const categories = [
-    { name: 'Opioids & Pain Medications', eyebrow: 'High overdose risk', description: 'Guides covering opioid effects, dependence, interactions, and emergency response.', slugs: ['fentanyl', 'carfentanil', 'parafluorofentanyl', 'heroin', 'oxycodone', 'hydrocodone', 'hydromorphone', 'codeine', 'tramadol', 'oxymorphone', 'morphine', 'methadone', 'suboxone', 'nitazine', 'meperidine', 'tapentadol', 'cyclorphine', 'mgm-15'] },
-    { name: 'Sedatives & Depressants', eyebrow: 'Slow the nervous system', description: 'Learn how sedatives affect breathing, coordination, dependence, and withdrawal.', slugs: ['alcohol', 'bromazolam', 'alprazolam', 'clonazepam', 'diazepam', 'lorazepam', 'etizolam', 'flualprazolam', 'clonazolam', 'flubromazepam', 'barbiturates', 'carisoprodol', 'cyclobenzaprine', 'baclofen', 'ghb', 'gbl', '1-4-butanediol', 'zolpidem', 'eszopiclone', 'zaleplon', 'diphenhydramine', 'pregabalin', 'gabapentin', 'xylazine', 'medetomidine'] },
+    { name: 'Opioids & Pain Medications', eyebrow: 'High overdose risk', description: 'Guides covering opioid effects, dependence, interactions, and emergency response.', slugs: ['fentanyl', 'carfentanil', 'parafluorofentanyl', 'heroin', 'oxycodone', 'hydrocodone', 'hydromorphone', 'codeine', 'tramadol', 'oxymorphone', 'morphine', 'methadone', 'suboxone', 'nitazine', 'meperidine', 'tapentadol', 'cyclorphine', 'mgm-15', 'loperamide'] },
+    { name: 'Sedatives & Depressants', eyebrow: 'Slow the nervous system', description: 'Learn how sedatives affect breathing, coordination, dependence, and withdrawal.', slugs: ['alcohol', 'bromazolam', 'alprazolam', 'clonazepam', 'diazepam', 'lorazepam', 'etizolam', 'flualprazolam', 'clonazolam', 'flubromazepam', 'barbiturates', 'carisoprodol', 'cyclobenzaprine', 'baclofen', 'ghb', 'gbl', '1-4-butanediol', 'zolpidem', 'eszopiclone', 'zaleplon', 'diphenhydramine', 'pregabalin', 'gabapentin', 'xylazine', 'medetomidine', 'promethazine'] },
     { name: 'Stimulants', eyebrow: 'Energy & alertness', description: 'Understand stimulant effects, cardiovascular risks, and safer response steps.', slugs: ['adderall', 'methamphetamine', 'cocaine', 'crack-cocaine', 'vyvanse', 'dexmethylphenidate', 'modafinil', 'ritalin', 'synthetic-cathinones', 'nicotine', 'caffeine', 'propylhexedrine', 'ephedrine', 'phentermine', 'khat'] },
     { name: 'Psychedelics & Dissociatives', eyebrow: 'Perception & consciousness', description: 'Explore altered perception, dissociation, set and setting, and acute safety concerns.', slugs: ['lsd', 'psilocybin', 'dmt', 'mescaline', '2c-b', 'salvia', 'pcp', 'ketamine', 'dextromethorphan', 'mdma', 'nbome', 'mda', 'ayahuasca', '5-meo-dmt', 'ibogaine'] },
     { name: 'Cannabinoids & Plant-Based Substances', eyebrow: 'Botanical & cannabinoid guides', description: 'Clear information about cannabis products, kratom, and synthetic cannabinoids.', slugs: ['thc', 'hemp-derived-cannabinoids', 'synthetic-cannabinoids', 'kratom', '7-hydroxymitragynine', 'kava', 'blue-lotus', 'kanna', 'amanita-muscaria', 'datura'] },
     { name: 'Inhalants', eyebrow: 'Household and pressurized products', description: 'Learn about duster, poppers, nitrous oxide, and volatile solvents or aerosols that can cause sudden oxygen loss and cardiac arrest.', slugs: ['duster', 'alkyl-nitrites', 'nitrous-oxide', 'solvents-aerosols'] },
-    { name: 'Other Substances', eyebrow: 'Additional guides', description: 'Additional substances and products with unique effects or exposure risks.', slugs: ['anabolic-steroids', 'phenibut', 'tianeptine'] },
+    { name: 'Other Substances', eyebrow: 'Additional guides', description: 'Additional substances and products with unique effects or exposure risks.', slugs: ['anabolic-steroids', 'sarms', 'phenibut', 'tianeptine'] },
   ];
 
   const aliases: Record<string, string> = {
@@ -282,6 +288,9 @@ export default function EducationPage() {
     zaleplon: 'Sonata',
     baclofen: 'Lioresal',
     diphenhydramine: 'Benadryl',
+    loperamide: 'Imodium',
+    promethazine: 'Phenergan / Lean',
+    sarms: 'Ostarine / Ligandrol / RAD-140',
     '7-hydroxymitragynine': '7-OH',
     dextromethorphan: 'DXM / Delsym / Robitussin',
     'alkyl-nitrites': 'Poppers',

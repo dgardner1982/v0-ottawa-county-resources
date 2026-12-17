@@ -428,5 +428,20 @@
     "page": "https://commons.wikimedia.org/wiki/File:7-Hydroxymitragynine_(7-OH)_Products_(54639402393).jpg",
     "license": "Public domain",
     "artist": "The U.S. Food and Drug Administration"
+  },
+  "loperamide": {
+    "page": "https://commons.wikimedia.org/wiki/File:Loperamide.svg",
+    "license": "Public domain",
+    "artist": "Yikrazuul"
+  },
+  "promethazine": {
+    "page": "https://commons.wikimedia.org/wiki/File:Promethazine.svg",
+    "license": "Public domain",
+    "artist": "Minutemen"
+  },
+  "sarms": {
+    "page": "https://commons.wikimedia.org/wiki/File:Ostarine.svg",
+    "license": "Public domain",
+    "artist": "Ronhjones"
   }
 }
