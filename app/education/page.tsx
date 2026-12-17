@@ -248,7 +248,8 @@ export default function EducationPage() {
     { name: 'Psychedelics & Dissociatives', eyebrow: 'Perception & consciousness', description: 'Explore altered perception, dissociation, set and setting, and acute safety concerns.', slugs: ['lsd', 'psilocybin', 'dmt', 'mescaline', '2c-b', 'salvia', 'pcp', 'ketamine', 'dextromethorphan', 'mdma', 'nbome', 'mda', 'ayahuasca', '5-meo-dmt', 'ibogaine'] },
     { name: 'Cannabinoids & Plant-Based Substances', eyebrow: 'Botanical & cannabinoid guides', description: 'Clear information about cannabis products, kratom, and synthetic cannabinoids.', slugs: ['thc', 'hemp-derived-cannabinoids', 'synthetic-cannabinoids', 'kratom', '7-hydroxymitragynine', 'kava', 'blue-lotus', 'kanna', 'amanita-muscaria', 'datura'] },
     { name: 'Inhalants', eyebrow: 'Household and pressurized products', description: 'Learn about duster, poppers, nitrous oxide, and volatile solvents or aerosols that can cause sudden oxygen loss and cardiac arrest.', slugs: ['duster', 'alkyl-nitrites', 'nitrous-oxide', 'solvents-aerosols'] },
-    { name: 'Other Substances', eyebrow: 'Additional guides', description: 'Additional substances and products with unique effects or exposure risks.', slugs: ['anabolic-steroids', 'sarms', 'phenibut', 'tianeptine'] },
+    { name: 'Performance & Appearance Enhancing Drugs', eyebrow: 'Hormonal & muscle-building', description: 'Understand anabolic steroids and SARMs, including hormone suppression, organ strain, product quality concerns, and post-cycle risks.', slugs: ['anabolic-steroids', 'sarms'] },
+    { name: 'Other Substances', eyebrow: 'Additional guides', description: 'Additional substances and products with unique effects or exposure risks.', slugs: ['phenibut', 'tianeptine'] },
   ];
 
   const aliases: Record<string, string> = {
