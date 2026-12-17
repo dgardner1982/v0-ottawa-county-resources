@@ -557,6 +557,69 @@ function SecondChanceModal({ isOpen, onClose }: { isOpen: boolean; onClose: () =
   );
 }
 
+// Recovery Friendly Workplaces in Ottawa County Modal Component
+function RFWModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
+  if (!isOpen) return null;
+
+  return (
+    <div className="fixed inset-0 bg-black bg-opacity-50 z-[100] flex items-center justify-center p-4">
+      <div className="bg-white rounded-lg max-h-[90vh] overflow-y-auto w-full max-w-4xl shadow-2xl">
+        <div className="sticky top-0 bg-emerald-700 text-white p-6 flex items-center justify-between border-b-4 border-emerald-900">
+          <h2 className="text-3xl font-bold">Recovery Friendly Workplaces in Ottawa County</h2>
+          <button onClick={onClose} aria-label="Close" className="hover:bg-emerald-800 p-2 rounded transition">
+            <X size={28} />
+          </button>
+        </div>
+
+        <div className="p-8 space-y-8">
+          <div className="bg-emerald-50 border-l-4 border-emerald-700 p-6 rounded-lg">
+            <p className="text-gray-800 font-medium text-lg">
+              These Ottawa County employers have chosen to go above and beyond in supporting employees in or seeking recovery from substance use or mental health disorders.
+            </p>
+          </div>
+
+          <div className="bg-emerald-100 border-b-4 border-emerald-600 rounded-lg p-6 shadow-md">
+            <h3 className="text-2xl font-bold text-gray-900 mb-3">Harbor Industries, Inc.</h3>
+            <p className="text-gray-700 mb-4 font-medium">
+              Harbor specializes in providing end-to-end solutions that help businesses grow sales and optimize operations across Custom Retail, Convenience Retail, Digital Signage, and Casework production. We are committed to delivering innovative and customized solutions designed to enhance customer engagement and improve in-store experiences. We have been in business over 80 years, and have manufacturing facilities in Grand Haven and Charlevoix, Michigan.
+            </p>
+            <div className="space-y-3 text-sm leading-6">
+              <div className="flex gap-3 items-center">
+                <Phone size={18} className="text-emerald-700 flex-shrink-0" />
+                <a href="tel:616-842-5330" className="text-emerald-800 font-bold hover:underline">616-842-5330</a>
+              </div>
+              <div className="flex gap-3 items-center">
+                <Globe size={18} className="text-emerald-700 flex-shrink-0" />
+                <a href="mailto:department_hr@harborretail.com" className="text-emerald-800 font-bold hover:underline break-all">department_hr@harborretail.com</a>
+              </div>
+              <div className="flex gap-3 items-center">
+                <Globe size={18} className="text-emerald-700 flex-shrink-0" />
+                <a
+                  href="https://recruitingbypaycor.com/career/CareerHome.action?clientId=8a7883d08bd4f76e018c21d715c71878"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-emerald-800 font-bold hover:underline"
+                >
+                  View open positions at Harbor Industries
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="sticky bottom-0 bg-white border-t-2 border-emerald-200 p-4 flex justify-end">
+          <button
+            onClick={onClose}
+            className="bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-6 py-3 rounded-lg transition"
+          >
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 // MCDC Locations Modal Component
 function MCDCLocationsModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
   if (!isOpen) return null;
@@ -660,6 +723,7 @@ export default function Home() {
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const activeCategory = selectedCategory ?? categoryFromUrl;
   const [showSecondChanceModal, setShowSecondChanceModal] = useState(false);
+  const [showRFWModal, setShowRFWModal] = useState(false);
   const [showMCDCLocations, setShowMCDCLocations] = useState(false);
 
   const categories = CATEGORIES;
@@ -871,6 +935,29 @@ export default function Home() {
               >
                 Learn More About Double Up Food Bucks
               </a>
+            </div>
+          </div>
+        )}
+
+        {activeCategory === 'Employment' && (
+          <div className="mb-8 p-6 bg-gradient-to-r from-emerald-700 to-teal-600 text-white rounded-lg shadow-lg">
+            <h3 className="text-2xl font-bold mb-3">Recovery Friendly Workplace (RFW)</h3>
+            <p className="mb-4">RFW campaign was originally envisioned and developed in New Hampshire and has since grown to include several initiatives across the country including Michigan. An RFW is a business or organization that chooses to go above and beyond in supporting employees by creating a workplace culture that supports people in or seeking recovery from substance use or mental health disorders, as well as those family members, loved ones, and community members impacted.</p>
+            <div className="flex flex-wrap gap-3">
+              <a
+                href="https://recoveryfriendlymi.org"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block bg-white text-emerald-800 hover:bg-emerald-50 font-bold px-6 py-3 rounded-lg transition text-lg"
+              >
+                Click here for more information
+              </a>
+              <button
+                onClick={() => setShowRFWModal(true)}
+                className="bg-emerald-900 text-white hover:bg-emerald-950 border-2 border-white font-bold px-6 py-3 rounded-lg transition text-lg"
+              >
+                RFWs in Ottawa County
+              </button>
             </div>
           </div>
         )}
@@ -1136,6 +1223,7 @@ export default function Home() {
       <Footer />
       <MCDCLocationsModal isOpen={showMCDCLocations} onClose={() => setShowMCDCLocations(false)} />
       <SecondChanceModal isOpen={showSecondChanceModal} onClose={() => setShowSecondChanceModal(false)} />
+      <RFWModal isOpen={showRFWModal} onClose={() => setShowRFWModal(false)} />
     </>
   )
 }
