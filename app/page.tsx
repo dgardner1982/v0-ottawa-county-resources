@@ -945,7 +945,7 @@ export default function Home() {
             <p className="mb-4">RFW campaign was originally envisioned and developed in New Hampshire and has since grown to include several initiatives across the country including Michigan. An RFW is a business or organization that chooses to go above and beyond in supporting employees by creating a workplace culture that supports people in or seeking recovery from substance use or mental health disorders, as well as those family members, loved ones, and community members impacted.</p>
             <div className="flex flex-wrap gap-3">
               <a
-                href="https://recoveryfriendlymi.org"
+                href="https://recoveryfriendlymi.com"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-block bg-white text-emerald-800 hover:bg-emerald-50 font-bold px-6 py-3 rounded-lg transition text-lg"
