@@ -10,7 +10,7 @@ type OpioidKind = 'hydrocodone' | 'hydromorphone' | 'codeine' | 'tramadol' | 'ox
 const guides = {
   hydrocodone: {
     title: 'Hydrocodone',
-    subtitle: '(Vicodin, Norco, Lortab)',
+    subtitle: '(Vicodin / Norco / Lortab)',
     intro: 'A semi-synthetic opioid used for moderate-to-severe pain, with serious respiratory, counterfeit-pill, and acetaminophen toxicity risks.',
     classification: 'Semi-synthetic morphinan opioid and Schedule II narcotic analgesic. It is a full mu-opioid receptor agonist that reduces pain signaling and can suppress respiratory drive in the brainstem.',
     context: 'Prescribed for acute or chronic pain and sometimes cough suppression. Combination tablets commonly pair hydrocodone with 325 mg of acetaminophen; unregulated pills may contain fentanyl or nitazene analogues.',
@@ -29,7 +29,7 @@ const guides = {
     interactions: 'Benzodiazepines, alcohol, xylazine, and medetomidine can intensify respiratory suppression, hypotension, bradycardia, and deep sedation.',
   },
   codeine: {
-    title: 'Codeine', subtitle: '(3-Methylmorphine)',
+    title: 'Codeine', subtitle: '(Tylenol with Codeine)',
     intro: 'A weak opioid prodrug whose effects vary widely with CYP2D6 metabolism and whose combination products can create additional overdose risks.',
     classification: 'A naturally occurring phenanthrene alkaloid and opioid analgesic/antitussive. About 5% to 10% may be converted by CYP2D6 into morphine; poor and ultra-rapid metabolizers can experience very different effects.',
     context: 'Used for selected pain and cough indications, including acetaminophen combinations and promethazine/codeine syrup. Counterfeit syrup and tablets may contain fentanyl or nitazene analogues.',
@@ -56,7 +56,7 @@ const guides = {
     interactions: 'Benzodiazepines, alcohol, gabapentinoids, muscle relaxants, and other sedatives can eliminate the margin for safe breathing.',
   },
   morphine: {
-    title: 'Morphine', subtitle: '(M, Miss Emma, Morph)',
+    title: 'Morphine', subtitle: '(MS Contin, Kadian)',
     intro: 'The clinical reference opioid: a full mu-opioid agonist with powerful analgesic effects and serious respiratory, gastrointestinal, and dependence risks.',
     classification: 'A naturally occurring phenanthrene alkaloid and Schedule II narcotic analgesic. Its metabolites include M3G, which can contribute to neurotoxicity, and M6G, a potent opioid metabolite that can accumulate with renal impairment.',
     context: 'Used for moderate to severe pain, acute pulmonary edema, and selected cardiac pain. It is available in oral, extended-release, injectable, and epidural formulations and may be diverted from clinical settings.',
