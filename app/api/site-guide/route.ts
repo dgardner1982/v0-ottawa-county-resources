@@ -62,8 +62,8 @@ const resourceCategories = [
 
 const substanceSlugs = [
   '2c-b', '7-hydroxymitragynine', 'adderall', 'alcohol', 'alkyl-nitrites', 'alprazolam',
-  'anabolic-steroids', 'barbiturates', 'bromazolam', 'carfentanil', 'carisoprodol', 'cocaine',
-  'codeine', 'crack-cocaine', 'cyclorphine', 'dexmethylphenidate', 'dextromethorphan', 'dmt',
+  'anabolic-steroids', 'barbiturates', 'bromazolam', 'carfentanil', 'carisoprodol', 'clonazepam', 'cocaine',
+  'codeine', 'crack-cocaine', 'cyclobenzaprine', 'cyclorphine', 'dexmethylphenidate', 'dextromethorphan', 'diazepam', 'dmt',
   'duster', 'fentanyl', 'gabapentin', 'ghb', 'hemp-derived-cannabinoids', 'heroin', 'hydrocodone',
   'hydromorphone', 'kava', 'ketamine', 'kratom', 'lsd', 'mdma', 'medetomidine', 'meperidine',
   'mescaline', 'methadone', 'methamphetamine', 'modafinil', 'morphine', 'nicotine', 'nitazine',
@@ -84,6 +84,10 @@ const substanceAliases: Record<string, string[]> = {
   alprazolam: ['xanax'],
   'anabolic-steroids': ['steroids', 'anabolic steroids'],
   carisoprodol: ['soma'],
+  clonazepam: ['klonopin', 'k-pin', 'k-pins'],
+  cyclobenzaprine: ['flexeril', 'amrix', 'flexies'],
+  diazepam: ['valium', 'blues'],
+  lorazepam: ['ativan'],
   cocaine: ['coke'],
   'crack-cocaine': ['crack'],
   dmt: ['dimethyltryptamine'],

@@ -283,5 +283,25 @@
     "page": "https://commons.wikimedia.org/wiki/File:Fentanyl-azepane_structure.png",
     "license": "Public domain",
     "artist": "Meodipt (talk)"
+  },
+  "cyclobenzaprine": {
+    "page": "https://commons.wikimedia.org/wiki/File:Cyclobenzaprine_10mg_Tablets.jpg",
+    "license": "CC BY 4.0",
+    "artist": "Larry D. Moore"
+  },
+  "clonazepam": {
+    "page": "https://commons.wikimedia.org/wiki/File:Clonazepam_Pills_and_Pill_Bottle.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "ParentingPatch"
+  },
+  "diazepam": {
+    "page": "https://commons.wikimedia.org/wiki/File:Diazepam,_strips_10_mg_(Valium).jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "DMTrott"
+  },
+  "lorazepam": {
+    "page": "https://commons.wikimedia.org/wiki/File:Lorazepam_Orion.jpg",
+    "license": "CC0",
+    "artist": "Anton0987654321"
   }
 }

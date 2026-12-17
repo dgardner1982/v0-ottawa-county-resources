@@ -111,6 +111,10 @@ export default function EducationPage() {
     { name: "Tapentadol", symbol: Pill, slug: "tapentadol", color: "border-sky-700", bgColor: "bg-sky-50" },
     { name: "Barbiturates", symbol: Pill, slug: "barbiturates", color: "border-slate-700", bgColor: "bg-slate-50" },
  { name: "Carisoprodol", symbol: Pill, slug: "carisoprodol", color: "border-slate-700", bgColor: "bg-slate-50" },
+    { name: "Cyclobenzaprine", symbol: Pill, slug: "cyclobenzaprine", color: "border-slate-700", bgColor: "bg-slate-50" },
+    { name: "Clonazepam", symbol: Pill, slug: "clonazepam", color: "border-slate-700", bgColor: "bg-slate-50" },
+    { name: "Diazepam", symbol: Pill, slug: "diazepam", color: "border-slate-700", bgColor: "bg-slate-50" },
+    { name: "Lorazepam", symbol: Pill, slug: "lorazepam", color: "border-slate-700", bgColor: "bg-slate-50" },
     { name: "Xylazine", symbol: FlaskConical, slug: "xylazine", color: "border-purple-500", bgColor: "bg-purple-50" }
   ];
 
@@ -131,6 +135,10 @@ export default function EducationPage() {
     bromazolam: '/drug-images/bromazolam.jpg',
     carfentanil: '/drug-images/carfentanil.jpg',
     carisoprodol: '/images/substances/carisoprodol.png',
+    clonazepam: '/drug-images/clonazepam.jpg',
+    cyclobenzaprine: '/drug-images/cyclobenzaprine.jpg',
+    diazepam: '/drug-images/diazepam.jpg',
+    lorazepam: '/drug-images/lorazepam.jpg',
     codeine: '/drug-images/codeine.jpg',
     cocaine: '/drug-images/cocaine.jpg',
     'crack-cocaine': '/drug-images/crack-cocaine.jpg',
@@ -183,7 +191,7 @@ export default function EducationPage() {
 
   const categories = [
     { name: 'Opioids & Pain Medications', eyebrow: 'High overdose risk', description: 'Guides covering opioid effects, dependence, interactions, and emergency response.', slugs: ['fentanyl', 'carfentanil', 'parafluorofentanyl', 'heroin', 'oxycodone', 'hydrocodone', 'hydromorphone', 'codeine', 'tramadol', 'oxymorphone', 'morphine', 'methadone', 'suboxone', 'nitazine', 'meperidine', 'tapentadol', 'cyclorphine'] },
-    { name: 'Sedatives & Depressants', eyebrow: 'Slow the nervous system', description: 'Learn how sedatives affect breathing, coordination, dependence, and withdrawal.', slugs: ['alcohol', 'bromazolam', 'alprazolam', 'barbiturates', 'carisoprodol', 'ghb', 'zolpidem', 'pregabalin', 'gabapentin', 'xylazine', 'medetomidine'] },
+    { name: 'Sedatives & Depressants', eyebrow: 'Slow the nervous system', description: 'Learn how sedatives affect breathing, coordination, dependence, and withdrawal.', slugs: ['alcohol', 'bromazolam', 'alprazolam', 'clonazepam', 'diazepam', 'lorazepam', 'barbiturates', 'carisoprodol', 'cyclobenzaprine', 'ghb', 'zolpidem', 'pregabalin', 'gabapentin', 'xylazine', 'medetomidine'] },
     { name: 'Stimulants', eyebrow: 'Energy & alertness', description: 'Understand stimulant effects, cardiovascular risks, and safer response steps.', slugs: ['adderall', 'methamphetamine', 'cocaine', 'crack-cocaine', 'vyvanse', 'dexmethylphenidate', 'modafinil', 'ritalin', 'synthetic-cathinones', 'nicotine'] },
     { name: 'Psychedelics & Dissociatives', eyebrow: 'Perception & consciousness', description: 'Explore altered perception, dissociation, set and setting, and acute safety concerns.', slugs: ['lsd', 'psilocybin', 'dmt', 'mescaline', '2c-b', 'salvia', 'pcp', 'ketamine', 'dextromethorphan', 'mdma'] },
     { name: 'Cannabinoids & Plant-Based Substances', eyebrow: 'Botanical & cannabinoid guides', description: 'Clear information about cannabis products, kratom, and synthetic cannabinoids.', slugs: ['thc', 'hemp-derived-cannabinoids', 'synthetic-cannabinoids', 'kratom', '7-hydroxymitragynine', 'kava'] },
@@ -193,6 +201,10 @@ export default function EducationPage() {
 
   const aliases: Record<string, string> = {
     alprazolam: 'Xanax',
+    clonazepam: 'Klonopin',
+    cyclobenzaprine: 'Flexeril',
+    diazepam: 'Valium',
+    lorazepam: 'Ativan',
     '7-hydroxymitragynine': '7-OH',
     dextromethorphan: 'DXM',
     'alkyl-nitrites': 'Poppers',
