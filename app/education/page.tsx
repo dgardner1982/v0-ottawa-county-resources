@@ -102,7 +102,7 @@ export default function EducationPage() {
     { name: "Tianeptine", symbol: Pill, slug: "tianeptine", color: "border-cyan-600", bgColor: "bg-cyan-50" },
  { name: "Kava", symbol: Pill, slug: "kava", color: "border-cyan-600", bgColor: "bg-cyan-50" },
  { name: "Phenibut", symbol: Pill, slug: "phenibut", color: "border-cyan-600", bgColor: "bg-cyan-50" },
-    { name: "Suboxone", symbol: Pill, slug: "suboxone", color: "border-cyan-600", bgColor: "bg-cyan-50" },
+    { name: "Buprenorphine / Naloxone", symbol: Pill, slug: "suboxone", color: "border-cyan-600", bgColor: "bg-cyan-50" },
     { name: "Synthetic Cannabinoids", symbol: Leaf, slug: "synthetic-cannabinoids", color: "border-teal-500", bgColor: "bg-teal-50" },
     { name: "THC", symbol: Leaf, slug: "thc", color: "border-lime-500", bgColor: "bg-lime-50" },
     { name: "Carfentanil", symbol: AlertTriangle, slug: "carfentanil", color: "border-red-800", bgColor: "bg-red-50" },
@@ -235,10 +235,6 @@ export default function EducationPage() {
     'khat': '/drug-images/khat.jpg',
   };
 
-  const filteredDrugs = drugs.filter((drug) =>
-    drug.name.toLowerCase().includes(searchQuery.trim().toLowerCase()),
-  );
-
   const categories = [
     { name: 'Opioids & Pain Medications', eyebrow: 'High overdose risk', description: 'Guides covering opioid effects, dependence, interactions, and emergency response.', slugs: ['fentanyl', 'carfentanil', 'parafluorofentanyl', 'heroin', 'oxycodone', 'hydrocodone', 'hydromorphone', 'codeine', 'tramadol', 'oxymorphone', 'morphine', 'methadone', 'suboxone', 'nitazine', 'meperidine', 'tapentadol', 'cyclorphine', 'mgm-15'] },
     { name: 'Sedatives & Depressants', eyebrow: 'Slow the nervous system', description: 'Learn how sedatives affect breathing, coordination, dependence, and withdrawal.', slugs: ['alcohol', 'bromazolam', 'alprazolam', 'clonazepam', 'diazepam', 'lorazepam', 'etizolam', 'flualprazolam', 'clonazolam', 'flubromazepam', 'barbiturates', 'carisoprodol', 'cyclobenzaprine', 'baclofen', 'ghb', 'gbl', '1-4-butanediol', 'zolpidem', 'eszopiclone', 'zaleplon', 'diphenhydramine', 'pregabalin', 'gabapentin', 'xylazine', 'medetomidine'] },
@@ -250,6 +246,31 @@ export default function EducationPage() {
   ];
 
   const aliases: Record<string, string> = {
+    oxycodone: 'OxyContin / Percocet',
+    hydrocodone: 'Vicodin / Norco',
+    hydromorphone: 'Dilaudid',
+    codeine: 'Tylenol with Codeine',
+    tramadol: 'Ultram',
+    oxymorphone: 'Opana',
+    morphine: 'MS Contin',
+    methadone: 'Dolophine',
+    suboxone: 'Suboxone',
+    meperidine: 'Demerol',
+    tapentadol: 'Nucynta',
+    fentanyl: 'Duragesic / Actiq',
+    pregabalin: 'Lyrica',
+    gabapentin: 'Neurontin',
+    carisoprodol: 'Soma',
+    barbiturates: 'Luminal / Fioricet',
+    ghb: 'Xyrem',
+    xylazine: 'Rompun',
+    medetomidine: 'Domitor',
+    methamphetamine: 'Desoxyn',
+    modafinil: 'Provigil',
+    ketamine: 'Ketalar / Spravato',
+    thc: 'Marinol',
+    tianeptine: 'Stablon / Coaxil',
+    phenibut: 'Anvifen / Noofen',
     alprazolam: 'Xanax',
     clonazepam: 'Klonopin',
     cyclobenzaprine: 'Flexeril',
@@ -262,7 +283,7 @@ export default function EducationPage() {
     baclofen: 'Lioresal',
     diphenhydramine: 'Benadryl',
     '7-hydroxymitragynine': '7-OH',
-    dextromethorphan: 'DXM',
+    dextromethorphan: 'DXM / Delsym / Robitussin',
     'alkyl-nitrites': 'Poppers',
     zolpidem: 'Ambien',
     'synthetic-cathinones': 'Bath Salts',
@@ -277,6 +298,11 @@ export default function EducationPage() {
   };
 
   const drugNames = new Map(drugs.map((drug) => [drug.slug, drug.name]));
+
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+  const filteredDrugs = drugs.filter((drug) =>
+    `${drug.name} ${aliases[drug.slug] ?? ''}`.toLowerCase().includes(normalizedQuery),
+  );
 
   return (
     <>
