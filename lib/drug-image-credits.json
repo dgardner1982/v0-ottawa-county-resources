@@ -303,5 +303,55 @@
     "page": "https://commons.wikimedia.org/wiki/File:Lorazepam_Orion.jpg",
     "license": "CC0",
     "artist": "Anton0987654321"
+  },
+  "etizolam": {
+    "page": "https://commons.wikimedia.org/wiki/File:Etizolam.svg",
+    "license": "Public domain",
+    "artist": "Calvero"
+  },
+  "flualprazolam": {
+    "page": "https://commons.wikimedia.org/wiki/File:Flualprazolam_structure.png",
+    "license": "Public domain",
+    "artist": "Meodipt (talk)"
+  },
+  "clonazolam": {
+    "page": "https://commons.wikimedia.org/wiki/File:Clonazolam_skeletal_formula.svg",
+    "license": "Public domain",
+    "artist": "Vaccinationist"
+  },
+  "flubromazepam": {
+    "page": "https://commons.wikimedia.org/wiki/File:Flubromazepam.svg",
+    "license": "Public domain",
+    "artist": "Vaccinationist"
+  },
+  "gbl": {
+    "page": "https://commons.wikimedia.org/wiki/File:Gamma-Butyrolactone.svg",
+    "license": "Public domain",
+    "artist": "Harbin"
+  },
+  "1-4-butanediol": {
+    "page": "https://commons.wikimedia.org/wiki/File:1,4-Butandiol_fest.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "KamikazeMatrix26Juni"
+  },
+  "eszopiclone": {
+    "page": "https://commons.wikimedia.org/wiki/File:Eszopiclone-qilu.jpg",
+    "license": "CC0",
+    "artist": "Kai1024"
+  },
+  "zaleplon": {
+    "page": "https://commons.wikimedia.org/wiki/File:Sonata10mg.JPG",
+    "license": "Public domain",
+    "artist": "This.machinery at English Wikipedia"
+  },
+  "baclofen": {
+    "page": "https://commons.wikimedia.org/wiki/File:005915731lg_Baclofen_20_MG_Oral_Tablet.jpg",
+    "license": "Public domain",
+    "artist": "NLM"
+  },
+  "diphenhydramine": {
+    "page": "https://commons.wikimedia.org/wiki/File:DPH_Tablets.jpg",
+    "license": "CC BY 4.0",
+    "artist": "Waffleiron692"
   }
 }

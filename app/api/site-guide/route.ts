@@ -62,19 +62,19 @@ const resourceCategories = [
 
 const substanceSlugs = [
   '2c-b', '7-hydroxymitragynine', 'adderall', 'alcohol', 'alkyl-nitrites', 'alprazolam',
-  'anabolic-steroids', 'barbiturates', 'bromazolam', 'carfentanil', 'carisoprodol', 'clonazepam', 'cocaine',
-  'codeine', 'crack-cocaine', 'cyclobenzaprine', 'cyclorphine', 'dexmethylphenidate', 'dextromethorphan', 'diazepam', 'dmt',
-  'duster', 'fentanyl', 'gabapentin', 'ghb', 'hemp-derived-cannabinoids', 'heroin', 'hydrocodone',
+  '1-4-butanediol', 'anabolic-steroids', 'baclofen', 'barbiturates', 'bromazolam', 'carfentanil', 'carisoprodol', 'clonazepam', 'clonazolam', 'cocaine',
+  'codeine', 'crack-cocaine', 'cyclobenzaprine', 'cyclorphine', 'dexmethylphenidate', 'dextromethorphan', 'diazepam', 'diphenhydramine', 'dmt',
+  'duster', 'eszopiclone', 'etizolam', 'fentanyl', 'flualprazolam', 'flubromazepam', 'gabapentin', 'gbl', 'ghb', 'hemp-derived-cannabinoids', 'heroin', 'hydrocodone',
   'hydromorphone', 'kava', 'ketamine', 'kratom', 'lsd', 'mdma', 'medetomidine', 'meperidine',
   'mescaline', 'methadone', 'methamphetamine', 'modafinil', 'morphine', 'nicotine', 'nitazine',
   'nitrous-oxide', 'oxycodone', 'oxymorphone', 'parafluorofentanyl', 'pcp', 'phenibut', 'pregabalin',
   'psilocybin', 'ritalin', 'salvia', 'solvents-aerosols', 'suboxone', 'synthetic-cannabinoids',
-  'synthetic-cathinones', 'tapentadol', 'thc', 'tianeptine', 'tramadol', 'vyvanse', 'xylazine', 'zolpidem',
+  'synthetic-cathinones', 'tapentadol', 'thc', 'tianeptine', 'tramadol', 'vyvanse', 'xylazine', 'zaleplon', 'zolpidem',
 ]
 
 const substanceNames: Record<string, string> = {
   '2c-b': '2C-B', '7-hydroxymitragynine': '7-Hydroxymitragynine', dmt: 'DMT', ghb: 'GHB',
-  lsd: 'LSD', mdma: 'MDMA', pcp: 'PCP', thc: 'THC',
+  lsd: 'LSD', mdma: 'MDMA', pcp: 'PCP', thc: 'THC', gbl: 'GBL', '1-4-butanediol': '1,4-Butanediol',
 }
 
 const substanceAliases: Record<string, string[]> = {
@@ -88,6 +88,15 @@ const substanceAliases: Record<string, string[]> = {
   cyclobenzaprine: ['flexeril', 'amrix', 'flexies'],
   diazepam: ['valium', 'blues'],
   lorazepam: ['ativan'],
+  etizolam: ['etilaam', 'sedekopan'],
+  clonazolam: ['c-lam'],
+  flubromazepam: ['f-pam'],
+  gbl: ['gamma-butyrolactone', 'gamma butyrolactone'],
+  '1-4-butanediol': ['1,4-butanediol', 'butanediol', '1,4-bdo', 'bdo'],
+  eszopiclone: ['lunesta'],
+  zaleplon: ['sonata'],
+  baclofen: ['lioresal', 'gablofen'],
+  diphenhydramine: ['benadryl', 'dph', 'unisom', 'zzzquil'],
   cocaine: ['coke'],
   'crack-cocaine': ['crack'],
   dmt: ['dimethyltryptamine'],
