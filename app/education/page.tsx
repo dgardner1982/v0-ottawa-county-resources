@@ -125,7 +125,22 @@ export default function EducationPage() {
     { name: "Zaleplon", symbol: Pill, slug: "zaleplon", color: "border-violet-600", bgColor: "bg-violet-50" },
     { name: "Baclofen", symbol: Pill, slug: "baclofen", color: "border-slate-700", bgColor: "bg-slate-50" },
     { name: "Diphenhydramine", symbol: Pill, slug: "diphenhydramine", color: "border-amber-600", bgColor: "bg-amber-50" },
-    { name: "Xylazine", symbol: FlaskConical, slug: "xylazine", color: "border-purple-500", bgColor: "bg-purple-50" }
+    { name: "Xylazine", symbol: FlaskConical, slug: "xylazine", color: "border-purple-500", bgColor: "bg-purple-50" },
+    { name: "MGM-15", symbol: Leaf, slug: "mgm-15", color: "border-lime-600", bgColor: "bg-lime-50" },
+    { name: "Blue Lotus", symbol: Leaf, slug: "blue-lotus", color: "border-sky-600", bgColor: "bg-sky-50" },
+    { name: "Kanna", symbol: Leaf, slug: "kanna", color: "border-emerald-600", bgColor: "bg-emerald-50" },
+    { name: "NBOMe Compounds", symbol: Sparkles, slug: "nbome", color: "border-fuchsia-600", bgColor: "bg-fuchsia-50" },
+    { name: "Amanita muscaria", symbol: Leaf, slug: "amanita-muscaria", color: "border-red-600", bgColor: "bg-red-50" },
+    { name: "Ayahuasca", symbol: Leaf, slug: "ayahuasca", color: "border-indigo-600", bgColor: "bg-indigo-50" },
+    { name: "5-MeO-DMT", symbol: Sparkles, slug: "5-meo-dmt", color: "border-violet-600", bgColor: "bg-violet-50" },
+    { name: "Ibogaine", symbol: Leaf, slug: "ibogaine", color: "border-amber-600", bgColor: "bg-amber-50" },
+    { name: "Datura", symbol: Leaf, slug: "datura", color: "border-purple-600", bgColor: "bg-purple-50" },
+    { name: "Caffeine", symbol: Zap, slug: "caffeine", color: "border-orange-600", bgColor: "bg-orange-50" },
+    { name: "Propylhexedrine", symbol: Zap, slug: "propylhexedrine", color: "border-rose-600", bgColor: "bg-rose-50" },
+    { name: "Ephedrine and Pseudoephedrine", symbol: Pill, slug: "ephedrine", color: "border-teal-600", bgColor: "bg-teal-50" },
+    { name: "Phentermine", symbol: Pill, slug: "phentermine", color: "border-sky-700", bgColor: "bg-sky-50" },
+    { name: "MDA", symbol: Sparkles, slug: "mda", color: "border-pink-600", bgColor: "bg-pink-50" },
+    { name: "Khat", symbol: Leaf, slug: "khat", color: "border-green-600", bgColor: "bg-green-50" }
   ];
 
   const substanceImages: Record<string, string> = {
@@ -203,6 +218,21 @@ export default function EducationPage() {
     vyvanse: '/drug-images/vyvanse.jpg',
     xylazine: '/drug-images/xylazine.jpg',
     zolpidem: '/drug-images/zolpidem.jpg',
+    'mgm-15': '/drug-images/mgm-15.jpg',
+    'blue-lotus': '/drug-images/blue-lotus.jpg',
+    'kanna': '/drug-images/kanna.jpg',
+    'nbome': '/drug-images/nbome.jpg',
+    'amanita-muscaria': '/drug-images/amanita-muscaria.jpg',
+    'ayahuasca': '/drug-images/ayahuasca.jpg',
+    '5-meo-dmt': '/drug-images/5-meo-dmt.jpg',
+    'ibogaine': '/drug-images/ibogaine.jpg',
+    'datura': '/drug-images/datura.jpg',
+    'caffeine': '/drug-images/caffeine.jpg',
+    'propylhexedrine': '/drug-images/propylhexedrine.jpg',
+    'ephedrine': '/drug-images/ephedrine.jpg',
+    'phentermine': '/drug-images/phentermine.jpg',
+    'mda': '/drug-images/mda.jpg',
+    'khat': '/drug-images/khat.jpg',
   };
 
   const filteredDrugs = drugs.filter((drug) =>
@@ -210,11 +240,11 @@ export default function EducationPage() {
   );
 
   const categories = [
-    { name: 'Opioids & Pain Medications', eyebrow: 'High overdose risk', description: 'Guides covering opioid effects, dependence, interactions, and emergency response.', slugs: ['fentanyl', 'carfentanil', 'parafluorofentanyl', 'heroin', 'oxycodone', 'hydrocodone', 'hydromorphone', 'codeine', 'tramadol', 'oxymorphone', 'morphine', 'methadone', 'suboxone', 'nitazine', 'meperidine', 'tapentadol', 'cyclorphine'] },
+    { name: 'Opioids & Pain Medications', eyebrow: 'High overdose risk', description: 'Guides covering opioid effects, dependence, interactions, and emergency response.', slugs: ['fentanyl', 'carfentanil', 'parafluorofentanyl', 'heroin', 'oxycodone', 'hydrocodone', 'hydromorphone', 'codeine', 'tramadol', 'oxymorphone', 'morphine', 'methadone', 'suboxone', 'nitazine', 'meperidine', 'tapentadol', 'cyclorphine', 'mgm-15'] },
     { name: 'Sedatives & Depressants', eyebrow: 'Slow the nervous system', description: 'Learn how sedatives affect breathing, coordination, dependence, and withdrawal.', slugs: ['alcohol', 'bromazolam', 'alprazolam', 'clonazepam', 'diazepam', 'lorazepam', 'etizolam', 'flualprazolam', 'clonazolam', 'flubromazepam', 'barbiturates', 'carisoprodol', 'cyclobenzaprine', 'baclofen', 'ghb', 'gbl', '1-4-butanediol', 'zolpidem', 'eszopiclone', 'zaleplon', 'diphenhydramine', 'pregabalin', 'gabapentin', 'xylazine', 'medetomidine'] },
-    { name: 'Stimulants', eyebrow: 'Energy & alertness', description: 'Understand stimulant effects, cardiovascular risks, and safer response steps.', slugs: ['adderall', 'methamphetamine', 'cocaine', 'crack-cocaine', 'vyvanse', 'dexmethylphenidate', 'modafinil', 'ritalin', 'synthetic-cathinones', 'nicotine'] },
-    { name: 'Psychedelics & Dissociatives', eyebrow: 'Perception & consciousness', description: 'Explore altered perception, dissociation, set and setting, and acute safety concerns.', slugs: ['lsd', 'psilocybin', 'dmt', 'mescaline', '2c-b', 'salvia', 'pcp', 'ketamine', 'dextromethorphan', 'mdma'] },
-    { name: 'Cannabinoids & Plant-Based Substances', eyebrow: 'Botanical & cannabinoid guides', description: 'Clear information about cannabis products, kratom, and synthetic cannabinoids.', slugs: ['thc', 'hemp-derived-cannabinoids', 'synthetic-cannabinoids', 'kratom', '7-hydroxymitragynine', 'kava'] },
+    { name: 'Stimulants', eyebrow: 'Energy & alertness', description: 'Understand stimulant effects, cardiovascular risks, and safer response steps.', slugs: ['adderall', 'methamphetamine', 'cocaine', 'crack-cocaine', 'vyvanse', 'dexmethylphenidate', 'modafinil', 'ritalin', 'synthetic-cathinones', 'nicotine', 'caffeine', 'propylhexedrine', 'ephedrine', 'phentermine', 'khat'] },
+    { name: 'Psychedelics & Dissociatives', eyebrow: 'Perception & consciousness', description: 'Explore altered perception, dissociation, set and setting, and acute safety concerns.', slugs: ['lsd', 'psilocybin', 'dmt', 'mescaline', '2c-b', 'salvia', 'pcp', 'ketamine', 'dextromethorphan', 'mdma', 'nbome', 'mda', 'ayahuasca', '5-meo-dmt', 'ibogaine'] },
+    { name: 'Cannabinoids & Plant-Based Substances', eyebrow: 'Botanical & cannabinoid guides', description: 'Clear information about cannabis products, kratom, and synthetic cannabinoids.', slugs: ['thc', 'hemp-derived-cannabinoids', 'synthetic-cannabinoids', 'kratom', '7-hydroxymitragynine', 'kava', 'blue-lotus', 'kanna', 'amanita-muscaria', 'datura'] },
     { name: 'Inhalants', eyebrow: 'Household and pressurized products', description: 'Learn about duster, poppers, nitrous oxide, and volatile solvents or aerosols that can cause sudden oxygen loss and cardiac arrest.', slugs: ['duster', 'alkyl-nitrites', 'nitrous-oxide', 'solvents-aerosols'] },
     { name: 'Other Substances', eyebrow: 'Additional guides', description: 'Additional substances and products with unique effects or exposure risks.', slugs: ['anabolic-steroids', 'phenibut', 'tianeptine'] },
   ];
@@ -236,6 +266,14 @@ export default function EducationPage() {
     'alkyl-nitrites': 'Poppers',
     zolpidem: 'Ambien',
     'synthetic-cathinones': 'Bath Salts',
+    nbome: '25I-NBOMe / N-Bomb',
+    'mgm-15': 'Dihydro-7-hydroxymitragynine',
+    ephedrine: 'Sudafed / Bronkaid',
+    phentermine: 'Adipex-P',
+    propylhexedrine: 'Benzedrex',
+    '5-meo-dmt': 'Toad',
+    'amanita-muscaria': 'Fly Agaric',
+    datura: 'Jimsonweed',
   };
 
   const drugNames = new Map(drugs.map((drug) => [drug.slug, drug.name]));

@@ -353,5 +353,80 @@
     "page": "https://commons.wikimedia.org/wiki/File:DPH_Tablets.jpg",
     "license": "CC BY 4.0",
     "artist": "Waffleiron692"
+  },
+  "blue-lotus": {
+    "page": "https://commons.wikimedia.org/wiki/File:Nymphaea_caerulea_Flower.JPG",
+    "license": "GFDL 1.2",
+    "artist": "Derek Ramsey (Ram-Man)"
+  },
+  "kanna": {
+    "page": "https://commons.wikimedia.org/wiki/File:Sceletium_tortuosum_commercial_sale.JPG",
+    "license": "CC BY-SA 3.0",
+    "artist": "Discott"
+  },
+  "nbome": {
+    "page": "https://commons.wikimedia.org/wiki/File:25I-NBOMe_ball-and-stick_model_structure.png",
+    "license": "CC0",
+    "artist": "AlyInWikiWonderland"
+  },
+  "amanita-muscaria": {
+    "page": "https://commons.wikimedia.org/wiki/File:Amanita_muscaria_Aberystwyth_2023.jpg",
+    "license": "CC BY 4.0",
+    "artist": "Kieran Roy Powell"
+  },
+  "ayahuasca": {
+    "page": "https://commons.wikimedia.org/wiki/File:Ayahuasca_brewing_02.jpg",
+    "license": "CC BY 2.0",
+    "artist": "Apollo"
+  },
+  "5-meo-dmt": {
+    "page": "https://commons.wikimedia.org/wiki/File:Bufo_alvarius1.jpg",
+    "license": "Public domain",
+    "artist": "Wikimedia Commons contributor"
+  },
+  "ibogaine": {
+    "page": "https://commons.wikimedia.org/wiki/File:Tabernanthe_iboga_bark_powder.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "Kgjerstad"
+  },
+  "datura": {
+    "page": "https://commons.wikimedia.org/wiki/File:Datura_stramonium_2_(2005_07_07).jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "Taka (Wikimedia Commons)"
+  },
+  "caffeine": {
+    "page": "https://commons.wikimedia.org/wiki/File:No-Doz.jpg",
+    "license": "Public domain",
+    "artist": "Editor182"
+  },
+  "propylhexedrine": {
+    "page": "https://commons.wikimedia.org/wiki/File:Benzedrex.jpg",
+    "license": "CC0",
+    "artist": "Irruptive Creditor"
+  },
+  "ephedrine": {
+    "page": "https://commons.wikimedia.org/wiki/File:EphedrineInBottles.jpg",
+    "license": "Public domain",
+    "artist": "Wikimedia Commons contributor"
+  },
+  "phentermine": {
+    "page": "https://commons.wikimedia.org/wiki/File:Phentermine.jpg",
+    "license": "Public domain",
+    "artist": "Wikimedia Commons contributor"
+  },
+  "mda": {
+    "page": "https://commons.wikimedia.org/wiki/File:MDA.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "DMTrott"
+  },
+  "khat": {
+    "page": "https://commons.wikimedia.org/wiki/File:Catha_edulis.jpg",
+    "license": "Public domain",
+    "artist": "User:Katpatuka"
+  },
+  "mgm-15": {
+    "page": "https://commons.wikimedia.org/wiki/File:7-Hydroxymitragynine_(7-OH)_Products_(54639402393).jpg",
+    "license": "Public domain",
+    "artist": "The U.S. Food and Drug Administration"
   }
 }

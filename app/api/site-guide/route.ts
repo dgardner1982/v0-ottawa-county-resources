@@ -69,12 +69,14 @@ const substanceSlugs = [
   'mescaline', 'methadone', 'methamphetamine', 'modafinil', 'morphine', 'nicotine', 'nitazine',
   'nitrous-oxide', 'oxycodone', 'oxymorphone', 'parafluorofentanyl', 'pcp', 'phenibut', 'pregabalin',
   'psilocybin', 'ritalin', 'salvia', 'solvents-aerosols', 'suboxone', 'synthetic-cannabinoids',
+  '5-meo-dmt', 'amanita-muscaria', 'ayahuasca', 'blue-lotus', 'caffeine', 'datura', 'ephedrine', 'ibogaine', 'kanna', 'khat', 'mda', 'mgm-15', 'nbome', 'phentermine', 'propylhexedrine',
   'synthetic-cathinones', 'tapentadol', 'thc', 'tianeptine', 'tramadol', 'vyvanse', 'xylazine', 'zaleplon', 'zolpidem',
 ]
 
 const substanceNames: Record<string, string> = {
   '2c-b': '2C-B', '7-hydroxymitragynine': '7-Hydroxymitragynine', dmt: 'DMT', ghb: 'GHB',
   lsd: 'LSD', mdma: 'MDMA', pcp: 'PCP', thc: 'THC', gbl: 'GBL', '1-4-butanediol': '1,4-Butanediol',
+  '5-meo-dmt': '5-MeO-DMT', mda: 'MDA', 'mgm-15': 'MGM-15', nbome: 'NBOMe', ephedrine: 'Ephedrine and Pseudoephedrine',
 }
 
 const substanceAliases: Record<string, string[]> = {
@@ -95,6 +97,19 @@ const substanceAliases: Record<string, string[]> = {
   '1-4-butanediol': ['1,4-butanediol', 'butanediol', '1,4-bdo', 'bdo'],
   eszopiclone: ['lunesta'],
   zaleplon: ['sonata'],
+  nbome: ['25i-nbome', '25c-nbome', 'n-bomb', 'nbomb'],
+  'mgm-15': ['mgm15', 'dihydro-7-hydroxymitragynine'],
+  'blue-lotus': ['nymphaea caerulea', 'blue lily'],
+  kanna: ['sceletium', 'sceletium tortuosum', 'zembrin'],
+  'amanita-muscaria': ['fly agaric', 'amanita'],
+  '5-meo-dmt': ['5meo', '5-meo', 'toad', 'bufo'],
+  datura: ['jimsonweed', 'angels trumpet', 'brugmansia', 'devils trumpet'],
+  propylhexedrine: ['benzedrex'],
+  ephedrine: ['pseudoephedrine', 'sudafed', 'bronkaid', 'primatene'],
+  phentermine: ['adipex', 'adipex-p', 'lomaira'],
+  mda: ['sally', 'sass'],
+  khat: ['qat', 'catha edulis'],
+  caffeine: ['energy drink', 'energy drinks', 'pre workout'],
   baclofen: ['lioresal', 'gablofen'],
   diphenhydramine: ['benadryl', 'dph', 'unisom', 'zzzquil'],
   cocaine: ['coke'],
