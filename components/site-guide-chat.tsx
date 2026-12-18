@@ -9,7 +9,7 @@ type ChatMessage = { role: 'user' | 'assistant'; content: string; links?: GuideL
 export function SiteGuideChat() {
   const [open, setOpen] = useState(false)
   const [messages, setMessages] = useState<ChatMessage[]>([
-    { role: 'assistant', content: 'Hi, I can help you find your way around this site. What kind of resource or information are you looking for?' },
+    { role: 'assistant', content: 'Hi, I can help you find your way around this site. Tell me what is going on or what you need in your own words, and I will point you to the right page.' },
   ])
   const [question, setQuestion] = useState('')
   const [loading, setLoading] = useState(false)
@@ -95,7 +95,7 @@ export function SiteGuideChat() {
           {error && <p className="px-4 pb-2 text-sm font-medium text-red-700" role="alert">{error}</p>}
           <form onSubmit={submitQuestion} className="flex items-center gap-2 border-t border-slate-200 p-3">
             <label htmlFor="site-guide-question" className="sr-only">Ask the site guide</label>
-            <input ref={inputRef} id="site-guide-question" value={question} onChange={(event) => setQuestion(event.target.value)} maxLength={500} placeholder="Ask about a resource or page…" className="min-h-11 min-w-0 flex-1 rounded-xl border border-slate-300 px-3 text-base outline-none focus-visible:ring-2 focus-visible:ring-teal-700" />
+            <input ref={inputRef} id="site-guide-question" value={question} onChange={(event) => setQuestion(event.target.value)} maxLength={500} placeholder="Describe what you need…" className="min-h-11 min-w-0 flex-1 rounded-xl border border-slate-300 px-3 text-base outline-none focus-visible:ring-2 focus-visible:ring-teal-700" />
             <button type="submit" disabled={loading || !question.trim()} aria-label="Send question" className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl bg-teal-700 text-white disabled:cursor-not-allowed disabled:opacity-50"><Send aria-hidden="true" size={18} /></button>
           </form>
           <p className="px-4 pb-3 text-xs leading-5 text-slate-600">Messages go to an AI provider and may be retained. Avoid sharing names or sensitive details. For life-threatening emergencies call 911. The guide may be wrong; confirm details with providers.</p>
