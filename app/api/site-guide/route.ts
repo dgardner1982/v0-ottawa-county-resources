@@ -230,6 +230,180 @@ function findRelevantLinks(query: string) {
   return (matched.length ? matched : [{ page: guidePages[1], score: 0 }]).map(({ page }) => ({ label: page.label, href: page.href }))
 }
 
+type GuideLink = { label: string; href: string }
+type GuideReply = { answer: string; links: GuideLink[] }
+
+const categoryDescriptions: Record<string, string> = {
+  'Mental Health': 'counseling, therapy, psychiatric care, crisis support, stress, anxiety, depression, grief, trauma',
+  Housing: 'shelter, homelessness, rent or utility help, eviction or being kicked out, affordable or recovery housing, nowhere to sleep',
+  'Health Care': 'doctors, clinics, primary care, insurance, medical services, checkups, sick or injured',
+  Dental: 'dentists, tooth pain, dental clinics, dentures',
+  Food: 'food pantries, meals, groceries, hunger, SNAP or food assistance, feeding a family',
+  'Substance Recovery': 'treatment programs, rehab, detox, sober living, quitting alcohol or drugs, supporting a loved one in recovery',
+  'Medicated Assisted Treatment': 'suboxone, methadone, vivitrol, medication to treat opioid or alcohol use',
+  'Overdose Prevention/Free Naloxone(Narcan)': 'free Narcan, overdose reversal kits, how to prevent overdose',
+  'Harm Reduction': 'safer use supplies, syringe services, fentanyl test strips, staying safer if someone is still using',
+  'Domestic Violence': 'abuse, an unsafe partner or home, safety planning, shelters for survivors, protection orders',
+  Employment: 'finding a job, resume help, job training, work after incarceration, unemployment',
+  Legal: 'lawyers, legal aid, court, records, expungement, custody, tenant rights',
+  'Clothing and Furniture': 'free or low-cost clothes, furniture, household items, diapers',
+  'Government Services': 'public benefits, Medicaid, ID or documents, social services, assistance applications',
+  'Parenting/Youth': 'parenting support, child care, teens, kids, school-age programs, family help',
+  'Prenatal/Maternal': 'pregnancy, prenatal care, new moms, postpartum, WIC',
+  Seniors: 'older adults, elder care, aging, senior programs',
+}
+
+const extraPages = [
+  { label: 'Recovery Alliance', href: '/get-involved/recovery-alliance', summary: 'Local recovery community group and how to join or volunteer.' },
+]
+
+const destinations = [
+  ...guidePages.map(({ label, href, summary }) => ({ label, href, description: summary })),
+  ...extraPages.map(({ label, href, summary }) => ({ label, href, description: summary })),
+  ...resourceCategories.map(({ label, href, aliases }) => ({
+    label: `${label} resources`,
+    href,
+    description: `Directory category: ${categoryDescriptions[label] ?? aliases.join(', ')}`,
+  })),
+  ...substancePages.map(({ label, href, aliases }) => ({
+    label,
+    href,
+    description: `Substance education. Also known as: ${aliases.slice(0, 6).join(', ')}`,
+  })),
+].map((destination, index) => ({ ...destination, id: `d${index + 1}` }))
+
+const destinationById = new Map(destinations.map((destination) => [destination.id, destination]))
+
+const guideOutputSchema = z.object({
+  reply: z.string().describe('1-3 plain-text sentences. Warm, brief, plain language. No markdown, no URLs.'),
+  destinationIds: z.array(z.string()).max(4).describe('Ids from the destination list that best match what the visitor needs, best first. Empty only when asking a clarifying question.'),
+  emergency: z.enum(['none', 'immediate_danger', 'mental_health_crisis']).describe('immediate_danger for a life-threatening situation happening now; mental_health_crisis for suicidal thoughts or self-harm; otherwise none.'),
+})
+
+const guideSystemPrompt = `You are the navigation assistant for the Ottawa County Recovery Resource and Education Hub. Visitors describe what they need in their own words, often without using the site's terminology, and you work out what they mean and point them to the best pages.
+
+How to help:
+- Infer the underlying need from everyday wording, slang, misspellings, and indirect descriptions (for example "my landlord is throwing me out" means housing and legal help; "my kid won't eat" or "I'm hungry" means food; "my friend took too much" means overdose response and naloxone; "I want to quit drinking" means substance recovery).
+- Use earlier messages in the conversation to understand follow-ups such as "what about for my daughter?".
+- Choose up to 4 destinations from the list below by id, best match first. When a need spans several areas, include each relevant destination.
+- If the request is too vague to choose well (for example "I need help"), ask ONE short clarifying question with a few example options, and return no destinations.
+- Only use destination ids from the list. Never invent services, provider names, phone numbers, eligibility rules, hours, or URLs, and do not put URLs in the reply.
+- If nothing in the list fits, say so plainly and suggest the Resource directory destination and calling 2-1-1 for local referrals.
+- For a specific substance or medication, choose that substance's education page, not a general page.
+- Keep the reply to 1-3 complete plain-text sentences. Supportive, never judgmental. This is not medical, legal, or crisis counseling; never diagnose or advise starting or stopping treatment.
+- Set emergency to immediate_danger only when someone is in life-threatening danger right now, and mental_health_crisis for suicidal thoughts or self-harm. For non-emergency needs always use none and do not mention 911.
+
+Respond with ONLY a single JSON object and nothing else (no markdown fences), in exactly this shape:
+{"reply": string, "destinationIds": string[], "emergency": "none" | "immediate_danger" | "mental_health_crisis"}
+
+Destinations (id | label | what it covers):
+${destinations.map(({ id, label, description }) => `${id} | ${label} | ${description}`).join('\n')}`
+
+const emergencyReplies = {
+  immediate_danger: 'If someone is in immediate danger or not responding, call 911 now. ',
+  mental_health_crisis: 'If you or someone else may be in immediate danger, call 911. For suicide or mental health crisis support in the United States, call or text 988. ',
+} as const
+
+function emergencyPrecheck(content: string): GuideReply | null {
+  if (normalizeSearchText(content).includes('recovery position')) {
+    return {
+      answer: 'For information about the recovery position after an overdose, open the overdose-response guidance or find local naloxone locations below. Call 911 for an overdose emergency.',
+      links: [
+        { label: 'Overdose response and substance education', href: '/education' },
+        { label: 'Naloxone locations', href: '/naloxone-locations' },
+      ],
+    }
+  }
+  if (/\b(suicid\w*|kill myself|end my life|want to die|hurt myself|self[- ]?harm)\b/i.test(content)) {
+    return {
+      answer: `${emergencyReplies.mental_health_crisis}Open the Mental Health resources below for local support.`,
+      links: [{ label: 'Mental Health resources', href: '/?category=Mental%20Health#resources' }],
+    }
+  }
+  if (/\b(overdos(ing|ed)|not breathing|stopped breathing|unresponsive|won'?t wake up|can'?t wake)\b/i.test(content)) {
+    return {
+      answer: `${emergencyReplies.immediate_danger}If naloxone (Narcan) is available, give it. These pages list naloxone locations and overdose response guidance.`,
+      links: [
+        { label: 'Naloxone locations', href: '/naloxone-locations' },
+        { label: 'Overdose response and substance education', href: '/education' },
+      ],
+    }
+  }
+  return null
+}
+
+function ruleBasedReply(content: string): GuideReply {
+  if (matchesTopic(content, ['harm reduction', 'safer use', 'needle exchange', 'syringe services', 'overdose prevention'])) {
+    return {
+      answer: 'Yes—this site has harm reduction resources. Choose a link below for local services, harm reduction education, naloxone locations, or substance recovery support.',
+      links: harmReductionTopicLinks,
+    }
+  }
+  if (matchesTopic(content, [
+    'recovery', 'recover', 'recovering', 'sobriety', 'sober', 'addiction', 'substance use disorder',
+    'detox', 'rehab', 'rehabilitation', 'sober living', 'relapse', 'relapse prevention',
+    'peer support', '12 step', 'aa', 'na', 'recovery services', 'recovery center',
+  ])) {
+    return {
+      answer: 'I found recovery-related information across the site. These links include local substance recovery services, peer support, treatment, education, events, and recovery housing.',
+      links: recoveryTopicLinks,
+    }
+  }
+
+  const categoryMatches = findCategoryMatches(content)
+  if (categoryMatches.length > 1) {
+    return { answer: `Do you mean ${categoryMatches.map(({ label }) => label).join(' or ')}? Choose the matching resource category below.`, links: categoryMatches }
+  }
+  if (categoryMatches.length === 1) {
+    return { answer: `I found the ${categoryMatches[0].label} resources. Open the matching category below to see relevant local services.`, links: categoryMatches }
+  }
+
+  const links = findRelevantLinks(content)
+  const substanceLink = links.find(({ href }) => href.startsWith('/drug/'))
+  if (substanceLink) {
+    return { answer: `For information about ${substanceLink.label.replace(/ education page$/i, '')}, open the individual education page linked below.`, links }
+  }
+  return { answer: 'I found the most relevant page for your question. For additional local referrals, call 2-1-1.', links }
+}
+
+async function modelReply(messages: z.infer<typeof messageSchema>[]): Promise<GuideReply | null> {
+  const { text } = await generateText({
+    model: process.env.SITE_GUIDE_MODEL ?? 'nvidia/nemotron-3.5-lightning-free',
+    system: guideSystemPrompt,
+    messages,
+    maxOutputTokens: 3000,
+  })
+
+  const jsonMatch = text.match(/\{[\s\S]*\}/)
+  if (!jsonMatch) return null
+  const parsed = guideOutputSchema.safeParse(JSON.parse(jsonMatch[0]))
+  if (!parsed.success) return null
+  const output = parsed.data
+
+  const seen = new Set<string>()
+  const links: GuideLink[] = []
+  for (const id of output.destinationIds) {
+    const destination = destinationById.get(id)
+    if (!destination || seen.has(destination.href)) continue
+    seen.add(destination.href)
+    links.push({ label: destination.label, href: destination.href })
+  }
+
+  let answer = output.reply.trim()
+  if (!answer) return null
+
+  if (output.emergency !== 'none') {
+    const prefix = emergencyReplies[output.emergency]
+    if (!answer.includes(output.emergency === 'mental_health_crisis' ? '988' : '911')) answer = `${prefix}${answer}`
+    if (output.emergency === 'mental_health_crisis' && !links.some(({ href }) => href.includes('category=Mental'))) {
+      links.unshift({ label: 'Mental Health resources', href: '/?category=Mental%20Health#resources' })
+    }
+  }
+
+  if (!links.length && !answer.includes('?')) links.push({ label: 'Resource directory', href: '/#resources' })
+  return { answer, links }
+}
+
 export async function POST(request: Request) {
   let input: z.infer<typeof requestSchema>
   try {
@@ -243,91 +417,16 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Please ask a question to continue.' }, { status: 400 })
   }
 
-  const normalizedQuestion = normalizeSearchText(latestQuestion.content)
-  if (normalizedQuestion.includes('recovery position')) {
-    return NextResponse.json({
-      answer: 'For information about the recovery position after an overdose, open the overdose-response guidance or find local naloxone locations below. Call 911 for an overdose emergency.',
-      links: [
-        { label: 'Overdose response and substance education', href: '/education' },
-        { label: 'Naloxone locations', href: '/naloxone-locations' },
-      ],
-    })
-  }
+  const emergency = emergencyPrecheck(latestQuestion.content)
+  if (emergency) return NextResponse.json(emergency)
 
-  const isHarmReductionRequest = matchesTopic(latestQuestion.content, [
-    'harm reduction', 'safer use', 'needle exchange', 'syringe services', 'overdose prevention',
-  ])
-  const isRecoveryRequest = matchesTopic(latestQuestion.content, [
-    'recovery', 'recover', 'recovering', 'sobriety', 'sober', 'addiction', 'substance use disorder',
-    'detox', 'rehab', 'rehabilitation', 'sober living', 'relapse', 'relapse prevention',
-    'peer support', '12 step', 'aa', 'na', 'recovery services', 'recovery center',
-  ])
-
-  if (isHarmReductionRequest) {
-    return NextResponse.json({
-      answer: 'Yes—this site has harm reduction resources. Choose a link below for local services, harm reduction education, naloxone locations, or substance recovery support.',
-      links: harmReductionTopicLinks,
-    })
-  }
-
-  if (isRecoveryRequest) {
-    return NextResponse.json({
-      answer: 'I found recovery-related information across the site. These links include local substance recovery services, peer support, treatment, education, events, and recovery housing.',
-      links: recoveryTopicLinks,
-    })
-  }
-
-  const categoryMatches = findCategoryMatches(latestQuestion.content)
-  if (categoryMatches.length > 1) {
-    return NextResponse.json({
-      answer: `Do you mean ${categoryMatches.map(({ label }) => label).join(' or ')}? Choose the matching resource category below.`,
-      links: categoryMatches,
-    })
-  }
-  if (categoryMatches.length === 1) {
-    const category = categoryMatches[0]
-    if (category.label === 'Mental Health' && /\b(suicid|kill myself|end my life|self harm)\b/i.test(latestQuestion.content)) {
-      return NextResponse.json({ answer: 'If you or someone else may be in immediate danger, call 911. For mental health or suicide crisis support in the United States, call or text 988. Open the Mental Health resources below for local support.', links: categoryMatches })
-    }
-    return NextResponse.json({ answer: `I found the ${category.label} resources. Open the matching category below to see relevant local services.`, links: categoryMatches })
-  }
-
-  const links = findRelevantLinks(latestQuestion.content)
-  const housingLink = links[0]?.href.includes('category=Housing') ? links[0] : undefined
-  if (housingLink) {
-    return NextResponse.json({
-      answer: 'I found the Housing section of the resource directory. For additional local referrals, call 2-1-1.',
-      links: [housingLink],
-    })
-  }
-
-  const substanceLink = links.find(({ href }) => href.startsWith('/drug/'))
-  if (substanceLink) {
-    const substanceName = substanceLink.label.replace(/ education page$/i, '')
-    return NextResponse.json({
-      answer: `For information about ${substanceName}, open the individual education page linked below.`,
-      links,
-    })
-  }
-
-  const navigationIndex = [
-    ...guidePages.map(({ label, href, summary }) => `${label} (${href}): ${summary}`),
-    ...substancePages.map(({ label, href }) => `${label} (${href})`),
-  ].join('\n')
+  const conversation = input.messages.slice(input.messages.findIndex(({ role }) => role === 'user'))
   try {
-    const { text } = await generateText({
-      model: 'nvidia/nemotron-3.5-lightning-free',
-      system: `You are the navigation assistant for the Ottawa County Recovery Resource and Education Hub. Help people find relevant pages on this website, using only the verified site index below. Do not invent services, provider details, phone numbers, eligibility rules, hours, or page URLs. If the site index does not answer the question, say so plainly and direct the visitor to the resource directory (/\#resources) or call 2-1-1 for local service referrals. Keep replies brief, supportive, and plain language. This is not medical, legal, or crisis counseling. Answer in 1–3 complete plain-text sentences and never return an empty answer. For non-emergency housing needs, direct people only to the resource directory and 2-1-1. Mention 911 only for immediate danger or a life-threatening emergency, never as general housing advice. For suicide or mental health crisis in the United States, call or text 988. Never make a diagnosis or advise starting/stopping treatment. When a visitor asks about a specific substance, direct them to that substance’s individual education page from the index; do not substitute the Resource directory or general education landing page. Refer to internal pages by their exact paths in the index only.\n\nVerified site index:\n${navigationIndex}`,
-      prompt: latestQuestion.content,
-      maxOutputTokens: 2048,
-    })
-
-    const answer = text.trim() || 'I found the most relevant page for your question. Open the page linked below.'
-    return NextResponse.json({ answer, links })
-  } catch {
-    return NextResponse.json({
-      answer: 'I found the most relevant page for your question. Open the page linked below.',
-      links,
-    })
+    const reply = await modelReply(conversation)
+    if (reply) return NextResponse.json(reply)
+  } catch (error) {
+    console.error('[site-guide] model reply failed, using rule-based fallback', error)
   }
+
+  return NextResponse.json(ruleBasedReply(latestQuestion.content))
 }
