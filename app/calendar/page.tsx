@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { CalendarDays, ChevronRight, MapPin, Plus } from 'lucide-react'
 
 import { cms } from '@/lib/cms'
+import { EventsJsonLd, SitePageJsonLd } from '@/lib/seo'
 import { Content } from 'v0-cms/react'
 
 export default async function CalendarPage() {
@@ -63,6 +64,8 @@ export default async function CalendarPage() {
           <Link href="/calendar/submit" className="mt-5 inline-flex items-center gap-2 rounded-full bg-fuchsia-600 px-5 py-3 font-black text-white transition hover:-translate-y-0.5 hover:bg-fuchsia-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fuchsia-600">Submit an event <ChevronRight aria-hidden="true" className="h-5 w-5" /></Link>
         </section>
       </div>
+      <SitePageJsonLd path="/calendar" type="CollectionPage" />
+      <EventsJsonLd events={events} />
     </main>
   )
 }

@@ -118,6 +118,86 @@ function breadcrumbs(items: { name: string; path: string }[]) {
   }
 }
 
+export function SitePageJsonLd({
+  path,
+  name,
+  description,
+  type = 'WebPage',
+}: {
+  path: string
+  name?: string
+  description?: string
+  type?: 'WebPage' | 'CollectionPage' | 'AboutPage'
+}) {
+  const page = findSitePageByPath(path)
+  const title = name ?? page?.title
+  const summary = description ?? page?.description
+  if (!title || !summary) return null
+
+  const segments = path.split('/').filter(Boolean)
+  const trail = [{ name: 'Home', path: '/' }]
+  segments.forEach((_, index) => {
+    const partial = `/${segments.slice(0, index + 1).join('/')}`
+    const label = partial === path ? title : findSitePageByPath(partial)?.title
+    if (label) trail.push({ name: label, path: partial })
+  })
+
+  return (
+    <JsonLd
+      data={{
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': type,
+            '@id': `${absoluteUrl(path)}#webpage`,
+            url: absoluteUrl(path),
+            name: title,
+            description: summary,
+            inLanguage: 'en-US',
+            isPartOf: { '@id': `${absoluteUrl('/')}#website` },
+            about: { '@type': 'AdministrativeArea', name: 'Ottawa County, Michigan' },
+          },
+          breadcrumbs(trail),
+        ],
+      }}
+    />
+  )
+}
+
+type EventEntry = {
+  slug: string
+  data: {
+    title: string
+    date: string
+    endDate?: string
+    location?: string
+    address?: string
+    website?: string
+  }
+}
+
+export function EventsJsonLd({ events }: { events: EventEntry[] }) {
+  const items = events
+    .filter(({ data }) => data.location || data.address)
+    .map(({ slug, data }) => ({
+      '@type': 'Event',
+      '@id': `${absoluteUrl('/calendar')}#${slug}`,
+      name: data.title,
+      startDate: data.date,
+      ...(data.endDate ? { endDate: data.endDate } : {}),
+      eventStatus: 'https://schema.org/EventScheduled',
+      eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+      location: {
+        '@type': 'Place',
+        name: data.location ?? data.address,
+        address: data.address ?? data.location,
+      },
+      ...(data.website && /^https?:\/\//.test(data.website) ? { url: data.website } : {}),
+    }))
+  if (items.length === 0) return null
+  return <JsonLd data={{ '@context': 'https://schema.org', '@graph': items }} />
+}
+
 export function EducationPageJsonLd({
   kind,
   slug,

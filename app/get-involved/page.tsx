@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { SpinningLogo } from "@/components/spinning-logo"
+import { SitePageJsonLd } from "@/lib/seo"
 
 const options = [
   {
@@ -46,6 +47,7 @@ export default function GetInvolvedPage() {
           ))}
         </div>
       </div>
+      <SitePageJsonLd path="/get-involved" />
     </main>
   )
 }
