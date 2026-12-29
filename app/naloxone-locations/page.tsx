@@ -186,7 +186,7 @@ export default async function NaloxoneLocations() {
           <p className="text-gray-700 mb-4">To schedule a naloxone training, contact:</p>
           <div className="bg-white p-4 rounded border border-green-200">
             <p className="font-bold text-gray-800 mb-2">Daniel Gardner</p>
-            <p className="text-gray-700 mb-2">Community Mental Health of Ottawa County</p>
+            <p className="text-gray-700 mb-2">Ottawa County Community Mental Health</p>
             <p className="text-gray-700 mb-1">
               <a href="mailto:dgardner@ottawacmh.org" className="text-green-700 font-bold hover:underline">dgardner@ottawacmh.org</a>
             </p>

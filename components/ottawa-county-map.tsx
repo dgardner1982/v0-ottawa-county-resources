@@ -5,7 +5,7 @@ import L from 'leaflet'
 import { MapContainer, Marker, Popup, TileLayer } from 'react-leaflet'
 
 const locations = [
-  { name: 'Community Mental Health of Ottawa County - Holland', address: '347 Hoover Blvd, Holland, MI 49423', position: [42.7945, -86.1222] as [number, number] },
+  { name: 'Ottawa County Community Mental Health - Holland', address: '347 Hoover Blvd, Holland, MI 49423', position: [42.7945, -86.1222] as [number, number] },
   { name: 'Corewell Health - Grand Haven', address: '15100 Whittaker Way, Grand Haven, MI 49417', position: [43.0197, -86.1468] as [number, number] },
   { name: 'Corewell Health - Zeeland', address: '8333 Felch St, Zeeland, MI 49464', position: [42.8125, -85.9952] as [number, number] },
   { name: 'Momentum Center - Grand Haven', address: '401 N 7th St, Grand Haven, MI 49417', position: [43.0652, -86.2286] as [number, number] },
