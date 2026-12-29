@@ -2,7 +2,7 @@
 
 import { Fragment, useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
-import { Phone, MapPin, Globe, Search, X, ArrowRight, BookOpen, Users, HeartHandshake, Clock, ShieldCheck } from 'lucide-react';
+import { Phone, MapPin, Globe, Search, X, ArrowRight, BookOpen, Users, HeartHandshake, Clock } from 'lucide-react';
 import { Footer } from '@/components/footer';
 import { ContactForm } from '@/components/contact-form';
 import { SpinningLogo } from '@/components/spinning-logo';
@@ -486,10 +486,12 @@ export function HomePage({ resources, locations }: { resources: Resource[]; loca
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const categories = [
     'All',
-    PREVENTION_BUTTON,
-    ...Array.from(new Set(resources.map((resource) => resource.category)))
-      .filter((category) => category && !PREVENTION_CATEGORIES.includes(category))
-      .sort(),
+    ...[
+      PREVENTION_BUTTON,
+      ...Array.from(new Set(resources.map((resource) => resource.category))).filter(
+        (category) => category && !PREVENTION_CATEGORIES.includes(category),
+      ),
+    ].sort(),
   ];
   const activeCategory = selectedCategory ?? (categories.includes(categoryFromUrl) ? categoryFromUrl : 'All');
   const [showSecondChanceModal, setShowSecondChanceModal] = useState(false);
@@ -661,11 +663,7 @@ export function HomePage({ resources, locations }: { resources: Resource[]; loca
                     : "border-slate-200 bg-white text-slate-700 shadow-sm hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md"
                 }`}
               >
-                {cat === PREVENTION_BUTTON ? (
-                  <ShieldCheck aria-hidden="true" className="size-4" />
-                ) : (
-                  <span aria-hidden="true" className={`size-2 rounded-full ${isActive ? 'bg-white/90' : accent.dot}`} />
-                )}
+                <span aria-hidden="true" className={`size-2 rounded-full ${isActive ? 'bg-white/90' : accent.dot}`} />
                 {cat}
               </button>
             );
