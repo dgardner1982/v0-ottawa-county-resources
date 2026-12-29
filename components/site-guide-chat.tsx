@@ -80,6 +80,7 @@ export function SiteGuideChat() {
         })
       }
       answer += decoder.decode()
+      if (!answer.trim()) answer = 'I could not generate a reply just now. These pages may help, or call 2-1-1 for local referrals.'
       setMessages((current) => {
         const next = [...current]
         const last = next[next.length - 1]

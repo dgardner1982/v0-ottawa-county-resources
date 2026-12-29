@@ -1,4 +1,4 @@
-import { createTextStreamResponse, isStepCount, streamText, toTextStream, tool } from 'ai'
+import { createTextStreamResponse, streamText, toTextStream } from 'ai'
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { cms } from '@/lib/cms'
@@ -277,7 +277,7 @@ const destinations = [
 
 const destinationById = new Map(destinations.map((destination) => [destination.id, destination]))
 
-const guideSystemPrompt = `You are a brief, warm navigation assistant for the Ottawa County Recovery Resource and Education Hub. Infer visitors’ needs from everyday wording, slang, typos, and context. Use the searchResources tool when you need to find relevant pages or community-directory topics. Never invent providers, contact information, eligibility, hours, or links; only mention facts returned by the tool. Keep responses to 1–3 plain-language sentences, supportive and nonjudgmental. This is not medical, legal, or crisis counseling: never diagnose or recommend starting or stopping treatment. Crisis triage is handled separately before your response. If the request is unclear, ask one short clarifying question. For general referrals, mention 2-1-1.`
+const guideSystemPrompt = `You are a brief, warm navigation assistant for the Ottawa County Recovery Resource and Education Hub. Infer visitors’ needs from everyday wording, slang, typos, and context. Never invent providers, contact information, eligibility, hours, or links; only point to the pages listed below. Keep responses to 1–3 plain-language sentences, supportive and nonjudgmental. Reply in plain text only: no markdown, asterisks, bullet points, or bold. This is not medical, legal, or crisis counseling: never diagnose or recommend starting or stopping treatment. Crisis triage is handled separately before your response. If the request is unclear, ask one short clarifying question. For general referrals, mention 2-1-1.`
 
 const emergencyReplies = {
   immediate_danger: 'If someone is in immediate danger or not responding, call 911 now. ',
@@ -392,18 +392,10 @@ export async function POST(request: Request) {
   try {
     const links = await validGuideLinks(latestQuestion.content)
     const result = streamText({
-      model: process.env.SITE_GUIDE_MODEL ?? 'nvidia/nemotron-3.5-lightning-free',
-      system: guideSystemPrompt,
+      model: process.env.SITE_GUIDE_MODEL ?? 'openai/gpt-5.4-nano',
+      system: `${guideSystemPrompt}\n\nThese pages are already shown to the visitor as links under your reply, so refer to them by name without writing URLs: ${links.map(({ label }) => label).join('; ')}.`,
       messages: conversation,
-      maxOutputTokens: 350,
-      stopWhen: isStepCount(3),
-      tools: {
-        searchResources: tool({
-          description: 'Search the approved Ottawa County site pages and resource topics. Returns only internal destinations.',
-          inputSchema: z.object({ query: z.string().trim().min(2).max(160) }),
-          execute: async ({ query }) => validGuideLinks(query),
-        }),
-      },
+      maxOutputTokens: 200,
     })
     return createTextStreamResponse({
       stream: toTextStream({ stream: result.stream }),
