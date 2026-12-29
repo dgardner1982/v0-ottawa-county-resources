@@ -537,7 +537,7 @@ export function HomePage({ resources, locations }: { resources: Resource[]; loca
 
       <header className="hero-lake text-white">
         <div className="mx-auto flex max-w-6xl flex-col items-center px-5 pb-36 pt-14 text-center sm:px-8 sm:pt-16 lg:pb-44 lg:pt-20">
-          <p className="animate-rise-in inline-flex items-center gap-3 rounded-full border border-white/20 bg-white/10 px-5 py-2 text-sm font-semibold tracking-wide text-teal-50 backdrop-blur">
+          <p className="animate-rise-in inline-flex items-center gap-3 rounded-full border border-white/20 bg-white/10 px-5 py-2 text-sm font-semibold tracking-wide text-teal-50">
             <span className="relative flex size-2.5">
               <span className="animate-ping-soft absolute inline-flex size-full rounded-full bg-sun-soft" />
               <span className="relative inline-flex size-2.5 rounded-full bg-sun-soft" />
