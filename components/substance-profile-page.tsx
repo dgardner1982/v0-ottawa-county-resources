@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { CalendarClock, Eye, Lightbulb, Phone, Timer, TriangleAlert } from 'lucide-react';
 import { BackToEducationButton } from '@/components/back-to-education-button';
 import { CrisisStrip } from '@/components/crisis-strip';
 import { CychlorphineSpotlight } from '@/components/cychlorphine-spotlight';
@@ -13,6 +14,7 @@ import imageCredits from '@/lib/drug-image-credits.json';
 type ImageCredit = { page?: string; license?: string; artist?: string };
 
 const structureSlugs = ['sarms'];
+const tabIcons = [Eye, Timer, CalendarClock] as const;
 
 type Profile = {
   name: string;
@@ -76,67 +78,77 @@ export function SubstanceProfilePage({ profile }: { profile: Profile | undefined
           ) : undefined
         }
       />
-      <main className="mx-auto max-w-7xl space-y-8 px-5 py-12 sm:px-8 lg:py-16">
-        <nav aria-label="On this page" className="flex flex-wrap gap-2 border-b border-border pb-5">
+      <main className="mx-auto max-w-7xl space-y-6 px-5 py-10 sm:px-8 lg:space-y-8 lg:py-14">
+        <nav aria-label="On this page" className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] sm:flex-wrap sm:overflow-visible">
           {[['How it works', 'mechanism'], ['Effects', 'effects'], ['Emergency help', 'emergency'], ['Risks', 'risks']].map(([label, id]) => (
             <a key={id} href={`#${id}`} className="inline-flex min-h-11 items-center rounded-full border border-border bg-card px-4 text-sm font-semibold text-teal-900 transition hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-800">{label}</a>
           ))}
         </nav>
         {slug === 'cychlorphine' ? <CychlorphineSpotlight id="at-a-glance" /> : null}
-        <section id="mechanism" className="grid scroll-mt-24 gap-8 lg:grid-cols-[1.3fr_0.7fr]">
-          <article className="rounded-3xl border border-slate-900/5 bg-white p-7 shadow-xl shadow-slate-900/5 sm:p-10">
-            <p className="mb-2 text-xs font-extrabold uppercase tracking-[0.2em] text-teal-700">How it works</p>
-            <h2 className="mb-6 text-balance font-display text-3xl font-extrabold tracking-tight text-lake-950 sm:text-4xl">{activeProfile.mechanismTitle}</h2>
-            <p className="text-pretty text-base leading-8 text-slate-700">{activeProfile.mechanism}</p>
+        <section id="mechanism" aria-labelledby="mechanism-heading" className="grid scroll-mt-24 items-start gap-6 lg:grid-cols-[1.3fr_0.7fr] lg:gap-8">
+          <article className="rounded-3xl border border-border bg-card p-7 sm:p-10">
+            <h2 id="mechanism-heading" className="font-display text-2xl font-extrabold tracking-tight text-lake-950 sm:text-3xl">How it works</h2>
+            <h3 className="mt-6 text-balance text-lg font-bold text-teal-900">{activeProfile.mechanismTitle}</h3>
+            <p className="mt-3 max-w-[68ch] text-pretty text-base leading-8 text-slate-700">{activeProfile.mechanism}</p>
           </article>
-          <aside className="relative overflow-hidden rounded-3xl bg-lake-950 p-7 text-white shadow-xl shadow-slate-900/10 sm:p-10">
-            <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(24rem_14rem_at_100%_0%,rgba(255,122,69,0.32),transparent_70%)]" />
-            <div className="relative">
-              <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-sun-soft">Key point</p>
-              <h2 className="mt-4 font-display text-3xl font-extrabold">{activeProfile.highlightTitle}</h2>
-              <p className="mt-5 leading-7 text-teal-50/80">{activeProfile.highlight}</p>
-            </div>
+          <aside aria-labelledby="key-point-heading" className="rounded-3xl bg-lake-950 p-7 text-white sm:p-10">
+            <h2 id="key-point-heading" className="flex items-center gap-2 text-base font-bold text-sun-soft">
+              <Lightbulb aria-hidden="true" className="h-5 w-5" />
+              Key point
+            </h2>
+            <h3 className="mt-4 text-balance font-display text-2xl font-extrabold sm:text-3xl">{activeProfile.highlightTitle}</h3>
+            <p className="mt-4 text-pretty leading-7 text-teal-50/85">{activeProfile.highlight}</p>
           </aside>
         </section>
 
-        <section id="effects" className="scroll-mt-24 rounded-3xl border border-slate-900/5 bg-white p-7 shadow-xl shadow-slate-900/5 sm:p-10">
-          <p className="mb-2 text-xs font-extrabold uppercase tracking-[0.2em] text-teal-700">Signs and effects</p>
-          <h2 className="mb-8 text-balance font-display text-3xl font-extrabold tracking-tight text-lake-950 sm:text-4xl">Recognize the effects</h2>
-          <div className="grid gap-6 md:grid-cols-3">
-            {tabs.map(([title, items]) => (
-              <div key={title} className="rounded-2xl bg-slate-50 p-5 ring-1 ring-slate-900/5">
-                <h3 className="mb-4 flex items-center gap-2 font-display text-xl font-extrabold text-lake-950">
-                  <span aria-hidden="true" className="h-6 w-1.5 rounded-full bg-gradient-to-b from-teal-400 to-sun-bright" />
-                  {title}
-                </h3>
-                <ul className="space-y-3">
-                  {items.map((item) => (
-                    <li key={item} className="rounded-xl bg-white p-4 text-sm leading-6 text-slate-700 shadow-sm ring-1 ring-slate-900/5">{item}</li>
-                  ))}
-                </ul>
+        <section id="effects" aria-labelledby="effects-heading" className="scroll-mt-24 rounded-3xl border border-border bg-card p-7 sm:p-10">
+          <h2 id="effects-heading" className="font-display text-2xl font-extrabold tracking-tight text-lake-950 sm:text-3xl">Signs and effects</h2>
+          <div className="mt-8 grid gap-10 md:grid-cols-3 md:gap-8">
+            {tabs.map(([title, items], index) => {
+              const Icon = tabIcons[index];
+              return (
+                <div key={title}>
+                  <h3 className="flex items-center gap-2.5 border-b-2 border-lake-950 pb-3 font-display text-xl font-extrabold text-lake-950">
+                    <Icon aria-hidden="true" className="h-5 w-5 text-teal-700" />
+                    {title}
+                  </h3>
+                  <ul className="divide-y divide-border">
+                    {items.map((item) => (
+                      <li key={item} className="py-3.5 text-[0.95rem] leading-6 text-slate-700">{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        <section id="emergency" aria-labelledby="urgent-guidance" className="scroll-mt-24 rounded-3xl bg-orange-50 p-7 ring-1 ring-sun/30 sm:p-10">
+          <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
+            <div className="flex max-w-3xl gap-4">
+              <span aria-hidden="true" className="mt-1 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-sun text-white">
+                <TriangleAlert className="h-5 w-5" />
+              </span>
+              <div>
+                <h2 id="urgent-guidance" className="text-balance font-display text-2xl font-extrabold text-lake-950 sm:text-3xl">When to get emergency help</h2>
+                <p className="mt-4 text-pretty text-base font-medium leading-7 text-lake-950">{activeProfile.emergency}</p>
+                <p className="mt-3 text-pretty text-sm leading-6 text-slate-700">{activeProfile.emergencyNote}</p>
               </div>
-            ))}
+            </div>
+            <div className="flex flex-col gap-3 sm:flex-row lg:shrink-0 lg:flex-col">
+              <a href="tel:911" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-sun-deep px-6 font-bold text-white transition hover:bg-sun focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sun-deep">
+                <Phone aria-hidden="true" className="h-4 w-4" />
+                Call 911 for an emergency
+              </a>
+              <Link href="/naloxone-locations" className="inline-flex min-h-12 items-center justify-center rounded-full border border-lake-950/25 bg-white px-6 font-bold text-lake-950 transition hover:bg-lake-950 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-950">Find naloxone</Link>
+            </div>
           </div>
         </section>
 
-        <section id="emergency" aria-labelledby="urgent-guidance" className="scroll-mt-24 rounded-3xl border-l-4 border-sun bg-secondary p-7 text-secondary-foreground sm:p-9">
-          <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-sun-deep">Urgent safety guidance</p>
-          <h2 id="urgent-guidance" className="mt-2 text-balance font-display text-2xl font-extrabold text-lake-950 sm:text-3xl">When to get emergency help</h2>
-          <p className="mt-4 max-w-3xl text-pretty text-base leading-7">{activeProfile.emergency}</p>
-          <p className="mt-3 max-w-3xl text-pretty text-sm leading-6 text-slate-700">{activeProfile.emergencyNote}</p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <a href="tel:911" className="inline-flex min-h-11 items-center rounded-full bg-lake-950 px-5 font-bold text-white underline underline-offset-4 transition hover:bg-lake-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-950">Call 911 for an emergency</a>
-            <Link href="/naloxone-locations" className="inline-flex min-h-11 items-center rounded-full border border-teal-800/30 bg-white/60 px-5 font-bold text-teal-900 underline underline-offset-4 transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-800">Find naloxone</Link>
-          </div>
-        </section>
-
-        <section id="risks" className="scroll-mt-24 overflow-hidden rounded-3xl border border-slate-900/5 bg-white shadow-xl shadow-slate-900/5">
-          <div aria-hidden="true" className="h-1.5 bg-gradient-to-r from-teal-400 via-sun-soft to-sun-bright" />
-          <div className="p-7 sm:p-10">
-            <p className="mb-2 text-xs font-extrabold uppercase tracking-[0.2em] text-orange-700">Risks to know</p>
-            <h2 className="mb-6 max-w-3xl text-balance font-display text-3xl font-extrabold tracking-tight text-lake-950 sm:text-4xl">{activeProfile.riskTitle}</h2>
-            <p className="max-w-3xl text-pretty text-base leading-8 text-slate-700">{activeProfile.risk}</p>
-          </div>
+        <section id="risks" aria-labelledby="risks-heading" className="scroll-mt-24 rounded-3xl border border-border bg-card p-7 sm:p-10">
+          <h2 id="risks-heading" className="font-display text-2xl font-extrabold tracking-tight text-lake-950 sm:text-3xl">Risks to know</h2>
+          <h3 className="mt-6 max-w-3xl text-balance text-lg font-bold text-sun-deep">{activeProfile.riskTitle}</h3>
+          <p className="mt-3 max-w-[68ch] text-pretty text-base leading-8 text-slate-700">{activeProfile.risk}</p>
         </section>
 
         <div className="flex justify-center pt-4">
