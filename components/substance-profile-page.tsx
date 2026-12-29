@@ -12,7 +12,7 @@ import imageCredits from '@/lib/drug-image-credits.json';
 
 type ImageCredit = { page?: string; license?: string; artist?: string };
 
-const structureSlugs = ['medetomidine', 'sarms'];
+const structureSlugs = ['sarms'];
 
 type Profile = {
   name: string;
