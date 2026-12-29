@@ -11,7 +11,7 @@ import imageCredits from '@/lib/drug-image-credits.json';
 
 type ImageCredit = { page: string; license: string; artist: string };
 
-const structureSlugs = ['cyclorphine', 'nitazine', 'medetomidine', 'etizolam', 'flualprazolam', 'clonazolam', 'flubromazepam', 'gbl', 'nbome', 'loperamide', 'promethazine', 'sarms'];
+const structureSlugs = ['cyclorphine', 'medetomidine', 'flualprazolam', 'flubromazepam', 'sarms'];
 
 type Profile = {
   name: string;
