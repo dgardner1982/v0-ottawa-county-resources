@@ -3,7 +3,9 @@
 import { useState } from "react"
 import ContactForm from "./contact-form"
 
-export default function ContactModal() {
+type ContactOrganization = "Recovery Alliance" | "OSAP"
+
+export default function ContactModal({ organization = "Recovery Alliance" }: { organization?: ContactOrganization }) {
   const [open, setOpen] = useState(false)
 
   return (
@@ -15,12 +17,12 @@ export default function ContactModal() {
             <div className="flex items-start justify-between gap-6">
               <div>
                 <p className="text-sm font-bold uppercase tracking-[0.22em] text-cyan-200">Get in touch</p>
-                <h2 id="contact-modal-title" className="mt-2 text-3xl font-black">Contact the Recovery Alliance</h2>
+                <h2 id="contact-modal-title" className="mt-2 text-3xl font-black">Contact {organization}</h2>
               </div>
               <button type="button" aria-label="Close contact form" onClick={() => setOpen(false)} className="rounded-full px-3 py-1 text-2xl leading-none text-slate-300 hover:bg-slate-800 hover:text-white">×</button>
             </div>
-            <p className="mt-4 leading-7 text-slate-300">Share your details and a brief message. Your submission will be sent to the Recovery Alliance team for review.  Please allow 2 business days for response. Thank you!</p>
-            <ContactForm onCancel={() => setOpen(false)} />
+            <p className="mt-4 leading-7 text-slate-300">Share your details and a brief message. Your submission will be sent to the {organization} team. Please allow 2 business days for a response.</p>
+            <ContactForm onCancel={() => setOpen(false)} organization={organization} />
           </div>
         </div>
       ) : null}
