@@ -1,16 +1,17 @@
 import { HomePage } from '@/components/home-page'
 import { JsonLd } from '@/lib/seo'
 import { buildLocalServicesGraph } from '@/lib/local-services-jsonld'
-import { RESOURCES } from '@/lib/resources'
+import { getDirectoryContent } from '@/lib/cms-directory'
 
-export default function Page() {
+export default async function Page() {
+  const { resources, locations } = await getDirectoryContent()
   return (
     <>
-      <HomePage />
+      <HomePage resources={resources} locations={locations} />
       <JsonLd
         data={{
           '@context': 'https://schema.org',
-          '@graph': buildLocalServicesGraph(RESOURCES),
+          '@graph': buildLocalServicesGraph(resources),
         }}
       />
     </>

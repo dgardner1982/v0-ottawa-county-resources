@@ -1,6 +1,7 @@
-import { generateText } from 'ai'
+import { createTextStreamResponse, isStepCount, streamText, toTextStream, tool } from 'ai'
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
+import { cms } from '@/lib/cms'
 
 const messageSchema = z.object({
   role: z.enum(['user', 'assistant']),
@@ -19,6 +20,8 @@ const guidePages = [
   { label: 'Domestic violence resources', href: '/domestic-violence-resources', summary: 'Support and services for domestic violence.' },
   { label: 'Double Up Food Bucks', href: '/double-up-food-bucks', summary: 'Information about the Double Up Food Bucks program.' },
   { label: 'Events calendar', href: '/calendar', summary: 'Community events and calendar submissions.' },
+  { label: 'Ottawa County overdose data', href: '/overdose-data', summary: 'Ottawa County Department of Public Health 2025 overdose death report, counts, rates, and prevention findings.' },
+
   { label: 'Get involved', href: '/get-involved', summary: 'Ways to participate in prevention and recovery efforts.' },
   { label: 'Medical disclaimer', href: '/medical-disclaimer', summary: 'Limits and intended use of the site’s health information.' },
 ]
@@ -274,30 +277,7 @@ const destinations = [
 
 const destinationById = new Map(destinations.map((destination) => [destination.id, destination]))
 
-const guideOutputSchema = z.object({
-  reply: z.string().describe('1-3 plain-text sentences. Warm, brief, plain language. No markdown, no URLs.'),
-  destinationIds: z.array(z.string()).max(4).describe('Ids from the destination list that best match what the visitor needs, best first. Empty only when asking a clarifying question.'),
-  emergency: z.enum(['none', 'immediate_danger', 'mental_health_crisis']).describe('immediate_danger for a life-threatening situation happening now; mental_health_crisis for suicidal thoughts or self-harm; otherwise none.'),
-})
-
-const guideSystemPrompt = `You are the navigation assistant for the Ottawa County Recovery Resource and Education Hub. Visitors describe what they need in their own words, often without using the site's terminology, and you work out what they mean and point them to the best pages.
-
-How to help:
-- Infer the underlying need from everyday wording, slang, misspellings, and indirect descriptions (for example "my landlord is throwing me out" means housing and legal help; "my kid won't eat" or "I'm hungry" means food; "my friend took too much" means overdose response and naloxone; "I want to quit drinking" means substance recovery).
-- Use earlier messages in the conversation to understand follow-ups such as "what about for my daughter?".
-- Choose up to 4 destinations from the list below by id, best match first. When a need spans several areas, include each relevant destination.
-- If the request is too vague to choose well (for example "I need help"), ask ONE short clarifying question with a few example options, and return no destinations.
-- Only use destination ids from the list. Never invent services, provider names, phone numbers, eligibility rules, hours, or URLs, and do not put URLs in the reply.
-- If nothing in the list fits, say so plainly and suggest the Resource directory destination and calling 2-1-1 for local referrals.
-- For a specific substance or medication, choose that substance's education page, not a general page.
-- Keep the reply to 1-3 complete plain-text sentences. Supportive, never judgmental. This is not medical, legal, or crisis counseling; never diagnose or advise starting or stopping treatment.
-- Set emergency to immediate_danger only when someone is in life-threatening danger right now, and mental_health_crisis for suicidal thoughts or self-harm. For non-emergency needs always use none and do not mention 911.
-
-Respond with ONLY a single JSON object and nothing else (no markdown fences), in exactly this shape:
-{"reply": string, "destinationIds": string[], "emergency": "none" | "immediate_danger" | "mental_health_crisis"}
-
-Destinations (id | label | what it covers):
-${destinations.map(({ id, label, description }) => `${id} | ${label} | ${description}`).join('\n')}`
+const guideSystemPrompt = `You are a brief, warm navigation assistant for the Ottawa County Recovery Resource and Education Hub. Infer visitors’ needs from everyday wording, slang, typos, and context. Use the searchResources tool when you need to find relevant pages or community-directory topics. Never invent providers, contact information, eligibility, hours, or links; only mention facts returned by the tool. Keep responses to 1–3 plain-language sentences, supportive and nonjudgmental. This is not medical, legal, or crisis counseling: never diagnose or recommend starting or stopping treatment. Crisis triage is handled separately before your response. If the request is unclear, ask one short clarifying question. For general referrals, mention 2-1-1.`
 
 const emergencyReplies = {
   immediate_danger: 'If someone is in immediate danger or not responding, call 911 now. ',
@@ -366,43 +346,31 @@ function ruleBasedReply(content: string): GuideReply {
   return { answer: 'I found the most relevant page for your question. For additional local referrals, call 2-1-1.', links }
 }
 
-async function modelReply(messages: z.infer<typeof messageSchema>[]): Promise<GuideReply | null> {
-  const { text } = await generateText({
-    model: process.env.SITE_GUIDE_MODEL ?? 'nvidia/nemotron-3.5-lightning-free',
-    system: guideSystemPrompt,
-    messages,
-    maxOutputTokens: 3000,
-  })
-
-  const jsonMatch = text.match(/\{[\s\S]*\}/)
-  if (!jsonMatch) return null
-  const parsed = guideOutputSchema.safeParse(JSON.parse(jsonMatch[0]))
-  if (!parsed.success) return null
-  const output = parsed.data
-
+async function validGuideLinks(question: string): Promise<GuideLink[]> {
+  const normalizedQuery = normalizeSearchText(question)
+  const tokens = normalizedQuery.split(' ').filter((token) => token.length > 2)
+  const resourceEntries = (await cms.getEntries('resources')).filter(
+    (entry) => entry.data.status === 'published' && entry.data.kind === 'resource',
+  )
+  const scored = resourceEntries.map((entry) => {
+    const searchable = normalizeSearchText(`${entry.data.name} ${entry.data.category} ${entry.data.info} ${entry.data.address}`)
+    const score = tokens.reduce((total, token) => total + (searchable.includes(token) ? 1 : 0), 0)
+    return { entry, score }
+  }).filter(({ score }) => score > 0).sort((a, b) => b.score - a.score)
+  const categories = Array.from(new Set(scored.slice(0, 8).map(({ entry }) => entry.data.category))).filter(Boolean)
+  const catalogLinks = categories.slice(0, 3).map((category) => ({
+    label: `${category} resources`,
+    href: `/?category=${encodeURIComponent(category)}#resources`,
+  }))
+  const candidates = catalogLinks.length ? catalogLinks : ruleBasedReply(question).links
   const seen = new Set<string>()
-  const links: GuideLink[] = []
-  for (const id of output.destinationIds) {
-    const destination = destinationById.get(id)
-    if (!destination || seen.has(destination.href)) continue
-    seen.add(destination.href)
-    links.push({ label: destination.label, href: destination.href })
-  }
-
-  let answer = output.reply.trim()
-  if (!answer) return null
-
-  if (output.emergency !== 'none') {
-    const prefix = emergencyReplies[output.emergency]
-    if (!answer.includes(output.emergency === 'mental_health_crisis' ? '988' : '911')) answer = `${prefix}${answer}`
-    if (output.emergency === 'mental_health_crisis' && !links.some(({ href }) => href.includes('category=Mental'))) {
-      links.unshift({ label: 'Mental Health resources', href: '/?category=Mental%20Health#resources' })
-    }
-  }
-
-  if (!links.length && !answer.includes('?')) links.push({ label: 'Resource directory', href: '/#resources' })
-  return { answer, links }
+  return candidates.filter((link) => {
+    if (!link.href.startsWith('/') || link.href.startsWith('//') || link.href.includes('\\') || seen.has(link.href)) return false
+    seen.add(link.href)
+    return true
+  }).slice(0, 4)
 }
+
 
 export async function POST(request: Request) {
   let input: z.infer<typeof requestSchema>
@@ -422,11 +390,27 @@ export async function POST(request: Request) {
 
   const conversation = input.messages.slice(input.messages.findIndex(({ role }) => role === 'user'))
   try {
-    const reply = await modelReply(conversation)
-    if (reply) return NextResponse.json(reply)
+    const links = await validGuideLinks(latestQuestion.content)
+    const result = streamText({
+      model: process.env.SITE_GUIDE_MODEL ?? 'nvidia/nemotron-3.5-lightning-free',
+      system: guideSystemPrompt,
+      messages: conversation,
+      maxOutputTokens: 350,
+      stopWhen: isStepCount(3),
+      tools: {
+        searchResources: tool({
+          description: 'Search the approved Ottawa County site pages and resource topics. Returns only internal destinations.',
+          inputSchema: z.object({ query: z.string().trim().min(2).max(160) }),
+          execute: async ({ query }) => validGuideLinks(query),
+        }),
+      },
+    })
+    return createTextStreamResponse({
+      stream: toTextStream({ stream: result.stream }),
+      headers: { 'x-guide-links': encodeURIComponent(JSON.stringify(links)), 'cache-control': 'no-store' },
+    })
   } catch (error) {
-    console.error('[site-guide] model reply failed, using rule-based fallback', error)
+    console.error('[site-guide] model stream failed, using rule-based fallback', error)
+    return NextResponse.json(ruleBasedReply(latestQuestion.content))
   }
-
-  return NextResponse.json(ruleBasedReply(latestQuestion.content))
 }

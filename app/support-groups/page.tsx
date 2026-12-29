@@ -2,12 +2,13 @@ import Link from 'next/link';
 import { ExternalLink, HeartHandshake, Brain, RefreshCw, Users, MapPin, CalendarDays, type LucideIcon } from 'lucide-react';
 import { Footer } from '@/components/footer';
 import { CrisisStrip } from '@/components/crisis-strip';
+import { cms } from '@/lib/cms'
 import { DetailHero } from '@/components/detail-hero';
 
 const categoryIcons: LucideIcon[] = [HeartHandshake, Brain, RefreshCw, Users];
 
-export default function SupportGroupsPage() {
-  const supportGroups = [
+export default async function SupportGroupsPage() {
+  const fallbackSupportGroups = [
     {
       category: "Substance Recovery",
       icon: "🛡️",
@@ -156,7 +157,27 @@ export default function SupportGroupsPage() {
         }
       ]
     }
-  ];
+      ];
+  const cmsGroupEntries = (await cms.getEntries('peerGroups'))
+    .filter((entry) => entry.data.status === 'published')
+    .sort((a, b) => a.data.categoryOrder - b.data.categoryOrder || a.data.displayOrder - b.data.displayOrder);
+  const cmsCategories = Array.from(new Set(cmsGroupEntries.map((entry) => entry.data.category)));
+  const supportGroups = cmsGroupEntries.length
+    ? cmsCategories.map((category) => {
+        const fallback = fallbackSupportGroups.find((section) => section.category === category);
+        return {
+          category,
+          icon: fallback?.icon ?? '●',
+          color: fallback?.color ?? 'teal',
+          groups: cmsGroupEntries.filter((entry) => entry.data.category === category).map((entry) => ({
+            name: entry.data.name,
+            description: entry.data.description,
+            link: entry.data.website,
+            findMeetings: entry.data.meetingUrl,
+          })),
+        };
+      })
+    : fallbackSupportGroups;
 
   const linkClass =
     'inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-bold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700';

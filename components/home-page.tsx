@@ -6,7 +6,7 @@ import { Phone, MapPin, Globe, Search, X, ArrowRight, BookOpen, Users, HeartHand
 import { Footer } from '@/components/footer';
 import { ContactForm } from '@/components/contact-form';
 import { SpinningLogo } from '@/components/spinning-logo';
-import { MCDC_LOCATIONS, RESOURCES, type Resource } from '@/lib/resources';
+import type { Resource, Location } from '@/lib/resources';
 
 function PhoneLink({ phoneNumber, displayText }: { phoneNumber: string; displayText: string }) {
   return (
@@ -366,7 +366,7 @@ function RFWModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => void })
 }
 
 // MCDC Locations Modal Component
-function MCDCLocationsModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
+function MCDCLocationsModal({ isOpen, onClose, locations }: { isOpen: boolean; onClose: () => void; locations: Location[] }) {
   if (!isOpen) return null;
 
   return (
@@ -380,7 +380,7 @@ function MCDCLocationsModal({ isOpen, onClose }: { isOpen: boolean; onClose: () 
         </div>
         <div className="p-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {MCDC_LOCATIONS.map((location, idx) => (
+            {locations.map((location, idx) => (
               <div key={idx} className="border border-gray-300 rounded-lg p-4 hover:shadow-md transition">
                 <h3 className="font-bold text-gray-900 text-lg mb-2">{location.city}</h3>
                 <div className="space-y-2 text-sm">
@@ -410,12 +410,7 @@ function MCDCLocationsModal({ isOpen, onClose }: { isOpen: boolean; onClose: () 
   );
 }
 
-const CATEGORIES = [
-  'All',
-  ...Array.from(new Set(RESOURCES.map(r => r.category))).sort((a, b) =>
-    a < b ? -1 : a > b ? 1 : 0
-  ),
-];
+const CATEGORIES = ['All'];
 
 type Accent = { chip: string; shadow: string; dot: string; bar: string; pill: string; icon: string; btn: string };
 
@@ -458,22 +453,20 @@ function subscribeToCategoryUrl(onChange: () => void) {
 }
 
 function getCategoryFromUrl() {
-  const category = new URLSearchParams(window.location.search).get('category');
-  return category && CATEGORIES.includes(category) ? category : 'All';
+  return new URLSearchParams(window.location.search).get('category') ?? 'All';
 }
 
-export function HomePage() {
+export function HomePage({ resources, locations }: { resources: Resource[]; locations: Location[] }) {
   const [searchTerm, setSearchTerm] = useState('');
   const categoryFromUrl = useSyncExternalStore(subscribeToCategoryUrl, getCategoryFromUrl, () => 'All');
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
-  const activeCategory = selectedCategory ?? categoryFromUrl;
+  const categories = ['All', ...Array.from(new Set(resources.map((resource) => resource.category))).filter(Boolean).sort()];
+  const activeCategory = selectedCategory ?? (categories.includes(categoryFromUrl) ? categoryFromUrl : 'All');
   const [showSecondChanceModal, setShowSecondChanceModal] = useState(false);
   const [showRFWModal, setShowRFWModal] = useState(false);
   const [showMCDCLocations, setShowMCDCLocations] = useState(false);
 
-  const categories = CATEGORIES;
-  
-  const filtered = RESOURCES.filter(r => {
+  const filtered = resources.filter(r => {
     const matchesSearch = r.name.toLowerCase().includes(searchTerm.toLowerCase()) || r.info.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesCategory = activeCategory === 'All' || r.category === activeCategory;
     return matchesSearch && matchesCategory;
@@ -966,7 +959,7 @@ export function HomePage() {
       </main>
 
       <Footer />
-      <MCDCLocationsModal isOpen={showMCDCLocations} onClose={() => setShowMCDCLocations(false)} />
+      <MCDCLocationsModal isOpen={showMCDCLocations} onClose={() => setShowMCDCLocations(false)} locations={locations} />
       <SecondChanceModal isOpen={showSecondChanceModal} onClose={() => setShowSecondChanceModal(false)} />
       <RFWModal isOpen={showRFWModal} onClose={() => setShowRFWModal(false)} />
     </>

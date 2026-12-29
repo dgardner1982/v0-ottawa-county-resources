@@ -46,9 +46,46 @@ export function SiteGuideChat() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ messages: nextMessages.slice(-8).map(({ role, content }) => ({ role, content })) }),
       })
-      const result = await response.json()
-      if (!response.ok) throw new Error(result.error || 'The guide is temporarily unavailable.')
-      setMessages((current) => [...current, { role: 'assistant', content: result.answer, links: result.links }])
+      if (!response.ok) {
+        const result = await response.json()
+        throw new Error(result.error || 'The guide is temporarily unavailable.')
+      }
+
+      if (response.headers.get('content-type')?.includes('application/json')) {
+        const result = await response.json()
+        setMessages((current) => [...current, { role: 'assistant', content: result.answer, links: result.links }])
+        return
+      }
+
+      let links: GuideLink[] = []
+      try {
+        links = JSON.parse(decodeURIComponent(response.headers.get('x-guide-links') ?? '')) as GuideLink[]
+      } catch {
+        links = [{ label: 'Resource directory', href: '/#resources' }]
+      }
+      setMessages((current) => [...current, { role: 'assistant', content: '', links }])
+      const reader = response.body?.getReader()
+      if (!reader) throw new Error('The guide stream is unavailable.')
+      const decoder = new TextDecoder()
+      let answer = ''
+      while (true) {
+        const { done, value } = await reader.read()
+        if (done) break
+        answer += decoder.decode(value, { stream: true })
+        setMessages((current) => {
+          const next = [...current]
+          const last = next[next.length - 1]
+          if (last?.role === 'assistant') next[next.length - 1] = { ...last, content: answer }
+          return next
+        })
+      }
+      answer += decoder.decode()
+      setMessages((current) => {
+        const next = [...current]
+        const last = next[next.length - 1]
+        if (last?.role === 'assistant') next[next.length - 1] = { ...last, content: answer }
+        return next
+      })
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : 'The guide is temporarily unavailable.')
       setMessages((current) => [...current, {

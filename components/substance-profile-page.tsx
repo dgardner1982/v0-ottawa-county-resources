@@ -69,7 +69,12 @@ export function SubstanceProfilePage({ profile }: { profile: Profile | undefined
         }
       />
       <main className="mx-auto max-w-7xl space-y-8 px-5 py-12 sm:px-8 lg:py-16">
-        <section className="grid gap-8 lg:grid-cols-[1.3fr_0.7fr]">
+        <nav aria-label="On this page" className="flex flex-wrap gap-2 border-b border-border pb-5">
+          {[['How it works', 'mechanism'], ['Effects', 'effects'], ['Risks', 'risks']].map(([label, id]) => (
+            <a key={id} href={`#${id}`} className="inline-flex min-h-11 items-center rounded-full border border-border bg-card px-4 text-sm font-semibold text-teal-900 transition hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-800">{label}</a>
+          ))}
+        </nav>
+        <section id="mechanism" className="grid scroll-mt-24 gap-8 lg:grid-cols-[1.3fr_0.7fr]">
           <article className="rounded-3xl border border-slate-900/5 bg-white p-7 shadow-xl shadow-slate-900/5 sm:p-10">
             <p className="mb-2 text-xs font-extrabold uppercase tracking-[0.2em] text-teal-700">How it works</p>
             <h2 className="mb-6 text-balance font-display text-3xl font-extrabold tracking-tight text-lake-950 sm:text-4xl">{activeProfile.mechanismTitle}</h2>
@@ -85,7 +90,7 @@ export function SubstanceProfilePage({ profile }: { profile: Profile | undefined
           </aside>
         </section>
 
-        <section className="rounded-3xl border border-slate-900/5 bg-white p-7 shadow-xl shadow-slate-900/5 sm:p-10">
+        <section id="effects" className="scroll-mt-24 rounded-3xl border border-slate-900/5 bg-white p-7 shadow-xl shadow-slate-900/5 sm:p-10">
           <p className="mb-2 text-xs font-extrabold uppercase tracking-[0.2em] text-teal-700">Immediate effects</p>
           <h2 className="mb-8 text-balance font-display text-3xl font-extrabold tracking-tight text-lake-950 sm:text-4xl">Recognize the effects</h2>
           <div className="grid gap-6 md:grid-cols-3">
@@ -105,7 +110,18 @@ export function SubstanceProfilePage({ profile }: { profile: Profile | undefined
           </div>
         </section>
 
-        <section className="overflow-hidden rounded-3xl border border-slate-900/5 bg-white shadow-xl shadow-slate-900/5">
+        <section aria-labelledby="urgent-guidance" className="scroll-mt-24 rounded-3xl border-l-4 border-sun bg-secondary p-7 text-secondary-foreground sm:p-9">
+          <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-sun-deep">Urgent safety guidance</p>
+          <h2 id="urgent-guidance" className="mt-2 text-balance font-display text-2xl font-extrabold text-lake-950 sm:text-3xl">When to get emergency help</h2>
+          <p className="mt-4 text-base leading-7">{activeProfile.emergency}</p>
+          <p className="mt-3 text-sm leading-6 text-muted-foreground">{activeProfile.emergencyNote}</p>
+          <div className="mt-5 flex flex-wrap gap-3">
+            <a href="tel:911" className="inline-flex min-h-11 items-center rounded-full bg-lake-950 px-5 font-bold text-white underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2">Call 911 for an emergency</a>
+            <a href="/naloxone-locations" className="inline-flex min-h-11 items-center rounded-full border border-teal-800/30 px-5 font-bold text-teal-900 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2">Find naloxone</a>
+          </div>
+        </section>
+
+        <section id="risks" className="scroll-mt-24 overflow-hidden rounded-3xl border border-slate-900/5 bg-white shadow-xl shadow-slate-900/5">
           <div aria-hidden="true" className="h-1.5 bg-gradient-to-r from-teal-400 via-sun-soft to-sun-bright" />
           <div className="p-7 sm:p-10">
             <p className="mb-2 text-xs font-extrabold uppercase tracking-[0.2em] text-orange-700">Long-term consequences</p>

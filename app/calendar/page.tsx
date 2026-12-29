@@ -1,20 +1,14 @@
 import Link from 'next/link'
 import { CalendarDays, ChevronRight, MapPin, Plus } from 'lucide-react'
 
-const monthFormatter = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric' })
-const today = new Date()
-const calendarMonths = Array.from({ length: 36 }, (_, index) => {
-  const date = new Date(today.getFullYear(), today.getMonth() + index, 1)
-  return {
-    key: `${date.getFullYear()}-${date.getMonth()}`,
-    label: monthFormatter.format(date),
-    year: date.getFullYear(),
-  }
-})
+import { cms } from '@/lib/cms'
+import { Content } from 'v0-cms/react'
 
-const years = Array.from(new Set(calendarMonths.map((month) => month.year)))
-
-export default function CalendarPage() {
+export default async function CalendarPage() {
+  const today = new Date().toISOString().slice(0, 10)
+  const events = (await cms.getEntries('events'))
+    .filter((event) => event.data.status === 'published' && event.data.date >= today)
+    .sort((a, b) => a.data.date.localeCompare(b.data.date))
   return (
     <main id="community-calendar" className="min-h-screen bg-slate-50 px-5 py-12 text-slate-950 sm:px-8 sm:py-16">
       <div className="mx-auto max-w-7xl">
@@ -39,27 +33,27 @@ export default function CalendarPage() {
         <section className="mt-10" aria-labelledby="calendar-heading">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-sm font-bold uppercase tracking-[0.18em] text-teal-700">36 months of connection</p>
+              <p className="text-sm font-bold uppercase tracking-[0.18em] text-teal-700">Community calendar</p>
               <h2 id="calendar-heading" className="mt-2 text-3xl font-black tracking-tight text-slate-950">Upcoming community events</h2>
             </div>
             <p className="flex items-center gap-2 text-sm font-semibold text-slate-600"><MapPin aria-hidden="true" className="h-4 w-4 text-fuchsia-600" /> Ottawa County, Michigan</p>
           </div>
 
-          <div className="grid gap-8 lg:grid-cols-3">
-            {years.map((year) => (
-              <section key={year} className="rounded-[1.5rem] border border-slate-200 bg-white p-5 shadow-sm" aria-labelledby={`year-${year}`}>
-                <h3 id={`year-${year}`} className="border-b border-slate-200 pb-4 text-2xl font-black text-slate-950">{year}</h3>
-                <div className="mt-4 grid grid-cols-2 gap-3">
-                  {calendarMonths.filter((month) => month.year === year).map((month, index) => (
-                    <div key={month.key} className="min-h-24 rounded-2xl border border-teal-100 bg-teal-50 p-3 transition hover:-translate-y-0.5 hover:border-teal-300 hover:bg-teal-100">
-                      <p className="text-sm font-black text-teal-900">{month.label.replace(` ${year}`, '')}</p>
-                      <p className="mt-2 text-xs font-semibold text-slate-500">{index === 0 && year === years[0] ? 'Starting soon' : 'Events coming soon'}</p>
-                    </div>
-                  ))}
-                </div>
-              </section>
-            ))}
-          </div>
+          {events.length ? (
+            <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {events.map((event) => (
+                <li key={event.slug} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                  <p className="text-sm font-bold text-teal-800">{new Intl.DateTimeFormat('en-US', { dateStyle: 'long' }).format(new Date(`${event.data.date}T00:00:00`))}</p>
+                  <h3 className="mt-2 text-xl font-bold text-slate-950">{event.data.title}</h3>
+                  {(event.data.location || event.data.address) && <p className="mt-2 text-sm leading-6 text-slate-600">{[event.data.location, event.data.address].filter(Boolean).join(' · ')}</p>}
+                  {event.body && <Content markdown={event.body} className="mt-4 text-sm leading-6 text-slate-700" />}
+                  {event.data.website && <a href={event.data.website} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex min-h-11 items-center font-bold text-teal-800 underline underline-offset-4">Event details<span className="sr-only"> for {event.data.title}</span></a>}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center leading-7 text-slate-600">No upcoming events have been published yet. Use “Add an event” to send a listing for review.</p>
+          )}
         </section>
 
         <section className="mt-10 rounded-[1.5rem] border border-fuchsia-200 bg-fuchsia-50 p-6 sm:p-8" aria-labelledby="share-event-heading">
