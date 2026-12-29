@@ -16,13 +16,25 @@ function clientIp(request: Request): string {
   return forwarded?.split(',')[0]?.trim() || request.headers.get('x-real-ip') || 'unknown'
 }
 
+// Blocks cross-site browser posts (CSRF). Browsers set Sec-Fetch-Site themselves and proxies
+// (including the v0 preview) leave it intact, unlike Host, which can be rewritten.
 function isSameOrigin(request: Request): boolean {
-  const origin = request.headers.get('origin')
-  if (!origin) return false
-  const host = request.headers.get('x-forwarded-host') ?? request.headers.get('host')
-  if (!host) return false
+  const fetchSite = request.headers.get('sec-fetch-site')
+  if (fetchSite === 'same-origin') return true
+  if (fetchSite === 'cross-site' || fetchSite === 'same-site') return false
+
+  const source = request.headers.get('origin') ?? request.headers.get('referer')
+  // Browsers always send Origin on POST, so a request without either is a non-browser
+  // client, which cannot be used for CSRF; rate limiting and spam checks still apply.
+  if (!source) return true
+
+  const hosts = new Set<string>()
+  for (const value of [request.headers.get('host'), request.headers.get('x-forwarded-host')]) {
+    value?.split(',').forEach((host) => hosts.add(host.trim()))
+  }
   try {
-    return new URL(origin).host === host
+    hosts.add(new URL(request.url).host)
+    return hosts.has(new URL(source).host)
   } catch {
     return false
   }
