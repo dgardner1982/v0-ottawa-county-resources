@@ -66,7 +66,7 @@ const resourceCategories = [
 const substanceSlugs = [
   '2c-b', '7-hydroxymitragynine', 'adderall', 'alcohol', 'alkyl-nitrites', 'alprazolam',
   '1-4-butanediol', 'anabolic-steroids', 'baclofen', 'barbiturates', 'bromazolam', 'carfentanil', 'carisoprodol', 'clonazepam', 'clonazolam', 'cocaine',
-  'codeine', 'crack-cocaine', 'cyclobenzaprine', 'cyclorphine', 'dexmethylphenidate', 'dextromethorphan', 'diazepam', 'diphenhydramine', 'dmt',
+  'codeine', 'crack-cocaine', 'cyclobenzaprine', 'cychlorphine', 'dexmethylphenidate', 'dextromethorphan', 'diazepam', 'diphenhydramine', 'dmt',
   'duster', 'eszopiclone', 'etizolam', 'fentanyl', 'flualprazolam', 'flubromazepam', 'gabapentin', 'gbl', 'ghb', 'hemp-derived-cannabinoids', 'heroin', 'hydrocodone',
   'hydromorphone', 'kava', 'ketamine', 'kratom', 'lsd', 'mdma', 'medetomidine', 'meperidine',
   'mescaline', 'methadone', 'methamphetamine', 'modafinil', 'morphine', 'nicotine', 'nitazine',

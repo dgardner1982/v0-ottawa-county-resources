@@ -9,6 +9,13 @@ const nextConfig = {
   outputFileTracingIncludes: {
     '/**': ['./.v0-cms/**/*.md'],
   },
+  async redirects() {
+    return [{
+      source: '/drug/cyclorphine',
+      destination: '/drug/cychlorphine',
+      permanent: true,
+    }]
+  },
   async headers() {
     return [{
       source: '/:path*',

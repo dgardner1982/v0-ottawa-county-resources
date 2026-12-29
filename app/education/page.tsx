@@ -66,7 +66,7 @@ export default function EducationPage() {
     { name: "Oxycodone", symbol: Pill, slug: "oxycodone", color: "border-amber-600", bgColor: "bg-amber-50" },
     { name: "Pregabalin", symbol: Brain, slug: "pregabalin", color: "border-green-600", bgColor: "bg-green-50" },
     { name: "Gabapentin", symbol: Brain, slug: "gabapentin", color: "border-green-700", bgColor: "bg-green-50" },
-    { name: "Cychlorphine", symbol: ShieldAlert, slug: "cyclorphine", color: "border-purple-700", bgColor: "bg-purple-100" },
+    { name: "Cychlorphine", symbol: ShieldAlert, slug: "cychlorphine", color: "border-purple-700", bgColor: "bg-purple-100" },
     { name: "Fentanyl", symbol: AlertTriangle, slug: "fentanyl", color: "border-red-600", bgColor: "bg-red-100" },
     { name: "Hemp-Derived Cannabinoids", symbol: Leaf, slug: "hemp-derived-cannabinoids", color: "border-green-600", bgColor: "bg-green-100" },
     { name: "Heroin", symbol: Syringe, slug: "heroin", color: "border-amber-700", bgColor: "bg-amber-50" },
@@ -181,7 +181,7 @@ export default function EducationPage() {
     codeine: '/drug-images/codeine.jpg',
     cocaine: '/drug-images/cocaine.jpg',
     'crack-cocaine': '/drug-images/crack-cocaine.jpg',
-    cyclorphine: '/drug-images/cyclorphine.jpg',
+    cychlorphine: '/drug-images/cychlorphine.jpg',
     dextromethorphan: '/drug-images/dextromethorphan.jpg',
     dmt: '/drug-images/dmt.jpg',
     duster: '/drug-images/duster.jpg',
@@ -243,7 +243,7 @@ export default function EducationPage() {
   };
 
   const categories = [
-    { name: 'Opioids & Pain Medications', eyebrow: 'High overdose risk', description: 'Guides covering opioid effects, dependence, interactions, and emergency response.', slugs: ['fentanyl', 'carfentanil', 'parafluorofentanyl', 'heroin', 'oxycodone', 'hydrocodone', 'hydromorphone', 'codeine', 'tramadol', 'oxymorphone', 'morphine', 'methadone', 'suboxone', 'nitazine', 'meperidine', 'tapentadol', 'cyclorphine', 'mgm-15', 'loperamide'] },
+    { name: 'Opioids & Pain Medications', eyebrow: 'High overdose risk', description: 'Guides covering opioid effects, dependence, interactions, and emergency response.', slugs: ['fentanyl', 'carfentanil', 'parafluorofentanyl', 'heroin', 'oxycodone', 'hydrocodone', 'hydromorphone', 'codeine', 'tramadol', 'oxymorphone', 'morphine', 'methadone', 'suboxone', 'nitazine', 'meperidine', 'tapentadol', 'cychlorphine', 'mgm-15', 'loperamide'] },
     { name: 'Sedatives & Depressants', eyebrow: 'Slow the nervous system', description: 'Learn how sedatives affect breathing, coordination, dependence, and withdrawal.', slugs: ['alcohol', 'bromazolam', 'alprazolam', 'clonazepam', 'diazepam', 'lorazepam', 'etizolam', 'flualprazolam', 'clonazolam', 'flubromazepam', 'barbiturates', 'carisoprodol', 'cyclobenzaprine', 'baclofen', 'ghb', 'gbl', '1-4-butanediol', 'zolpidem', 'eszopiclone', 'zaleplon', 'diphenhydramine', 'pregabalin', 'gabapentin', 'xylazine', 'medetomidine', 'promethazine'] },
     { name: 'Stimulants', eyebrow: 'Energy & alertness', description: 'Understand stimulant effects, cardiovascular risks, and safer response steps.', slugs: ['adderall', 'methamphetamine', 'cocaine', 'crack-cocaine', 'vyvanse', 'dexmethylphenidate', 'modafinil', 'ritalin', 'synthetic-cathinones', 'nicotine', 'caffeine', 'propylhexedrine', 'ephedrine', 'phentermine', 'khat'] },
     { name: 'Psychedelics & Dissociatives', eyebrow: 'Perception & consciousness', description: 'Explore altered perception, dissociation, set and setting, and acute safety concerns.', slugs: ['lsd', 'psilocybin', 'dmt', 'mescaline', '2c-b', 'salvia', 'pcp', 'ketamine', 'dextromethorphan', 'mdma', 'nbome', 'mda', 'ayahuasca', '5-meo-dmt', 'ibogaine'] },

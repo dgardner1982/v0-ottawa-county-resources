@@ -25,7 +25,7 @@ export const SUBSTANCES: SubstanceEntry[] = [
   { slug: "codeine", name: "Codeine" },
   { slug: "crack-cocaine", name: "Crack Cocaine" },
   { slug: "cyclobenzaprine", name: "Cyclobenzaprine" },
-  { slug: "cyclorphine", name: "Cyclorphine" },
+  { slug: "cychlorphine", name: "Cychlorphine" },
   { slug: "datura", name: "Datura" },
   { slug: "dexmethylphenidate", name: "Dexmethylphenidate" },
   { slug: "dextromethorphan", name: "Dextromethorphan" },

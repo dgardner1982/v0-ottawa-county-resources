@@ -22,15 +22,24 @@ export function CychlorphineSpotlight({ id, showGuideLink = false }: { id?: stri
       <div aria-hidden="true" className="h-1.5 bg-gradient-to-r from-teal-400 via-sun-soft to-sun-bright" />
       <div className="grid gap-8 p-7 sm:p-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10">
         <figure className="self-start">
-          <Image
-            src="/images/cychlorphine-infographic.png"
-            alt="Cychlorphine infographic. Cychlorphine is a highly potent and potentially deadly synthetic opioid that appears pure, mixed with fentanyl and cocaine, or pressed into counterfeit pills. It is more potent than fentanyl, standard fentanyl test strips will not detect it, and overdoses may require multiple doses of naloxone. It has no medical use. In an emergency: call 911, give naloxone right away, and be prepared to give multiple doses."
-            width={814}
-            height={769}
-            sizes="(min-width: 1024px) 40vw, 100vw"
-            className="h-auto w-full rounded-2xl ring-1 ring-slate-900/10"
-          />
-          <figcaption className="mt-3 text-xs leading-5 text-slate-600">Public safety infographic summarizing the facts below.</figcaption>
+          <a
+            href="/images/cychlorphine-infographic.png"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-600"
+          >
+            <Image
+              src="/images/cychlorphine-infographic.png"
+              alt="Cychlorphine infographic. Cychlorphine is a highly potent and potentially deadly synthetic opioid that appears pure, mixed with fentanyl and cocaine, or pressed into counterfeit pills. It is more potent than fentanyl, standard fentanyl test strips will not detect it, and overdoses may require multiple doses of naloxone. It has no medical use. In an emergency: call 911, give naloxone right away, and be prepared to give multiple doses."
+              width={814}
+              height={769}
+              priority
+              sizes="(min-width: 1024px) 40vw, 100vw"
+              className="h-auto w-full rounded-2xl ring-1 ring-slate-900/10 transition hover:ring-teal-600/50"
+            />
+            <span className="sr-only">Open the infographic full size in a new tab</span>
+          </a>
+          <figcaption className="mt-3 text-xs leading-5 text-slate-600">Public safety infographic summarizing the facts below. Select the image to view it full size.</figcaption>
         </figure>
 
         <div>
@@ -78,7 +87,7 @@ export function CychlorphineSpotlight({ id, showGuideLink = false }: { id?: stri
             <a href="tel:911" className="inline-flex min-h-11 items-center rounded-full bg-white px-5 font-bold text-lake-950 underline underline-offset-4 transition hover:bg-teal-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Call 911 for an emergency</a>
             <Link href="/naloxone-locations" className="inline-flex min-h-11 items-center rounded-full bg-white/10 px-5 font-bold text-white underline underline-offset-4 ring-1 ring-white/25 transition hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Find naloxone</Link>
             {showGuideLink ? (
-              <Link href="/drug/cyclorphine" className="inline-flex min-h-11 items-center rounded-full bg-sun-bright px-5 font-bold text-lake-950 transition hover:bg-sun-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Read the full cychlorphine guide</Link>
+              <Link href="/drug/cychlorphine" className="inline-flex min-h-11 items-center rounded-full bg-sun-bright px-5 font-bold text-lake-950 transition hover:bg-sun-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Read the full cychlorphine guide</Link>
             ) : null}
           </div>
         </div>

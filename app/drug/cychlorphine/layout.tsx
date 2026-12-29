@@ -1,12 +1,12 @@
 import { EducationPageJsonLd, substanceMetadata } from "@/lib/seo"
 
-export const metadata = substanceMetadata("cyclorphine")
+export const metadata = substanceMetadata("cychlorphine")
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <>
       {children}
-      <EducationPageJsonLd kind="drug" slug="cyclorphine" />
+      <EducationPageJsonLd kind="drug" slug="cychlorphine" />
     </>
   )
 }
