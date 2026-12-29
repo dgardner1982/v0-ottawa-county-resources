@@ -663,10 +663,10 @@ export function HomePage({ resources, locations }: { resources: Resource[]; loca
                     : "border-slate-200 bg-white text-slate-700 shadow-sm hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md"
                 }`}
               >
-				<span className="inline-flex max-w-full items-center gap-2">
-				  <span aria-hidden="true" className={`size-2 shrink-0 rounded-full ${isActive ? 'bg-white/90' : accent.dot}`} />
-				  <span className="min-w-0 text-center">{cat}</span>
-				</span>
+  <span className="text-center">
+  <span aria-hidden="true" className={`mr-2 inline-block size-2 rounded-full align-middle ${isActive ? 'bg-white/90' : accent.dot}`} />
+  {cat}
+  </span>
               </button>
             );
           })}
