@@ -10,7 +10,7 @@ export default function ContactModal({ organization = "Recovery Alliance" }: { o
 
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)} className="inline-flex items-center justify-center rounded-full bg-cyan-200 px-6 py-3.5 font-bold text-slate-950 transition hover:-translate-y-1 hover:bg-cyan-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-200">{organization === "OSAP" ? "Contact OSAP" : "For more information or want to get involved, click here"}</button>
+      <button type="button" onClick={() => setOpen(true)} className="inline-flex items-center justify-center rounded-full bg-cyan-200 px-6 py-3.5 font-bold text-slate-950 transition hover:-translate-y-1 hover:bg-cyan-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-200">For more information or want to get involved, click here</button>
       {open ? (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-5 backdrop-blur-sm" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setOpen(false) }}>
           <div role="dialog" aria-modal="true" aria-labelledby="contact-modal-title" className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-[1.75rem] border border-cyan-200/30 bg-[rgba(202,42,147,0.7)] p-7 text-white shadow-2xl sm:p-10">
