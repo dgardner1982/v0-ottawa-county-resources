@@ -12,7 +12,7 @@ export default function RecoveryAlliancePage() {
           <p className="mt-8 text-pretty text-lg leading-8 text-slate-300">The Ottawa County Recovery Alliance is a diverse group of dedicated stakeholders, including healthcare professionals, treatment providers, law enforcement, lawyers, individuals in recovery, and community advocates. Together, we bring our collective expertise and experience to encourage an environment of healing and recovery.</p>
           <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
             <ContactModal />
-            <Link href="/get-involved" className="text-center font-semibold text-slate-300 underline-offset-4 hover:text-white hover:underline">View other options</Link>
+            <Link href="/get-involved" className="text-center font-semibold text-slate-300 underline-offset-4 hover:text-white hover:underline">Back to involvement options</Link>
           </div>
         </article>
       </div>
