@@ -170,6 +170,26 @@
   }
 }
 
+/* Google Translate injects a top banner and offsets <body>; the site has its own translate controls. */
+iframe.goog-te-banner-frame,
+.goog-te-banner-frame,
+.skiptranslate > iframe.VIpgJd-ZVi9od-ORHb-OEVmcd,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+#goog-gt-tt,
+.goog-te-balloon-frame {
+  display: none !important;
+  visibility: hidden !important;
+}
+
+body {
+  top: 0 !important;
+}
+
+.goog-text-highlight {
+  background: none !important;
+  box-shadow: none !important;
+}
+
 @media (max-width: 640px) {
   h1, h2, h3 {
     text-wrap: balance;
