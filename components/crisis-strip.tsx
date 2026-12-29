@@ -1,6 +1,6 @@
 export function CrisisStrip() {
   return (
-    <div className="border-b border-white/10 bg-lake-950 px-4 py-2.5 text-white">
+    <aside aria-label="Urgent support" className="border-b border-white/10 bg-lake-950 px-4 py-2.5 text-white">
       <ul className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-6 gap-y-1 text-xs font-semibold sm:text-sm">
         <li>
           Local resources:{' '}
@@ -21,6 +21,6 @@ export function CrisisStrip() {
           </a>
         </li>
       </ul>
-    </div>
+    </aside>
   )
 }

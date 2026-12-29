@@ -1,6 +1,6 @@
 export function Footer() {
   return (
-    <footer className="relative mt-16 overflow-hidden bg-lake-950 px-5 pb-12 pt-20 text-white sm:px-8">
+    <section aria-label="About the Ottawa County Recovery Alliance" className="relative mt-16 overflow-hidden bg-lake-950 px-5 pb-12 pt-20 text-white sm:px-8">
       <div
         aria-hidden="true"
         className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-teal-400 via-sun-soft to-sun-bright"
@@ -27,6 +27,6 @@ export function Footer() {
           <a href="tel:911" className="rounded-full bg-white/8 px-5 py-2.5 text-[#ff6b6b] ring-1 ring-white/15 transition hover:bg-white/15">911 for emergencies</a>
         </div>
       </div>
-    </footer>
+    </section>
   )
 }
