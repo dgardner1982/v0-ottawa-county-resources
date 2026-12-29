@@ -889,7 +889,7 @@ export function HomePage({ resources, locations }: { resources: Resource[]; loca
                       <span aria-hidden="true" className={`size-1.5 rounded-full ${accent.dot}`} />
                       {resource.category}
                     </p>
-                    <h3 className="text-xl font-bold leading-snug tracking-tight text-lake-950">{resource.name}</h3>
+                    <h3 translate="no" className="notranslate text-xl font-bold leading-snug tracking-tight text-lake-950">{resource.name}</h3>
                   </div>
                   <p className="mb-6 text-sm leading-6 text-slate-600">{resource.info}</p>
                   <div className="mb-6 space-y-3 text-sm leading-6">

@@ -270,7 +270,7 @@ export default async function SupportGroupsPage() {
                     className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-slate-900/5 bg-white p-6 shadow-lg shadow-slate-900/5 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-teal-900/10"
                   >
                     <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-teal-500 via-sun-soft to-sun-bright opacity-0 transition group-hover:opacity-100" />
-                    <h3 className="font-display text-xl font-extrabold leading-snug tracking-tight text-lake-950">{group.name}</h3>
+                    <h3 translate="no" className="notranslate font-display text-xl font-extrabold leading-snug tracking-tight text-lake-950">{group.name}</h3>
                     <p className="mb-6 mt-2 leading-7 text-slate-600">{group.description}</p>
                     <div className="mt-auto flex flex-wrap gap-3">
                       {group.findMeetings && (

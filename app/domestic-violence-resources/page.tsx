@@ -69,7 +69,7 @@ export default function DomesticViolenceResources() {
             >
               <span aria-hidden="true" className="h-1.5 bg-gradient-to-r from-rose-600 via-rose-500 to-sun-bright" />
               <div className="border-b border-slate-100 px-6 py-5">
-                <h3 className="font-display text-xl font-extrabold leading-snug tracking-tight text-lake-950">{resource.name}</h3>
+                <h3 translate="no" className="notranslate font-display text-xl font-extrabold leading-snug tracking-tight text-lake-950">{resource.name}</h3>
               </div>
 
               <div className="flex flex-1 flex-col gap-5 p-6">

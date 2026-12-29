@@ -252,7 +252,7 @@ export default function MATResourcesPage() {
                 <span aria-hidden="true" className="h-1.5 bg-gradient-to-r from-teal-500 via-sun-soft to-sun-bright" />
                 <div className="flex flex-1 flex-col gap-5 p-6 sm:p-7">
                   <div>
-                    <h3 className="font-display text-xl font-extrabold leading-snug tracking-tight text-lake-950">{provider.name}</h3>
+                    <h3 translate="no" className="notranslate font-display text-xl font-extrabold leading-snug tracking-tight text-lake-950">{provider.name}</h3>
                     <p className="mt-2 leading-7 text-slate-600">{provider.info}</p>
                   </div>
                   <dl className="space-y-4">
