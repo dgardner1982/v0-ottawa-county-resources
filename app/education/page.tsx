@@ -384,7 +384,9 @@ export default function EducationPage() {
                   {categoryDrugs.map((drug) => {
                     const href = drug.slug === 'synthetic-cannabinoids' ? '/synthetic-cannabinoids' : `/drug/${drug.slug}`;
                     const image = drug.image ?? substanceImages[drug.slug];
-                    const alias = aliases[drug.slug];
+                    const nameMatch = drug.name.match(/^(.*?)\s*\((.+)\)$/);
+                    const displayName = nameMatch ? nameMatch[1] : drug.name;
+                    const alias = aliases[drug.slug] ?? nameMatch?.[2];
                     return (
                       <li key={drug.slug}>
                         <Link href={href} className="group flex h-full min-h-56 flex-col items-center justify-center rounded-3xl border border-slate-900/5 bg-white p-6 text-center shadow-lg shadow-slate-900/5 transition duration-300 hover:-translate-y-1.5 hover:border-teal-400/60 hover:shadow-xl hover:shadow-teal-900/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-600">
@@ -396,8 +398,8 @@ export default function EducationPage() {
                             />
                           </span>
                           <h3 className="font-display text-lg font-extrabold leading-tight tracking-tight text-lake-950">
-                            {drug.name}
-                            {alias ? <span className="block text-sm font-semibold text-teal-700">({alias})</span> : null}
+                            {displayName}
+                            {alias ? <span className="block text-lg font-extrabold text-teal-700">({alias})</span> : null}
                           </h3>
                           <span className="mt-3 text-sm font-bold text-orange-700 transition group-hover:translate-x-1">Read the guide →</span>
                         </Link>
