@@ -16,7 +16,7 @@ const keyFacts = [
 
 const emergencySteps = ['Call 911 immediately', 'Administer naloxone right away', 'Be prepared to give multiple doses'];
 
-export function CychlorphineSpotlight({ id, showGuideLink = false }: { id?: string; showGuideLink?: boolean }) {
+export function CychlorphineSpotlight({ id }: { id?: string }) {
   return (
     <section id={id} aria-labelledby="cychlorphine-spotlight-title" className="scroll-mt-24 overflow-hidden rounded-3xl border border-slate-900/5 bg-white shadow-xl shadow-slate-900/5">
       <div aria-hidden="true" className="h-1.5 bg-gradient-to-r from-teal-400 via-sun-soft to-sun-bright" />
@@ -86,9 +86,6 @@ export function CychlorphineSpotlight({ id, showGuideLink = false }: { id?: stri
           <div className="mt-6 flex flex-wrap gap-3">
             <a href="tel:911" className="inline-flex min-h-11 items-center rounded-full bg-white px-5 font-bold text-lake-950 underline underline-offset-4 transition hover:bg-teal-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Call 911 for an emergency</a>
             <Link href="/naloxone-locations" className="inline-flex min-h-11 items-center rounded-full bg-white/10 px-5 font-bold text-white underline underline-offset-4 ring-1 ring-white/25 transition hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Find naloxone</Link>
-            {showGuideLink ? (
-              <Link href="/drug/cychlorphine" className="inline-flex min-h-11 items-center rounded-full bg-sun-bright px-5 font-bold text-lake-950 transition hover:bg-sun-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Read the full cychlorphine guide</Link>
-            ) : null}
           </div>
         </div>
       </div>
