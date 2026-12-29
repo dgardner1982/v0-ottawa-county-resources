@@ -1,0 +1,15 @@
+---
+name: "New to You Thrift & Donation Center"
+kind: "resource"
+category: "Clothing and Furniture"
+address: "Thrift Store, 11620 60th Ave, Allendale MI 49401"
+phone: "616-895-5683"
+info: "Affiliated with Love INC, offers low-cost furniture, clothing, and housewares. Features large inventory of gently used items. Sales directly fund local ministries. Donations only accepted during store hours."
+website: "https://loveincallegan.org"
+hours: "M-F 9am-5pm, Sat 9am-4pm"
+officeAddress: "LoveINC Office, 6633 Lake Michigan Drive, Allendale MI 49401"
+officeHours: "M-F 9am - 2pm\nFor administration and client intake"
+officeWebsite: "https://loveincallegan.org"
+officeDescription: "They also offer long term stability tools, including personal budgeting classes, employment connections, and seasonal assistance programs."
+status: "published"
+---

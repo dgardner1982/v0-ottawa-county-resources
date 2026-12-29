@@ -130,9 +130,7 @@
     "artist": "The Drug Users Bible"
   },
   "medetomidine": {
-    "page": "https://commons.wikimedia.org/wiki/File:(%C2%B1)-Medetomidine_Structural_Formulae.png",
-    "license": "Public domain",
-    "artist": "Jü"
+    "artist": "Veterinary medetomidine vial"
   },
   "mescaline": {
     "page": "https://commons.wikimedia.org/wiki/File:Lophophora_williamsii_Peyote.jpg",
@@ -165,9 +163,9 @@
     "artist": "Antonio Kless"
   },
   "nitazine": {
-    "page": "https://commons.wikimedia.org/wiki/File:F-Etonitazene_structure.png",
-    "license": "CC0",
-    "artist": "Hexamethylphosphorsäuretriamid"
+    "page": "https://commons.wikimedia.org/wiki/File:Isotonitazene.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Peter Blanckaert"
   },
   "nitrous-oxide": {
     "page": "https://commons.wikimedia.org/wiki/File:Whip-it%27s-Brand-Whip-Cream-Chargers.jpg",
@@ -254,10 +252,8 @@
     "license": "CC0",
     "artist": "Freakinout"
   },
-  "cyclorphine": {
-    "page": "https://commons.wikimedia.org/wiki/File:Cychlorphine_structure.png",
-    "license": "Public domain",
-    "artist": "Meodipt (talk)"
+  "cychlorphine": {
+    "artist": "DEA seizures of cychlorphine pills and powder"
   },
   "barbiturates": {
     "page": "https://commons.wikimedia.org/wiki/File:Veronal.jpg",
@@ -275,14 +271,10 @@
     "artist": "United States Drug Enforcement Administration"
   },
   "meperidine": {
-    "page": "https://commons.wikimedia.org/wiki/File:Pethidine_3D_ball.png",
-    "license": "CC0",
-    "artist": "Jynto (talk)"
+    "artist": "Demerol (meperidine) injection vial and tablets"
   },
   "parafluorofentanyl": {
-    "page": "https://commons.wikimedia.org/wiki/File:Fentanyl-azepane_structure.png",
-    "license": "Public domain",
-    "artist": "Meodipt (talk)"
+    "artist": "Illicit white powder and packets"
   },
   "cyclobenzaprine": {
     "page": "https://commons.wikimedia.org/wiki/File:Cyclobenzaprine_10mg_Tablets.jpg",
@@ -305,29 +297,25 @@
     "artist": "Anton0987654321"
   },
   "etizolam": {
-    "page": "https://commons.wikimedia.org/wiki/File:Etizolam.svg",
-    "license": "Public domain",
-    "artist": "Calvero"
+    "page": "https://commons.wikimedia.org/wiki/File:Etizex_brand_etizolam_tablets.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Unknown author"
   },
   "flualprazolam": {
-    "page": "https://commons.wikimedia.org/wiki/File:Flualprazolam_structure.png",
-    "license": "Public domain",
-    "artist": "Meodipt (talk)"
+    "artist": "Illicit flualprazolam powder"
   },
   "clonazolam": {
-    "page": "https://commons.wikimedia.org/wiki/File:Clonazolam_skeletal_formula.svg",
-    "license": "Public domain",
-    "artist": "Vaccinationist"
+    "page": "https://commons.wikimedia.org/wiki/File:Clonazolam.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "DMTrott"
   },
   "flubromazepam": {
-    "page": "https://commons.wikimedia.org/wiki/File:Flubromazepam.svg",
-    "license": "Public domain",
-    "artist": "Vaccinationist"
+    "artist": "Illicit flubromazepam powder"
   },
   "gbl": {
-    "page": "https://commons.wikimedia.org/wiki/File:Gamma-Butyrolactone.svg",
-    "license": "Public domain",
-    "artist": "Harbin"
+    "page": "https://commons.wikimedia.org/wiki/File:%CE%93-butyrolactone.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Leiem"
   },
   "1-4-butanediol": {
     "page": "https://commons.wikimedia.org/wiki/File:1,4-Butandiol_fest.jpg",
@@ -365,9 +353,9 @@
     "artist": "Discott"
   },
   "nbome": {
-    "page": "https://commons.wikimedia.org/wiki/File:25I-NBOMe_ball-and-stick_model_structure.png",
+    "page": "https://commons.wikimedia.org/wiki/File:25C-NBOMe_blotter.jpg",
     "license": "CC0",
-    "artist": "AlyInWikiWonderland"
+    "artist": "Heisenbug"
   },
   "amanita-muscaria": {
     "page": "https://commons.wikimedia.org/wiki/File:Amanita_muscaria_Aberystwyth_2023.jpg",
@@ -430,14 +418,14 @@
     "artist": "The U.S. Food and Drug Administration"
   },
   "loperamide": {
-    "page": "https://commons.wikimedia.org/wiki/File:Loperamide.svg",
-    "license": "Public domain",
-    "artist": "Yikrazuul"
+    "page": "https://commons.wikimedia.org/wiki/File:2023_Loperamid_2_mg.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Jacek Halicki"
   },
   "promethazine": {
-    "page": "https://commons.wikimedia.org/wiki/File:Promethazine.svg",
-    "license": "Public domain",
-    "artist": "Minutemen"
+    "page": "https://commons.wikimedia.org/wiki/File:Phenergan_25mg_tablets_(UK).jpg",
+    "license": "CC0",
+    "artist": "One Of Seven Billion"
   },
   "sarms": {
     "page": "https://commons.wikimedia.org/wiki/File:Ostarine.svg",

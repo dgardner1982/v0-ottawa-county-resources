@@ -170,6 +170,26 @@
   }
 }
 
+/* Google Translate injects a top banner and offsets <body>; the site has its own translate controls. */
+iframe.goog-te-banner-frame,
+.goog-te-banner-frame,
+.skiptranslate > iframe.VIpgJd-ZVi9od-ORHb-OEVmcd,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+#goog-gt-tt,
+.goog-te-balloon-frame {
+  display: none !important;
+  visibility: hidden !important;
+}
+
+body {
+  top: 0 !important;
+}
+
+.goog-text-highlight {
+  background: none !important;
+  box-shadow: none !important;
+}
+
 @media (max-width: 640px) {
   h1, h2, h3 {
     text-wrap: balance;
@@ -367,7 +387,7 @@ h1, h2, h3 {
 }
 
 .animate-float-soft { animation: float-soft 6s ease-in-out infinite; }
-.animate-rise-in { animation: rise-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-rise-in { animation: rise-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
 .animate-ping-soft { animation: ping-soft 2.2s ease-out infinite; }
 
 .hero-lake {
@@ -416,12 +436,12 @@ h1, h2, h3 {
   gap: 0.9rem;
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 1.5rem;
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.05));
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.05)),
+    rgba(8, 44, 58, 0.55);
   padding: 1.5rem 1.25rem 1.25rem;
   text-align: center;
   color: #ffffff;
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
   box-shadow: 0 18px 40px -26px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.18);
   transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), border-color 300ms ease, background 300ms ease, box-shadow 300ms ease;
 }
@@ -429,7 +449,9 @@ h1, h2, h3 {
 .glass-tile:hover {
   transform: translateY(-4px);
   border-color: rgba(255, 180, 84, 0.7);
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.08));
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.08)),
+    rgba(8, 44, 58, 0.55);
   box-shadow: 0 28px 50px -24px rgba(255, 122, 69, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 

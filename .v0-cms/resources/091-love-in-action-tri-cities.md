@@ -1,0 +1,15 @@
+---
+name: "Love in Action Tri-Cities"
+kind: "resource"
+category: "Clothing and Furniture"
+address: "Grand Haven, 948 Robbins Rd, Grand Haven 49417"
+phone: "(616) 607-2827"
+info: "Manages resale shops providing clothing and household items. Proceeds support emergency assistance programs."
+website: "https://www.loveinactiontricities.org"
+hours: "Store: M-F 10am – 6pm, Sat 10am – 4pm\nDonations: M-F 10am – 4pm, Sat 10am – 2pm"
+officeAddress: "Spring Lake, 200 W. Savidge St., Spring Lake 49456"
+officeHours: "Store: M-F 10am – 6pm, Sat 10am – 4pm\nPlease note: We are not able to accept donations at our Spring Lake location."
+officePhone: "(616) 844-1360"
+officeWebsite: "https://www.loveinactiontricities.org"
+status: "published"
+---

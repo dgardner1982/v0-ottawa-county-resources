@@ -1,11 +1,10 @@
-'use client';
-
 import Link from 'next/link';
 import { MapPin, Phone, Clock } from 'lucide-react';
 import { Footer } from '@/components/footer';
+import { cms } from '@/lib/cms'
 
-export default function NaloxoneLocations() {
-  const locations: { name: string; address: string; phone?: string; hours: string; details: string }[] = [
+export default async function NaloxoneLocations() {
+  const fallbackLocations: { name: string; address: string; phone?: string; hours: string; details: string }[] = [
     {
       name: "Ottawa County Community Mental Health - Holland",
       address: "12265 James St, Holland, MI 49424",
@@ -112,6 +111,10 @@ export default function NaloxoneLocations() {
       details: "Free Naloxone kits available."
     }
   ];
+  const cmsLocations = (await cms.getEntries('naloxoneLocations')).filter((entry) => entry.data.status === 'published');
+  const locations = cmsLocations.length
+    ? cmsLocations.map(({ data }) => ({ name: data.name, address: data.address, phone: data.phone, hours: data.hours, details: data.details }))
+    : fallbackLocations;
 
   return (
     <>

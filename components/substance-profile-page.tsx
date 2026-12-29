@@ -1,16 +1,20 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { CalendarClock, Eye, Lightbulb, Phone, Timer, TriangleAlert } from 'lucide-react';
 import { BackToEducationButton } from '@/components/back-to-education-button';
 import { CrisisStrip } from '@/components/crisis-strip';
+import { CychlorphineSpotlight } from '@/components/cychlorphine-spotlight';
 import { DetailHero } from '@/components/detail-hero';
 import { Footer } from '@/components/footer';
 import imageCredits from '@/lib/drug-image-credits.json';
 
-type ImageCredit = { page: string; license: string; artist: string };
+type ImageCredit = { page?: string; license?: string; artist?: string };
 
-const structureSlugs = ['cyclorphine', 'nitazine', 'medetomidine', 'etizolam', 'flualprazolam', 'clonazolam', 'flubromazepam', 'gbl', 'nbome', 'loperamide', 'promethazine', 'sarms'];
+const structureSlugs = ['sarms'];
+const tabIcons = [Eye, Timer, CalendarClock] as const;
 
 type Profile = {
   name: string;
@@ -58,60 +62,93 @@ export function SubstanceProfilePage({ profile }: { profile: Profile | undefined
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl bg-lake-900 shadow-2xl shadow-black/40 ring-1 ring-white/20">
                 <Image src={imageSrc} alt="" fill sizes="(min-width: 1024px) 40vw, 100vw" aria-hidden="true" className="scale-125 object-cover opacity-60 blur-2xl" />
                 <Image src={imageSrc} alt={`${isStructure ? 'Chemical structure of' : 'Representative photo of'} ${activeProfile.name}`} fill priority sizes="(min-width: 1024px) 40vw, 100vw" className="object-contain p-3" />
-                <span className="absolute left-3 top-3 rounded-full bg-lake-950/85 px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.18em] text-sun-soft">{isStructure ? 'Chemical structure' : 'What it looks like'}</span>
+                <span className="absolute left-3 top-3 rounded-full bg-lake-950/85 px-3 py-1 text-xs font-extrabold uppercase tracking-[0.16em] text-sun-soft">{isStructure ? 'Chemical structure' : 'What it looks like'}</span>
               </div>
-              <figcaption className="mt-3 text-xs leading-5 text-teal-50/70">
-                Image: {credit.artist ? `${credit.artist} · ` : ''}{credit.license} ·{' '}
-                <a className="underline underline-offset-2 hover:text-white" href={credit.page} target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>. Appearance varies; illicit products may look different or be counterfeit.
+              <figcaption className="mt-3 text-xs leading-5 text-teal-50/85">
+                Image: {[credit.artist, credit.license].filter(Boolean).join(' · ')}
+                {credit.page ? (
+                  <>
+                    {' · '}
+                    <a className="underline underline-offset-2 hover:text-white" href={credit.page} target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>
+                  </>
+                ) : null}
+                . Appearance varies; illicit products may look different or be counterfeit.
               </figcaption>
             </figure>
           ) : undefined
         }
       />
-      <main className="mx-auto max-w-7xl space-y-8 px-5 py-12 sm:px-8 lg:py-16">
-        <section className="grid gap-8 lg:grid-cols-[1.3fr_0.7fr]">
-          <article className="rounded-3xl border border-slate-900/5 bg-white p-7 shadow-xl shadow-slate-900/5 sm:p-10">
-            <p className="mb-2 text-xs font-extrabold uppercase tracking-[0.2em] text-teal-700">How it works</p>
-            <h2 className="mb-6 text-balance font-display text-3xl font-extrabold tracking-tight text-lake-950 sm:text-4xl">{activeProfile.mechanismTitle}</h2>
-            <p className="text-base leading-8 text-slate-700">{activeProfile.mechanism}</p>
+      <main className="mx-auto max-w-7xl space-y-6 px-5 py-10 sm:px-8 lg:space-y-8 lg:py-14">
+        <nav aria-label="On this page" className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] sm:flex-wrap sm:overflow-visible">
+          {[['How it works', 'mechanism'], ['Effects', 'effects'], ['Emergency help', 'emergency'], ['Risks', 'risks']].map(([label, id]) => (
+            <a key={id} href={`#${id}`} className="inline-flex min-h-11 items-center rounded-full border border-border bg-card px-4 text-sm font-semibold text-teal-900 transition hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-800">{label}</a>
+          ))}
+        </nav>
+        {slug === 'cychlorphine' ? <CychlorphineSpotlight id="at-a-glance" /> : null}
+        <section id="mechanism" aria-labelledby="mechanism-heading" className="grid scroll-mt-24 items-start gap-6 lg:grid-cols-[1.3fr_0.7fr] lg:gap-8">
+          <article className="rounded-3xl border border-border bg-card p-7 sm:p-10">
+            <h2 id="mechanism-heading" className="font-display text-2xl font-extrabold tracking-tight text-lake-950 sm:text-3xl">How it works</h2>
+            <h3 className="mt-6 text-balance text-lg font-bold text-teal-900">{activeProfile.mechanismTitle}</h3>
+            <p className="mt-3 max-w-[68ch] text-pretty text-base leading-8 text-slate-700">{activeProfile.mechanism}</p>
           </article>
-          <aside className="relative overflow-hidden rounded-3xl bg-lake-950 p-7 text-white shadow-xl shadow-slate-900/10 sm:p-10">
-            <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(24rem_14rem_at_100%_0%,rgba(255,122,69,0.32),transparent_70%)]" />
-            <div className="relative">
-              <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-sun-soft">Key point</p>
-              <h2 className="mt-4 font-display text-3xl font-extrabold">{activeProfile.highlightTitle}</h2>
-              <p className="mt-5 leading-7 text-teal-50/80">{activeProfile.highlight}</p>
-            </div>
+          <aside aria-labelledby="key-point-heading" className="rounded-3xl bg-lake-950 p-7 text-white sm:p-10">
+            <h2 id="key-point-heading" className="flex items-center gap-2 text-base font-bold text-sun-soft">
+              <Lightbulb aria-hidden="true" className="h-5 w-5" />
+              Key point
+            </h2>
+            <h3 className="mt-4 text-balance font-display text-2xl font-extrabold sm:text-3xl">{activeProfile.highlightTitle}</h3>
+            <p className="mt-4 text-pretty leading-7 text-teal-50/85">{activeProfile.highlight}</p>
           </aside>
         </section>
 
-        <section className="rounded-3xl border border-slate-900/5 bg-white p-7 shadow-xl shadow-slate-900/5 sm:p-10">
-          <p className="mb-2 text-xs font-extrabold uppercase tracking-[0.2em] text-teal-700">Immediate effects</p>
-          <h2 className="mb-8 text-balance font-display text-3xl font-extrabold tracking-tight text-lake-950 sm:text-4xl">Recognize the effects</h2>
-          <div className="grid gap-6 md:grid-cols-3">
-            {tabs.map(([title, items]) => (
-              <div key={title} className="rounded-2xl bg-slate-50 p-5 ring-1 ring-slate-900/5">
-                <h3 className="mb-4 flex items-center gap-2 font-display text-xl font-extrabold text-lake-950">
-                  <span aria-hidden="true" className="h-6 w-1.5 rounded-full bg-gradient-to-b from-teal-400 to-sun-bright" />
-                  {title}
-                </h3>
-                <ul className="space-y-3">
-                  {items.map((item) => (
-                    <li key={item} className="rounded-xl bg-white p-4 text-sm leading-6 text-slate-700 shadow-sm ring-1 ring-slate-900/5">{item}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+        <section id="effects" aria-labelledby="effects-heading" className="scroll-mt-24 rounded-3xl border border-border bg-card p-7 sm:p-10">
+          <h2 id="effects-heading" className="font-display text-2xl font-extrabold tracking-tight text-lake-950 sm:text-3xl">Signs and effects</h2>
+          <div className="mt-8 grid gap-10 md:grid-cols-3 md:gap-8">
+            {tabs.map(([title, items], index) => {
+              const Icon = tabIcons[index];
+              return (
+                <div key={title}>
+                  <h3 className="flex items-center gap-2.5 border-b-2 border-lake-950 pb-3 font-display text-xl font-extrabold text-lake-950">
+                    <Icon aria-hidden="true" className="h-5 w-5 text-teal-700" />
+                    {title}
+                  </h3>
+                  <ul className="divide-y divide-border">
+                    {items.map((item) => (
+                      <li key={item} className="py-3.5 text-[0.95rem] leading-6 text-slate-700">{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
           </div>
         </section>
 
-        <section className="overflow-hidden rounded-3xl border border-slate-900/5 bg-white shadow-xl shadow-slate-900/5">
-          <div aria-hidden="true" className="h-1.5 bg-gradient-to-r from-teal-400 via-sun-soft to-sun-bright" />
-          <div className="p-7 sm:p-10">
-            <p className="mb-2 text-xs font-extrabold uppercase tracking-[0.2em] text-orange-700">Long-term consequences</p>
-            <h2 className="mb-6 max-w-3xl text-balance font-display text-3xl font-extrabold tracking-tight text-lake-950 sm:text-4xl">{activeProfile.riskTitle}</h2>
-            <p className="max-w-4xl text-base leading-8 text-slate-700">{activeProfile.risk}</p>
+        <section id="emergency" aria-labelledby="urgent-guidance" className="scroll-mt-24 rounded-3xl bg-orange-50 p-7 ring-1 ring-sun/30 sm:p-10">
+          <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
+            <div className="flex max-w-3xl gap-4">
+              <span aria-hidden="true" className="mt-1 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-sun text-white">
+                <TriangleAlert className="h-5 w-5" />
+              </span>
+              <div>
+                <h2 id="urgent-guidance" className="text-balance font-display text-2xl font-extrabold text-lake-950 sm:text-3xl">When to get emergency help</h2>
+                <p className="mt-4 text-pretty text-base font-medium leading-7 text-lake-950">{activeProfile.emergency}</p>
+                <p className="mt-3 text-pretty text-sm leading-6 text-slate-700">{activeProfile.emergencyNote}</p>
+              </div>
+            </div>
+            <div className="flex flex-col gap-3 sm:flex-row lg:shrink-0 lg:flex-col">
+              <a href="tel:911" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-sun-deep px-6 font-bold text-white transition hover:bg-sun focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sun-deep">
+                <Phone aria-hidden="true" className="h-4 w-4" />
+                Call 911 for an emergency
+              </a>
+              <Link href="/naloxone-locations" className="inline-flex min-h-12 items-center justify-center rounded-full border border-lake-950/25 bg-white px-6 font-bold text-lake-950 transition hover:bg-lake-950 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-950">Find naloxone</Link>
+            </div>
           </div>
+        </section>
+
+        <section id="risks" aria-labelledby="risks-heading" className="scroll-mt-24 rounded-3xl border border-border bg-card p-7 sm:p-10">
+          <h2 id="risks-heading" className="font-display text-2xl font-extrabold tracking-tight text-lake-950 sm:text-3xl">Risks to know</h2>
+          <h3 className="mt-6 max-w-3xl text-balance text-lg font-bold text-sun-deep">{activeProfile.riskTitle}</h3>
+          <p className="mt-3 max-w-[68ch] text-pretty text-base leading-8 text-slate-700">{activeProfile.risk}</p>
         </section>
 
         <div className="flex justify-center pt-4">
@@ -169,7 +206,7 @@ export const profiles = {
   'alkyl-nitrites': { name: 'Alkyl Nitrites (Poppers)', subtitle: 'Poppers · Volatile Nitrite Vasodilators', accent: 'text-pink-700', soft: 'bg-pink-50', mechanismTitle: 'Nitric oxide vasodilation', mechanism: 'Inhaled alkyl nitrites release nitric oxide and increase cGMP, rapidly relaxing vascular smooth muscle and producing a sharp drop in blood pressure with reflex tachycardia.', highlightTitle: 'Never combine with PDE-5 inhibitors', highlight: 'Sildenafil, tadalafil, and similar medicines can amplify the cGMP effect and cause profound, potentially fatal hypotension and cardiovascular collapse.', signs: ['Sudden flushing and pounding heartbeat', 'Dizziness, headache, or fainting', 'Blue or slate-gray lips and nail beds', 'Shortness of breath or confusion', 'Yellow-crusted irritation around the nose or lips'], shortTerm: ['Brief head rush and warmth', 'Rapid blood-pressure drop', 'Disinhibition and sphincter relaxation', 'Nausea and postural syncope', 'Visual changes or unsteadiness'], longTerm: ['Methemoglobinemia and tissue hypoxia', 'Poppers maculopathy and central vision loss', 'Chemical burns and contact dermatitis', 'Chronic anemia or red-cell injury', 'Repeated cardiovascular stress'], riskTitle: 'Methemoglobinemia', risk: 'Nitrites can oxidize hemoglobin so it cannot carry oxygen. Liquid products are corrosive and can be fatal if swallowed; the vapors and liquids are also highly flammable.', emergency: 'Call 911 for blue or gray skin, severe shortness of breath, collapse, seizures, or confusion. Move away from the source, provide fresh air, and irrigate skin or eyes with water for at least 15 minutes.', emergencyNote: 'Do not use sildenafil, tadalafil, or other PDE-5 inhibitors with alkyl nitrites' } satisfies Profile,
   zolpidem: { name: 'Zolpidem (Ambien)', subtitle: 'Imidazopyridine Hypnotic · Z-Drug · Schedule IV', accent: 'text-violet-700', soft: 'bg-violet-50', mechanismTitle: 'Selective GABA-A modulation', mechanism: 'Zolpidem is a positive allosteric modulator of GABA-A receptors with relative selectivity for the alpha-1 subunit. It is rapidly absorbed, usually peaks within 30 to 90 minutes, and has a short half-life of about 2 to 3 hours.', highlightTitle: 'Complex sleep behaviors', highlight: 'Zolpidem carries a boxed warning for sleep-driving, preparing food, making calls, or sexual activity while not fully awake, often followed by complete amnesia. Stop the medicine and contact a clinician if any of these occur.', signs: ['Marked drowsiness or slowed responses', 'Poor coordination and slurred speech', 'Confusion or unusual nighttime behavior', 'Amnesia for events after taking it', 'Sleep-driving or other complex sleep behavior'], shortTerm: ['Sleepiness and impaired coordination', 'Anterograde amnesia', 'Disinhibition or dream-like sensations', 'Dizziness, falls, and confusion', 'Respiratory depression when combined with depressants'], longTerm: ['Tolerance and dependence', 'Rebound insomnia after stopping', 'Memory and daytime cognitive impairment', 'Falls and injuries, especially in older adults', 'Withdrawal anxiety, tremor, or seizures after abrupt cessation'], riskTitle: 'CNS and respiratory depression', risk: 'Alcohol, opioids, benzodiazepines, sedating antihistamines, and other central nervous system depressants can dangerously intensify sedation and suppress breathing.', emergency: 'Call 911 for slow or irregular breathing, blue lips, inability to wake, collapse, seizure, or a serious injury during a sleep behavior. Place an unconscious but breathing person on their side and do not induce vomiting.', emergencyNote: 'Never combine zolpidem with alcohol or opioids; take only exactly as prescribed' } satisfies Profile,
   'anabolic-steroids': { name: 'Anabolic-Androgenic Steroids (AAS)', subtitle: 'Synthetic Testosterone Derivatives · Schedule III', accent: 'text-amber-700', soft: 'bg-amber-50', mechanismTitle: 'Androgen receptor signaling', mechanism: 'AAS diffuse into cells and bind intracellular androgen receptors, changing gene transcription to increase protein synthesis and nitrogen retention. Negative feedback suppresses hypothalamic-pituitary-gonadal signaling and natural LH, FSH, and testosterone production.', highlightTitle: 'Underground product risk', highlight: 'Non-prescription products may be contaminated, incorrectly dosed, substituted, or non-sterile. Injection-related infections, abscesses, hepatitis, and HIV are preventable but serious risks.', signs: ['Rapid muscle or strength changes', 'Acne, oily skin, or hair loss', 'Mood swings, irritability, or aggression', 'Testicular shrinkage or menstrual changes', 'Injection-site swelling, redness, or fever'], shortTerm: ['Increased strength and training drive', 'Fluid retention and blood-pressure elevation', 'Acne and appetite changes', 'Mood elevation, irritability, or insomnia', 'Reduced sperm production and libido changes'], longTerm: ['Hypogonadism and infertility', 'Gynecomastia and sexual dysfunction', 'Dyslipidemia, cardiomyopathy, and heart attack risk', 'Liver injury, especially with oral 17-alpha-alkylated agents', 'Depression, anxiety, and withdrawal fatigue'], riskTitle: 'Cardiovascular and endocrine injury', risk: 'AAS can suppress natural hormone production and damage cardiovascular, hepatic, reproductive, and psychiatric health. Stacking and cycling do not eliminate these risks.', emergency: 'Call 911 for chest pain, shortness of breath, stroke symptoms, severe agitation, suicidal crisis, high fever, or signs of sepsis such as spreading redness and confusion. Seek urgent care for a painful swollen injection site.', emergencyNote: 'Never share needles; medical supervision is essential for withdrawal and hormone complications' } satisfies Profile,
-  cyclorphine: { name: 'Cychlorphine', subtitle: 'Ultra-potent synthetic opioid · Unregulated research chemical', accent: 'text-cyan-700', soft: 'bg-cyan-50', mechanismTitle: 'Classification and primary mechanism', mechanism: 'Cychlorphine is an ultra-potent synthetic opioid and benzimidazolone/morphinan-adjacent chemical analog. It acts as a full, high-affinity agonist at the mu-opioid receptor. Its extremely tight binding and slow dissociation can make clinical reversal difficult once systemic toxicity begins.', highlightTitle: 'Microgram hot spots', highlight: 'Cychlorphine has no accepted human medical use and may appear as an adulterant in heroin, counterfeit M30 pills, or mixtures containing xylazine or medetomidine. Because potentially lethal amounts may be measured in micrograms, uneven mixing can create fatal hot spots.', signs: ['Pinpoint pupils and sudden heavy sedation', 'Nodding out, mental incoherence, or delayed responses', 'Slow, shallow, irregular, or absent breathing', 'Blue or gray lips, fingertips, or skin', 'Unresponsive collapse or chest-wall rigidity'], shortTerm: ['Rapid analgesia, warmth, and blunted emotion', 'Marked somnolence and reduced pulse rate', 'Shallow breathing and reduced intestinal movement', 'Sudden loss of consciousness and unarousable stupor', 'Respiratory arrest, wooden chest, cyanosis, and death within minutes'], longTerm: ['Opioid use disorder and escalating overdose risk', 'Tolerance and severe physical dependence', 'Withdrawal with pain, diarrhea, vomiting, sweating, and agitation', 'Hypoxic brain injury after a nonfatal overdose', 'Infectious and medical harms from adulterated or injected products'], riskTitle: 'Respiratory arrest and reversal difficulty', risk: 'Cychlorphine is an unregulated research chemical with no accepted therapeutic dose. Its extreme potency, unpredictable distribution in street drugs, and prolonged receptor binding create a high risk of fatal respiratory depression. Naloxone may require repeated doses and extended observation; recurrent toxicity can occur after initial improvement.', emergency: 'Call 911 immediately for slowed or absent breathing, blue or gray skin, pinpoint pupils with unresponsiveness, chest-wall rigidity, collapse, or suspected exposure. Give naloxone if available, provide rescue breathing or CPR when needed, and continue monitoring because breathing can stop again.', emergencyNote: 'Give naloxone, call 911, provide rescue breathing or CPR, and do not leave the person alone' } satisfies Profile,
+  cychlorphine: { name: 'Cychlorphine', subtitle: 'Ultra-potent synthetic opioid · Unregulated research chemical', accent: 'text-cyan-700', soft: 'bg-cyan-50', mechanismTitle: 'Classification and primary mechanism', mechanism: 'Cychlorphine is an ultra-potent synthetic opioid and benzimidazolone/morphinan-adjacent chemical analog. It acts as a full, high-affinity agonist at the mu-opioid receptor. Its extremely tight binding and slow dissociation can make clinical reversal difficult once systemic toxicity begins.', highlightTitle: 'Microgram hot spots', highlight: 'Cychlorphine has no accepted human medical use and may appear as an adulterant in heroin, counterfeit M30 pills, or mixtures containing xylazine or medetomidine. Because potentially lethal amounts may be measured in micrograms, uneven mixing can create fatal hot spots.', signs: ['Pinpoint pupils and sudden heavy sedation', 'Nodding out, mental incoherence, or delayed responses', 'Slow, shallow, irregular, or absent breathing', 'Blue or gray lips, fingertips, or skin', 'Unresponsive collapse or chest-wall rigidity'], shortTerm: ['Rapid analgesia, warmth, and blunted emotion', 'Marked somnolence and reduced pulse rate', 'Shallow breathing and reduced intestinal movement', 'Sudden loss of consciousness and unarousable stupor', 'Respiratory arrest, wooden chest, cyanosis, and death within minutes'], longTerm: ['Opioid use disorder and escalating overdose risk', 'Tolerance and severe physical dependence', 'Withdrawal with pain, diarrhea, vomiting, sweating, and agitation', 'Hypoxic brain injury after a nonfatal overdose', 'Infectious and medical harms from adulterated or injected products'], riskTitle: 'Respiratory arrest and reversal difficulty', risk: 'Cychlorphine is an unregulated research chemical with no accepted therapeutic dose. Its extreme potency, unpredictable distribution in street drugs, and prolonged receptor binding create a high risk of fatal respiratory depression. Naloxone may require repeated doses and extended observation; recurrent toxicity can occur after initial improvement.', emergency: 'Call 911 immediately for slowed or absent breathing, blue or gray skin, pinpoint pupils with unresponsiveness, chest-wall rigidity, collapse, or suspected exposure. Give naloxone if available, provide rescue breathing or CPR when needed, and continue monitoring because breathing can stop again.', emergencyNote: 'Give naloxone, call 911, provide rescue breathing or CPR, and do not leave the person alone' } satisfies Profile,
   fentanyl: { name: 'Fentanyl (Duragesic, Actiq)', subtitle: 'Synthetic phenylpiperidine opioid · Schedule II narcotic analgesic', accent: 'text-cyan-700', soft: 'bg-cyan-50', mechanismTitle: 'Classification and primary mechanism', mechanism: 'Fentanyl is a potent, selective full agonist at mu-opioid receptors. It is roughly 50 to 100 times more potent than pharmaceutical morphine and crosses the blood-brain barrier rapidly, producing analgesia, sedation, and respiratory depression.', highlightTitle: 'Microgram hot spots', highlight: 'Illicit fentanyl can be pressed into counterfeit M30 oxycodone, hydrocodone, alprazolam, or Adderall tablets. Uneven mixing can create lethal hot spots, and a potentially fatal amount may be as small as a few grains of salt.', signs: ['Pinpoint pupils and heavy nodding', 'Slow, shallow, irregular, or absent breathing', 'Unable to speak, walk, or stay awake', 'Blue or gray lips, fingertips, or skin', 'Gurgling, choking, or limp unresponsiveness'], shortTerm: ['Rapid analgesia, warmth, and emotional detachment', 'Heavy sedation, miosis, dry mouth, and flushing', 'Confusion, slurred speech, nausea, and stupor', 'Blunted airway reflexes and slowed heart rate', 'Severe overdose: wooden chest, cyanosis, respiratory arrest, and brain injury'], longTerm: ['Rapid tolerance and severe physical dependence', 'Opioid use disorder and escalating overdose risk', 'Withdrawal with pain, diarrhea, vomiting, sweating, and agitation', 'Hypoxic brain injury after a nonfatal overdose', 'Infectious and medical harms from adulterated or injected products'], riskTitle: 'Respiratory arrest and counterfeit pills', risk: 'Medical fentanyl is used for severe cancer pain, transdermal delivery, and monitored anesthesia. Illicitly manufactured fentanyl dominates the unregulated opioid supply and may be hidden in powders or counterfeit pills. Naloxone may require repeated doses and extended observation because recurrent toxicity can occur.', emergency: 'Call 911 immediately. Give naloxone if available, provide rescue breathing or CPR when needed, and continue monitoring. Place the person on their side if breathing but unconscious, and do not leave them alone.', emergencyNote: 'If there is no normal breathing, give naloxone and start rescue breathing or CPR immediately' } satisfies Profile,
   ghb: { name: 'GHB (Gamma-Hydroxybutyrate, Xyrem)', subtitle: 'CNS depressant · GABA-B agonist · Schedule I illicit compound', accent: 'text-cyan-700', soft: 'bg-cyan-50', mechanismTitle: 'Classification and primary mechanism', mechanism: 'GHB acts at specific GHB receptors and as a direct agonist at inhibitory GABA-B receptors. Its effects are biphasic and its elimination is non-linear: a small dose increase can shift mild relaxation into profound sedation, coma, or respiratory arrest.', highlightTitle: 'A narrow safety margin', highlight: 'GHB, GBL, and 1,4-butanediol can vary greatly in concentration. The difference between a desired effect and a life-threatening overdose may be very small, especially when combined with alcohol or other depressants.', signs: ['Sudden drowsiness, confusion, or disinhibition', 'Slurred speech, ataxia, and heavy salivation', 'Nausea, vomiting, or emotional volatility', 'Amnesia or inability to stay awake', 'Slow, irregular, or absent breathing'], shortTerm: ['Low exposure: relaxation, mild euphoria, and lowered inhibition', 'Moderate exposure: confusion, extreme drowsiness, and anterograde amnesia', 'Severe toxicity: sudden loss of consciousness and coma-like sleep', 'Respiratory depression, bradycardia, hypotension, and vomiting', 'Dopamine rebound as high-dose sedation wears off abruptly'], longTerm: ['Tolerance and severe physical dependence', 'Withdrawal with insomnia, anxiety, tremor, agitation, and delirium', 'Seizures and dangerous autonomic instability during withdrawal', 'Hypoxic brain injury after a nonfatal overdose', 'Sexual assault and other harms during incapacitation'], riskTitle: 'Respiratory depression and withdrawal', risk: 'GHB is used medically in a tightly controlled sodium oxybate formulation for narcolepsy with cataplexy. Street GHB is often a colorless, odorless liquid called G, while GBL and 1,4-butanediol convert to GHB in the body. Mixing any of these with alcohol, opioids, benzodiazepines, or other sedatives can be fatal.', emergency: 'Call 911 immediately for unconsciousness, slow or absent breathing, blue or gray skin, repeated vomiting, seizure, collapse, or inability to wake. Place the person on their side if breathing, give rescue breathing or CPR when needed, and do not leave them alone.', emergencyNote: 'Never mix GHB, GBL, or 1,4-butanediol with alcohol, opioids, benzodiazepines, or other depressants' } satisfies Profile,
   heroin: {name: "Heroin (Diacetylmorphine)",subtitle: "Semi-synthetic morphinan opioid · Schedule I central nervous system depressant",accent: "text-cyan-700",soft: "bg-cyan-50",mechanismTitle: "Classification and primary mechanism",mechanism: "Heroin is rapidly deacetylated in the body into 6-monoacetylmorphine (6-MAM) and morphine, which bind with high affinity to mu-opioid receptors. This binding inhibits the release of GABA, disinhibiting dopaminergic neurons in the mesolimbic system and causing an intense analgesic and euphoric surge. Its two added acetyl groups make diacetylmorphine significantly more lipophilic than natural morphine, allowing it to cross the blood-brain barrier within seconds to produce the characteristic rapid opioid \"rush.\"",highlightTitle: "Supply collapse and adulteration",highlight: "Historically sold as white powder (acid salt), brown powder, or sticky dark \"black tar,\" pure diacetylmorphine has almost entirely disappeared from the illicit North American drug supply. Powders sold as \"heroin\" are now almost universally synthetic opioids (fentanyl, nitazene analogues) blended with cutting agents, adulterants, and veterinary sedatives such as xylazine.",signs: ["Pinpoint pupils (pupillary miosis)","Facial itching, warm flushing, and heavy dry mouth","Drifting between wakefulness and drowsiness (\"on the nod\")","Heavy limbs and slowed, shallow breathing","Blue lips or nails, cold clammy skin, or unresponsiveness"],shortTerm: ["Low to moderate: intense initial rush of euphoria, emotional blunting, and relief from physical and mental distress","Low to moderate: pinpoint pupils, facial itching from histamine release, warm flushing, and dry mouth","Moderate to high: mental clouding and alternating wakefulness and drowsiness (\"on the nod\")","Moderate to high: heavy limbs, slowed and shallow respiration, blunted cough reflex, and slowed heart rate","Severe toxicity: complete unresponsiveness and stupor; cannot be aroused by pain","Severe toxicity: respiratory arrest (fewer than 6 breaths per minute), cyanosis, and cold clammy skin"],longTerm: ["Severe physical dependence; abrupt cessation triggers agonizing withdrawal (chills, muscle spasms, vomiting, diarrhea, acute pain)","Hepatitis C (HCV) and HIV transmission through shared injection equipment","Infective endocarditis (heart-valve destruction) from non-sterile injection","Osteomyelitis (bone infections) and septic pulmonary emboli","Severe chronic constipation, fecal impaction, bowel obstruction, and possible perforation"],riskTitle: "Dangerous polydrug interactions",risk: "Benzodiazepines (alprazolam, bromazolam) are the most common fatal combination, eliminating the body’s autonomic reflex to breathe when oxygen levels drop. Alcohol directly compounds brainstem depression, accelerating fatal respiratory arrest and choking on vomit. Veterinary sedatives (xylazine, medetomidine) produce extreme, unmanageable sedation, severe bradycardia, and extensive necrotic skin ulcers. Cocaine and other stimulants (\"speedball\") briefly mask depressant signs, leading people to miscalculate opioid levels; once the stimulant wears off, sudden respiratory collapse follows.",emergency: "Watch for the classic opioid overdose triad: pinpoint pupils; unconsciousness or deep stupor; and slow, shallow, agonal breathing (gurgling or snoring sounds) or no breathing at all. Call 911 immediately. Open the airway and give one rescue breath every 5 seconds to prevent brain damage from oxygen deprivation. Once effective breathing returns, place the person in the recovery position.",emergencyNote: "Give naloxone (Narcan): one full dose intranasally. If normal breathing does not return within 2 to 3 minutes, give another dose in the other nostril."} satisfies Profile,

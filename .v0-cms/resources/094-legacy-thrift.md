@@ -1,0 +1,15 @@
+---
+name: "Legacy Thrift"
+kind: "resource"
+category: "Clothing and Furniture"
+address: "Holland (North), 91 Douglas Ave"
+phone: "616-394-5260"
+info: "Popular destination for budget-conscious shoppers with apparel, footwear, and accessories. Maintains consistent rotation of seasonal clothing at accessible price points. Revenue supports local educational and community development initiatives."
+website: "https://legacythrift.org"
+hours: "M, T, Th, F 10-5; S 11-3"
+officeAddress: "Holland (South), 813 Lincoln Ave"
+officeHours: "M-F 10-5; S 10-4"
+officePhone: "616-395-0129"
+officeWebsite: "https://legacythrift.org"
+status: "published"
+---

@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { SitePageJsonLd } from '@/lib/seo'
 
 const sections = [
   {
@@ -47,6 +48,7 @@ export default function MedicalDisclaimerPage() {
           </div>
         </article>
       </div>
+      <SitePageJsonLd path="/medical-disclaimer" />
     </main>
   )
 }

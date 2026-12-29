@@ -88,10 +88,13 @@ export default function RootLayout({
                 <span className="block text-xs font-semibold text-sun-deep">Find your next step</span>
               </span>
             </Link>
-            <Link href="/calendar" className="btn-sun" aria-label="Open Ottawa County Recovery Events Calendar">
-              <CalendarDays aria-hidden="true" className="h-4 w-4" />
-              <span>Events calendar</span>
-            </Link>
+            <div className="flex items-center gap-2">
+              <Link href="/overdose-data" className="hidden min-h-11 items-center rounded-full border border-teal-800/20 px-4 text-sm font-bold text-teal-900 transition hover:bg-teal-50 sm:inline-flex">Overdose data</Link>
+              <Link href="/calendar" className="btn-sun" aria-label="Open Ottawa County Recovery Events Calendar">
+                <CalendarDays aria-hidden="true" className="h-4 w-4" />
+                <span>Events</span>
+              </Link>
+            </div>
           </div>
         </nav>
         <LanguageTranslator />
