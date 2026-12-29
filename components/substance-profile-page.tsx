@@ -5,13 +5,14 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { BackToEducationButton } from '@/components/back-to-education-button';
 import { CrisisStrip } from '@/components/crisis-strip';
+import { CychlorphineSpotlight } from '@/components/cychlorphine-spotlight';
 import { DetailHero } from '@/components/detail-hero';
 import { Footer } from '@/components/footer';
 import imageCredits from '@/lib/drug-image-credits.json';
 
-type ImageCredit = { page: string; license: string; artist: string };
+type ImageCredit = { page?: string; license?: string; artist?: string };
 
-const structureSlugs = ['cyclorphine', 'medetomidine', 'flualprazolam', 'flubromazepam', 'sarms'];
+const structureSlugs = ['medetomidine', 'flualprazolam', 'flubromazepam', 'sarms'];
 
 type Profile = {
   name: string;
@@ -62,8 +63,14 @@ export function SubstanceProfilePage({ profile }: { profile: Profile | undefined
                 <span className="absolute left-3 top-3 rounded-full bg-lake-950/85 px-3 py-1 text-xs font-extrabold uppercase tracking-[0.16em] text-sun-soft">{isStructure ? 'Chemical structure' : 'What it looks like'}</span>
               </div>
               <figcaption className="mt-3 text-xs leading-5 text-teal-50/85">
-                Image: {credit.artist ? `${credit.artist} · ` : ''}{credit.license} ·{' '}
-                <a className="underline underline-offset-2 hover:text-white" href={credit.page} target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>. Appearance varies; illicit products may look different or be counterfeit.
+                Image: {[credit.artist, credit.license].filter(Boolean).join(' · ')}
+                {credit.page ? (
+                  <>
+                    {' · '}
+                    <a className="underline underline-offset-2 hover:text-white" href={credit.page} target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>
+                  </>
+                ) : null}
+                . Appearance varies; illicit products may look different or be counterfeit.
               </figcaption>
             </figure>
           ) : undefined
@@ -75,6 +82,7 @@ export function SubstanceProfilePage({ profile }: { profile: Profile | undefined
             <a key={id} href={`#${id}`} className="inline-flex min-h-11 items-center rounded-full border border-border bg-card px-4 text-sm font-semibold text-teal-900 transition hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-800">{label}</a>
           ))}
         </nav>
+        {slug === 'cyclorphine' ? <CychlorphineSpotlight id="at-a-glance" /> : null}
         <section id="mechanism" className="grid scroll-mt-24 gap-8 lg:grid-cols-[1.3fr_0.7fr]">
           <article className="rounded-3xl border border-slate-900/5 bg-white p-7 shadow-xl shadow-slate-900/5 sm:p-10">
             <p className="mb-2 text-xs font-extrabold uppercase tracking-[0.2em] text-teal-700">How it works</p>

@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { CrisisStrip } from '@/components/crisis-strip';
+import { CychlorphineSpotlight } from '@/components/cychlorphine-spotlight';
 import { DetailHero } from '@/components/detail-hero';
 import { Footer } from '@/components/footer';
 import { SpinningLogo } from '@/components/spinning-logo';
@@ -346,6 +347,10 @@ export default function EducationPage() {
             </p>
           </div>
         </section>
+
+        <div className="mb-12">
+          <CychlorphineSpotlight id="cychlorphine-alert" showGuideLink />
+        </div>
 
         <div className="mb-14">
           <label htmlFor="substance-search" className="sr-only">
