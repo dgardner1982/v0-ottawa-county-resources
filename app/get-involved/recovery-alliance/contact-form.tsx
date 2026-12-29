@@ -3,7 +3,9 @@
 import { FormEvent, useState } from "react"
 import { SpamGuardFields } from "@/components/spam-guard-fields"
 
-export default function ContactForm({ onCancel }: { onCancel: () => void }) {
+type ContactOrganization = "Recovery Alliance" | "OSAP"
+
+export default function ContactForm({ onCancel, organization = "Recovery Alliance" }: { onCancel: () => void; organization?: ContactOrganization }) {
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle")
   const [errorMessage, setErrorMessage] = useState("")
 
@@ -20,6 +22,7 @@ export default function ContactForm({ onCancel }: { onCancel: () => void }) {
         name: form.get("name"),
         email: form.get("email"),
         message: form.get("message"),
+        organization,
         company_website: form.get("company_website"),
         form_started_at: form.get("form_started_at"),
       }),

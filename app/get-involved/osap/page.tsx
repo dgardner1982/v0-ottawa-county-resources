@@ -1,4 +1,5 @@
 import Link from "next/link"
+import ContactModal from "../recovery-alliance/contact-modal"
 
 export default function OsapPage() {
   return (
@@ -10,6 +11,7 @@ export default function OsapPage() {
           <h1 className="mt-4 text-balance text-4xl font-black tracking-tight sm:text-6xl">OSAP: Ottawa Substance Abuse Prevention</h1>
           <p className="mt-8 text-pretty text-lg leading-8 text-slate-300">OSAP brings community partners together to promote substance use prevention, education, and healthier choices throughout Ottawa County.</p>
           <p className="mt-5 text-pretty leading-7 text-slate-400">Learn more about local prevention efforts and how you can help support a healthier community.</p>
+          <div className="mt-8"><ContactModal organization="OSAP" /></div>
           <Link href="/get-involved" className="mt-10 inline-flex rounded-full bg-amber-200 px-6 py-3.5 font-bold text-slate-950 transition hover:-translate-y-1 hover:bg-amber-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-200">Back to involvement options</Link>
         </article>
       </div>
