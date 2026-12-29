@@ -20,6 +20,8 @@ export interface Resource {
   officeWebsite?: string;
   officeDescription?: string;
   locations?: Location[];
+  categories?: string[];
+  infoSections?: { categories: string[]; info: string }[];
 }
 
 // MCDC Locations Data

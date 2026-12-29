@@ -461,6 +461,10 @@ const PREVENTION_GROUPS = [
 
 const PREVENTION_CATEGORIES: string[] = PREVENTION_GROUPS.map((group) => group.category);
 
+function getResourceCategories(resource: Resource): string[] {
+  return resource.categories?.length ? resource.categories : [resource.category];
+}
+
 function subscribeToCategoryUrl(onChange: () => void) {
   window.addEventListener('popstate', onChange);
   return () => window.removeEventListener('popstate', onChange);
@@ -478,7 +482,7 @@ export function HomePage({ resources, locations }: { resources: Resource[]; loca
     'All',
     ...[
       PREVENTION_BUTTON,
-      ...Array.from(new Set(resources.map((resource) => resource.category))).filter(
+      ...Array.from(new Set(resources.flatMap(getResourceCategories))).filter(
         (category) => category && !PREVENTION_CATEGORIES.includes(category),
       ),
     ].sort(),
@@ -490,15 +494,23 @@ export function HomePage({ resources, locations }: { resources: Resource[]; loca
 
   const isPreventionView = activeCategory === PREVENTION_BUTTON;
 
+  const getDisplayCategory = (r: Resource) => {
+    const resourceCategories = getResourceCategories(r);
+    if (isPreventionView) return resourceCategories.find((c) => PREVENTION_CATEGORIES.includes(c)) ?? r.category;
+    if (activeCategory !== 'All' && resourceCategories.includes(activeCategory)) return activeCategory;
+    return resourceCategories[0] ?? r.category;
+  };
+
   const filtered = resources.filter(r => {
     const matchesSearch = r.name.toLowerCase().includes(searchTerm.toLowerCase()) || r.info.toLowerCase().includes(searchTerm.toLowerCase());
+    const resourceCategories = getResourceCategories(r);
     const matchesCategory =
       activeCategory === 'All' ||
-      (isPreventionView ? PREVENTION_CATEGORIES.includes(r.category) : r.category === activeCategory);
+      (isPreventionView ? resourceCategories.some((c) => PREVENTION_CATEGORIES.includes(c)) : resourceCategories.includes(activeCategory));
     return matchesSearch && matchesCategory;
   }).sort((a, b) => {
     if (isPreventionView) {
-      const byGroup = PREVENTION_CATEGORIES.indexOf(a.category) - PREVENTION_CATEGORIES.indexOf(b.category);
+      const byGroup = PREVENTION_CATEGORIES.indexOf(getDisplayCategory(a)) - PREVENTION_CATEGORIES.indexOf(getDisplayCategory(b));
       if (byGroup !== 0) return byGroup;
     }
     return a.name.localeCompare(b.name);
@@ -859,9 +871,12 @@ export function HomePage({ resources, locations }: { resources: Resource[]; loca
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {filtered.length > 0 ? (
             filtered.map((resource, idx) => {
-              const accent = ACCENTS[CATEGORY_ACCENT[resource.category] ?? 'teal'];
-              const group = isPreventionView ? PREVENTION_GROUPS.find((g) => g.category === resource.category) : undefined;
-              const startsGroup = group && filtered.findIndex((r) => r.category === resource.category) === idx;
+              const displayCategory = getDisplayCategory(resource);
+              const accent = ACCENTS[CATEGORY_ACCENT[displayCategory] ?? 'teal'];
+              const resourceCategories = getResourceCategories(resource);
+              const orderedCategories = [displayCategory, ...resourceCategories.filter((c) => c !== displayCategory)];
+              const group = isPreventionView ? PREVENTION_GROUPS.find((g) => g.category === displayCategory) : undefined;
+              const startsGroup = group && filtered.findIndex((r) => getDisplayCategory(r) === displayCategory) === idx;
               const groupAccent = group ? ACCENTS[group.accent] : undefined;
               return (
                 <Fragment key={idx}>
@@ -875,13 +890,37 @@ export function HomePage({ resources, locations }: { resources: Resource[]; loca
                 <article className="dir-card">
                   <span aria-hidden="true" className={`absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r ${accent.bar}`} />
                   <div className="mb-4 mt-1">
-                    <p className={`mb-3 inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-bold ring-1 ${accent.pill}`}>
-                      <span aria-hidden="true" className={`size-1.5 rounded-full ${accent.dot}`} />
-                      {resource.category}
-                    </p>
+                    <ul aria-label="Categories" className="mb-3 flex flex-wrap gap-2">
+                      {orderedCategories.map((cat) => {
+                        const pillAccent = ACCENTS[CATEGORY_ACCENT[cat] ?? 'teal'];
+                        return (
+                          <li key={cat} className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-bold ring-1 ${pillAccent.pill}`}>
+                            <span aria-hidden="true" className={`size-1.5 rounded-full ${pillAccent.dot}`} />
+                            {cat}
+                          </li>
+                        );
+                      })}
+                    </ul>
                     <h3 translate="no" className="notranslate text-xl font-bold leading-snug tracking-tight text-lake-950">{resource.name}</h3>
                   </div>
-                  <p className="mb-6 text-sm leading-6 text-slate-600">{resource.info}</p>
+                  {resource.infoSections ? (
+                    <div className="mb-6 space-y-3 text-sm leading-6 text-slate-600">
+                      {resource.infoSections.map((section) => {
+                        const sectionAccent = ACCENTS[CATEGORY_ACCENT[section.categories[0]] ?? 'teal'];
+                        return (
+                          <p key={section.categories.join('|')}>
+                            <span className="inline-flex items-center gap-1.5 font-bold text-lake-950">
+                              <span aria-hidden="true" className={`size-1.5 rounded-full ${sectionAccent.dot}`} />
+                              {section.categories.join(' / ')}:
+                            </span>{' '}
+                            {section.info}
+                          </p>
+                        );
+                      })}
+                    </div>
+                  ) : (
+                    <p className="mb-6 text-sm leading-6 text-slate-600">{resource.info}</p>
+                  )}
                   <div className="mb-6 space-y-3 text-sm leading-6">
                     {resource.address && (
                       <div className="flex gap-3 items-start">
