@@ -6,19 +6,9 @@ import { Phone, MapPin, Globe, Search, X, ArrowRight, BookOpen, Users, HeartHand
 import { Footer } from '@/components/footer';
 import { ContactForm } from '@/components/contact-form';
 import { SpinningLogo } from '@/components/spinning-logo';
+import { ContactLines } from '@/components/contact-lines';
+import { getPrimaryContact, splitAddressParts, toMapsQuery } from '@/lib/contact-format';
 import type { Resource, Location } from '@/lib/resources';
-
-function PhoneLink({ phoneNumber, displayText }: { phoneNumber: string; displayText: string }) {
-  return (
-    <a
-      href={`tel:${phoneNumber}`}
-      className="text-teal-700 font-bold hover:underline"
-      title="Click to call"
-    >
-      {displayText}
-    </a>
-  );
-}
 
 
 // Second Chance Employment Modal Component
@@ -471,6 +461,10 @@ const PREVENTION_GROUPS = [
 
 const PREVENTION_CATEGORIES: string[] = PREVENTION_GROUPS.map((group) => group.category);
 
+function getResourceCategories(resource: Resource): string[] {
+  return resource.categories?.length ? resource.categories : [resource.category];
+}
+
 function subscribeToCategoryUrl(onChange: () => void) {
   window.addEventListener('popstate', onChange);
   return () => window.removeEventListener('popstate', onChange);
@@ -488,7 +482,7 @@ export function HomePage({ resources, locations }: { resources: Resource[]; loca
     'All',
     ...[
       PREVENTION_BUTTON,
-      ...Array.from(new Set(resources.map((resource) => resource.category))).filter(
+      ...Array.from(new Set(resources.flatMap(getResourceCategories))).filter(
         (category) => category && !PREVENTION_CATEGORIES.includes(category),
       ),
     ].sort(),
@@ -500,15 +494,23 @@ export function HomePage({ resources, locations }: { resources: Resource[]; loca
 
   const isPreventionView = activeCategory === PREVENTION_BUTTON;
 
+  const getDisplayCategory = (r: Resource) => {
+    const resourceCategories = getResourceCategories(r);
+    if (isPreventionView) return resourceCategories.find((c) => PREVENTION_CATEGORIES.includes(c)) ?? r.category;
+    if (activeCategory !== 'All' && resourceCategories.includes(activeCategory)) return activeCategory;
+    return resourceCategories[0] ?? r.category;
+  };
+
   const filtered = resources.filter(r => {
     const matchesSearch = r.name.toLowerCase().includes(searchTerm.toLowerCase()) || r.info.toLowerCase().includes(searchTerm.toLowerCase());
+    const resourceCategories = getResourceCategories(r);
     const matchesCategory =
       activeCategory === 'All' ||
-      (isPreventionView ? PREVENTION_CATEGORIES.includes(r.category) : r.category === activeCategory);
+      (isPreventionView ? resourceCategories.some((c) => PREVENTION_CATEGORIES.includes(c)) : resourceCategories.includes(activeCategory));
     return matchesSearch && matchesCategory;
   }).sort((a, b) => {
     if (isPreventionView) {
-      const byGroup = PREVENTION_CATEGORIES.indexOf(a.category) - PREVENTION_CATEGORIES.indexOf(b.category);
+      const byGroup = PREVENTION_CATEGORIES.indexOf(getDisplayCategory(a)) - PREVENTION_CATEGORIES.indexOf(getDisplayCategory(b));
       if (byGroup !== 0) return byGroup;
     }
     return a.name.localeCompare(b.name);
@@ -647,7 +649,7 @@ export function HomePage({ resources, locations }: { resources: Resource[]; loca
           </div>
         </div>
 
-        <div role="group" aria-label="Filter resources by category" className="mb-12 flex flex-wrap gap-2.5">
+        <div role="group" aria-label="Filter resources by category" className="mb-12 grid grid-cols-[repeat(auto-fill,minmax(min(100%,14rem),1fr))] gap-2.5">
           {categories.map((cat) => {
             const accent = ACCENTS[CATEGORY_ACCENT[cat] ?? 'teal'];
             const isActive = activeCategory === cat;
@@ -657,14 +659,16 @@ export function HomePage({ resources, locations }: { resources: Resource[]; loca
                 type="button"
                 aria-pressed={isActive}
                 onClick={() => setSelectedCategory(cat)}
-                className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold leading-tight transition duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 ${
+                className={`flex min-h-11 items-center justify-center gap-2 rounded-full border px-4 py-2 text-center text-sm font-semibold leading-tight transition duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 ${
                   isActive
                     ? `border-transparent bg-gradient-to-br ${accent.chip} text-white shadow-lg ${accent.shadow}`
                     : "border-slate-200 bg-white text-slate-700 shadow-sm hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md"
                 }`}
               >
-                <span aria-hidden="true" className={`size-2 rounded-full ${isActive ? 'bg-white/90' : accent.dot}`} />
-                {cat}
+  <span className="text-center">
+  <span aria-hidden="true" className={`mr-2 inline-block size-2 rounded-full align-middle ${isActive ? 'bg-white/90' : accent.dot}`} />
+  {cat}
+  </span>
               </button>
             );
           })}
@@ -867,9 +871,12 @@ export function HomePage({ resources, locations }: { resources: Resource[]; loca
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {filtered.length > 0 ? (
             filtered.map((resource, idx) => {
-              const accent = ACCENTS[CATEGORY_ACCENT[resource.category] ?? 'teal'];
-              const group = isPreventionView ? PREVENTION_GROUPS.find((g) => g.category === resource.category) : undefined;
-              const startsGroup = group && filtered.findIndex((r) => r.category === resource.category) === idx;
+              const displayCategory = getDisplayCategory(resource);
+              const accent = ACCENTS[CATEGORY_ACCENT[displayCategory] ?? 'teal'];
+              const resourceCategories = getResourceCategories(resource);
+              const orderedCategories = [displayCategory, ...resourceCategories.filter((c) => c !== displayCategory)];
+              const group = isPreventionView ? PREVENTION_GROUPS.find((g) => g.category === displayCategory) : undefined;
+              const startsGroup = group && filtered.findIndex((r) => getDisplayCategory(r) === displayCategory) === idx;
               const groupAccent = group ? ACCENTS[group.accent] : undefined;
               return (
                 <Fragment key={idx}>
@@ -883,13 +890,37 @@ export function HomePage({ resources, locations }: { resources: Resource[]; loca
                 <article className="dir-card">
                   <span aria-hidden="true" className={`absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r ${accent.bar}`} />
                   <div className="mb-4 mt-1">
-                    <p className={`mb-3 inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-bold ring-1 ${accent.pill}`}>
-                      <span aria-hidden="true" className={`size-1.5 rounded-full ${accent.dot}`} />
-                      {resource.category}
-                    </p>
+                    <ul aria-label="Categories" className="mb-3 flex flex-wrap gap-2">
+                      {orderedCategories.map((cat) => {
+                        const pillAccent = ACCENTS[CATEGORY_ACCENT[cat] ?? 'teal'];
+                        return (
+                          <li key={cat} className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-bold ring-1 ${pillAccent.pill}`}>
+                            <span aria-hidden="true" className={`size-1.5 rounded-full ${pillAccent.dot}`} />
+                            {cat}
+                          </li>
+                        );
+                      })}
+                    </ul>
                     <h3 translate="no" className="notranslate text-xl font-bold leading-snug tracking-tight text-lake-950">{resource.name}</h3>
                   </div>
-                  <p className="mb-6 text-sm leading-6 text-slate-600">{resource.info}</p>
+                  {resource.infoSections ? (
+                    <div className="mb-6 space-y-3 text-sm leading-6 text-slate-600">
+                      {resource.infoSections.map((section) => {
+                        const sectionAccent = ACCENTS[CATEGORY_ACCENT[section.categories[0]] ?? 'teal'];
+                        return (
+                          <p key={section.categories.join('|')}>
+                            <span className="inline-flex items-center gap-1.5 font-bold text-lake-950">
+                              <span aria-hidden="true" className={`size-1.5 rounded-full ${sectionAccent.dot}`} />
+                              {section.categories.join(' / ')}:
+                            </span>{' '}
+                            {section.info}
+                          </p>
+                        );
+                      })}
+                    </div>
+                  ) : (
+                    <p className="mb-6 text-sm leading-6 text-slate-600">{resource.info}</p>
+                  )}
                   <div className="mb-6 space-y-3 text-sm leading-6">
                     {resource.address && (
                       <div className="flex gap-3 items-start">
@@ -905,20 +936,25 @@ export function HomePage({ resources, locations }: { resources: Resource[]; loca
                             <span className="text-xs text-gray-500">(Click for address and direct phone number)</span>
                           </div>
                         ) : (
-                          <a 
-                            href={`https://maps.google.com/?q=${encodeURIComponent(resource.address.replace(/<[^>]*>/g, ''))}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-teal-700 hover:underline"
-                            dangerouslySetInnerHTML={{ __html: resource.address }}
-                          ></a>
+                          <div className="flex min-w-0 flex-col gap-1.5">
+                            {splitAddressParts(resource.address).map((part) => (
+                              <a
+                                key={part}
+                                href={`https://maps.google.com/?q=${encodeURIComponent(toMapsQuery(part))}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-teal-700 hover:underline"
+                                dangerouslySetInnerHTML={{ __html: part }}
+                              ></a>
+                            ))}
+                          </div>
                         )}
                       </div>
                     )}
                     {resource.phone && resource.phone !== "See Locations" && (
-                      <div className="flex gap-3 items-center">
+                      <div className="flex gap-3 items-start">
                         {resource.name !== "Smile Help Now" && <span className={`flex size-8 shrink-0 items-center justify-center rounded-lg ${accent.icon}`}><Phone size={16} /></span>}
-                        <PhoneLink phoneNumber={resource.phone} displayText={resource.phone} />
+                        <ContactLines value={resource.phone} />
                       </div>
                     )}
                     {resource.website && (
@@ -964,9 +1000,9 @@ export function HomePage({ resources, locations }: { resources: Resource[]; loca
                       </div>
                     )}
                     {resource.officePhone && (
-                      <div className="flex gap-3 items-center">
+                      <div className="flex gap-3 items-start">
                         <span className={`flex size-8 shrink-0 items-center justify-center rounded-lg ${accent.icon}`}><Phone size={16} /></span>
-                        <PhoneLink phoneNumber={resource.officePhone} displayText={resource.officePhone} />
+                        <ContactLines value={resource.officePhone} />
                       </div>
                     )}
                     {resource.officeWebsite && (
@@ -1000,7 +1036,7 @@ export function HomePage({ resources, locations }: { resources: Resource[]; loca
                         See Locations
                       </button>
                     </Link>
-                  ) : !resource.phone && resource.website ? (
+                  ) : !getPrimaryContact(resource.phone) && resource.website ? (
                     <a
                       href={resource.website}
                       target="_blank"
@@ -1011,21 +1047,27 @@ export function HomePage({ resources, locations }: { resources: Resource[]; loca
                       Visit Website
                     </a>
                   ) : (
-                    <a 
-                      href={`tel:${resource.phone}`}
-                      onClick={(e) => {
-                        const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-                        if (!isMobile) {
-                          e.preventDefault();
-                          navigator.clipboard.writeText(resource.phone);
-                          alert(`Phone number copied: ${resource.phone}`);
-                        }
-                      }}
-                      className={`mt-auto inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-br ${accent.btn} px-5 py-3 text-center text-sm font-bold text-white shadow-lg transition duration-200 hover:-translate-y-0.5 hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-800`}
-                    >
-                      <Phone size={16} aria-hidden="true" />
-                      Call Now
-                    </a>
+                    (() => {
+                      const primary = getPrimaryContact(resource.phone);
+                      if (!primary) return null;
+                      return (
+                        <a
+                          href={primary.href}
+                          onClick={(e) => {
+                            const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+                            if (!isMobile) {
+                              e.preventDefault();
+                              navigator.clipboard.writeText(primary.number);
+                              alert(`Phone number copied: ${primary.number}`);
+                            }
+                          }}
+                          className={`mt-auto inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-br ${accent.btn} px-5 py-3 text-center text-sm font-bold text-white shadow-lg transition duration-200 hover:-translate-y-0.5 hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-800`}
+                        >
+                          <Phone size={16} aria-hidden="true" />
+                          {primary.kind === 'sms' ? 'Text Now' : 'Call Now'}
+                        </a>
+                      );
+                    })()
                   )}
                 </article>
                 </Fragment>

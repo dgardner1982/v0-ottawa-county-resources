@@ -338,7 +338,7 @@ export default async function SupportGroupsPage() {
           <div className="relative">
             <h2 className="font-display text-3xl font-extrabold tracking-tight">Still looking for help?</h2>
             <p className="mx-auto mt-3 max-w-2xl text-lg leading-8 text-teal-50/80">
-              Contact Community Mental Health of Ottawa County or call 2-1-1 for personalized support group recommendations and recovery resources.
+              Contact Ottawa County Community Mental Health or call 2-1-1 for personalized support group recommendations and recovery resources.
             </p>
             <Link href="/" className="btn-sun mt-7 inline-flex">
               Browse all resources
