@@ -647,7 +647,7 @@ export function HomePage({ resources, locations }: { resources: Resource[]; loca
           </div>
         </div>
 
-        <div role="group" aria-label="Filter resources by category" className="mb-12 flex flex-wrap gap-2.5">
+        <div role="group" aria-label="Filter resources by category" className="mb-12 grid grid-cols-[repeat(auto-fill,minmax(min(100%,14rem),1fr))] gap-2.5">
           {categories.map((cat) => {
             const accent = ACCENTS[CATEGORY_ACCENT[cat] ?? 'teal'];
             const isActive = activeCategory === cat;
@@ -657,13 +657,13 @@ export function HomePage({ resources, locations }: { resources: Resource[]; loca
                 type="button"
                 aria-pressed={isActive}
                 onClick={() => setSelectedCategory(cat)}
-                className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold leading-tight transition duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 ${
+                className={`flex min-h-11 items-center justify-center gap-2 rounded-full border px-4 py-2 text-center text-sm font-semibold leading-tight transition duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 ${
                   isActive
                     ? `border-transparent bg-gradient-to-br ${accent.chip} text-white shadow-lg ${accent.shadow}`
                     : "border-slate-200 bg-white text-slate-700 shadow-sm hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md"
                 }`}
               >
-                <span aria-hidden="true" className={`size-2 rounded-full ${isActive ? 'bg-white/90' : accent.dot}`} />
+                <span aria-hidden="true" className={`size-2 shrink-0 rounded-full ${isActive ? 'bg-white/90' : accent.dot}`} />
                 {cat}
               </button>
             );
