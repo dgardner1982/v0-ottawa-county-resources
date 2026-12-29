@@ -1,8 +1,8 @@
 'use client';
 
-import { useState, useSyncExternalStore } from 'react';
+import { Fragment, useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
-import { Phone, MapPin, Globe, Search, X, ArrowRight, BookOpen, Users, HeartHandshake, Clock } from 'lucide-react';
+import { Phone, MapPin, Globe, Search, X, ArrowRight, BookOpen, Users, HeartHandshake, Clock, ShieldCheck } from 'lucide-react';
 import { Footer } from '@/components/footer';
 import { ContactForm } from '@/components/contact-form';
 import { SpinningLogo } from '@/components/spinning-logo';
@@ -445,7 +445,31 @@ const CATEGORY_ACCENT: Record<string, string> = {
   'Local Recovery Podcasts': 'violet',
   'Harm Reduction': 'orange',
   'Government Services': 'indigo',
+  Prevention: 'sky',
+  'Substance Use Prevention': 'emerald',
+  'Suicide Prevention': 'violet',
 };
+
+const PREVENTION_BUTTON = 'Prevention';
+
+const PREVENTION_GROUPS = [
+  {
+    category: 'Substance Use Prevention',
+    id: 'sud-prevention',
+    title: 'Substance Use Prevention',
+    blurb: 'Programs, tools, and campaigns that help families, schools, and neighbors prevent substance misuse before it starts.',
+    accent: 'emerald',
+  },
+  {
+    category: 'Suicide Prevention',
+    id: 'suicide-prevention',
+    title: 'Suicide Prevention',
+    blurb: 'Coalitions, training, and support for people who are struggling and the people who care about them. In crisis? Call or text 988, or call 911 in an emergency.',
+    accent: 'violet',
+  },
+] as const;
+
+const PREVENTION_CATEGORIES: string[] = PREVENTION_GROUPS.map((group) => group.category);
 
 function subscribeToCategoryUrl(onChange: () => void) {
   window.addEventListener('popstate', onChange);
@@ -460,17 +484,33 @@ export function HomePage({ resources, locations }: { resources: Resource[]; loca
   const [searchTerm, setSearchTerm] = useState('');
   const categoryFromUrl = useSyncExternalStore(subscribeToCategoryUrl, getCategoryFromUrl, () => 'All');
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
-  const categories = ['All', ...Array.from(new Set(resources.map((resource) => resource.category))).filter(Boolean).sort()];
+  const categories = [
+    'All',
+    PREVENTION_BUTTON,
+    ...Array.from(new Set(resources.map((resource) => resource.category)))
+      .filter((category) => category && !PREVENTION_CATEGORIES.includes(category))
+      .sort(),
+  ];
   const activeCategory = selectedCategory ?? (categories.includes(categoryFromUrl) ? categoryFromUrl : 'All');
   const [showSecondChanceModal, setShowSecondChanceModal] = useState(false);
   const [showRFWModal, setShowRFWModal] = useState(false);
   const [showMCDCLocations, setShowMCDCLocations] = useState(false);
 
+  const isPreventionView = activeCategory === PREVENTION_BUTTON;
+
   const filtered = resources.filter(r => {
     const matchesSearch = r.name.toLowerCase().includes(searchTerm.toLowerCase()) || r.info.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesCategory = activeCategory === 'All' || r.category === activeCategory;
+    const matchesCategory =
+      activeCategory === 'All' ||
+      (isPreventionView ? PREVENTION_CATEGORIES.includes(r.category) : r.category === activeCategory);
     return matchesSearch && matchesCategory;
-  }).sort((a, b) => a.name.localeCompare(b.name));
+  }).sort((a, b) => {
+    if (isPreventionView) {
+      const byGroup = PREVENTION_CATEGORIES.indexOf(a.category) - PREVENTION_CATEGORIES.indexOf(b.category);
+      if (byGroup !== 0) return byGroup;
+    }
+    return a.name.localeCompare(b.name);
+  });
 
   const getCategoryColor = () => ({
     button: "bg-teal-800 hover:bg-teal-900",
@@ -621,7 +661,11 @@ export function HomePage({ resources, locations }: { resources: Resource[]; loca
                     : "border-slate-200 bg-white text-slate-700 shadow-sm hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md"
                 }`}
               >
-                <span aria-hidden="true" className={`size-2 rounded-full ${isActive ? 'bg-white/90' : accent.dot}`} />
+                {cat === PREVENTION_BUTTON ? (
+                  <ShieldCheck aria-hidden="true" className="size-4" />
+                ) : (
+                  <span aria-hidden="true" className={`size-2 rounded-full ${isActive ? 'bg-white/90' : accent.dot}`} />
+                )}
                 {cat}
               </button>
             );
@@ -636,6 +680,24 @@ export function HomePage({ resources, locations }: { resources: Resource[]; loca
   </Link>
   </div>
   )}
+
+        {isPreventionView && (
+          <div className="mb-8 rounded-lg bg-gradient-to-r from-sky-700 to-teal-700 p-6 text-white shadow-lg">
+            <h3 className="mb-3 text-2xl font-bold">Prevention Resources</h3>
+            <p className="mb-4 max-w-3xl">Support that reaches people before a crisis. Jump to a section below, or call or text 988 any time if you or someone you know is thinking about suicide.</p>
+            <nav aria-label="Prevention sections" className="flex flex-wrap gap-3">
+              {PREVENTION_GROUPS.map((group) => (
+                <a
+                  key={group.id}
+                  href={`#${group.id}`}
+                  className="inline-flex min-h-11 items-center rounded-lg bg-white px-5 py-2.5 font-bold text-sky-900 transition hover:bg-sky-50"
+                >
+                  {group.title}
+                </a>
+              ))}
+            </nav>
+          </div>
+        )}
 
         {activeCategory === 'Domestic Violence' && (
           <div className="mb-8 p-6 bg-gradient-to-r from-rose-600 to-red-600 text-white rounded-lg shadow-lg">
@@ -808,8 +870,19 @@ export function HomePage({ resources, locations }: { resources: Resource[]; loca
           {filtered.length > 0 ? (
             filtered.map((resource, idx) => {
               const accent = ACCENTS[CATEGORY_ACCENT[resource.category] ?? 'teal'];
+              const group = isPreventionView ? PREVENTION_GROUPS.find((g) => g.category === resource.category) : undefined;
+              const startsGroup = group && filtered.findIndex((r) => r.category === resource.category) === idx;
+              const groupAccent = group ? ACCENTS[group.accent] : undefined;
               return (
-                <article key={idx} className="dir-card">
+                <Fragment key={idx}>
+                {group && groupAccent && startsGroup && (
+                  <div id={group.id} className={`col-span-full scroll-mt-24 ${idx > 0 ? 'mt-6' : ''}`}>
+                    <span aria-hidden="true" className={`mb-4 block h-1.5 w-24 rounded-full bg-gradient-to-r ${groupAccent.bar}`} />
+                    <h3 className="text-3xl font-extrabold tracking-tight text-lake-950">{group.title}</h3>
+                    <p className="mt-2 max-w-3xl text-base leading-7 text-slate-600">{group.blurb}</p>
+                  </div>
+                )}
+                <article className="dir-card">
                   <span aria-hidden="true" className={`absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r ${accent.bar}`} />
                   <div className="mb-4 mt-1">
                     <p className={`mb-3 inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-bold ring-1 ${accent.pill}`}>
@@ -844,7 +917,7 @@ export function HomePage({ resources, locations }: { resources: Resource[]; loca
                         )}
                       </div>
                     )}
-                    {resource.phone !== "See Locations" && (
+                    {resource.phone && resource.phone !== "See Locations" && (
                       <div className="flex gap-3 items-center">
                         {resource.name !== "Smile Help Now" && <span className={`flex size-8 shrink-0 items-center justify-center rounded-lg ${accent.icon}`}><Phone size={16} /></span>}
                         <PhoneLink phoneNumber={resource.phone} displayText={resource.phone} />
@@ -929,6 +1002,16 @@ export function HomePage({ resources, locations }: { resources: Resource[]; loca
                         See Locations
                       </button>
                     </Link>
+                  ) : !resource.phone && resource.website ? (
+                    <a
+                      href={resource.website}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`mt-auto inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-br ${accent.btn} px-5 py-3 text-center text-sm font-bold text-white shadow-lg transition duration-200 hover:-translate-y-0.5 hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-800`}
+                    >
+                      <Globe size={16} aria-hidden="true" />
+                      Visit Website
+                    </a>
                   ) : (
                     <a 
                       href={`tel:${resource.phone}`}
@@ -947,6 +1030,7 @@ export function HomePage({ resources, locations }: { resources: Resource[]; loca
                     </a>
                   )}
                 </article>
+                </Fragment>
               );
             })
           ) : (
