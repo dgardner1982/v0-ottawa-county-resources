@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { BackToEducationButton } from '@/components/back-to-education-button';
 import { CrisisStrip } from '@/components/crisis-strip';
@@ -58,9 +59,9 @@ export function SubstanceProfilePage({ profile }: { profile: Profile | undefined
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl bg-lake-900 shadow-2xl shadow-black/40 ring-1 ring-white/20">
                 <Image src={imageSrc} alt="" fill sizes="(min-width: 1024px) 40vw, 100vw" aria-hidden="true" className="scale-125 object-cover opacity-60 blur-2xl" />
                 <Image src={imageSrc} alt={`${isStructure ? 'Chemical structure of' : 'Representative photo of'} ${activeProfile.name}`} fill priority sizes="(min-width: 1024px) 40vw, 100vw" className="object-contain p-3" />
-                <span className="absolute left-3 top-3 rounded-full bg-lake-950/85 px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.18em] text-sun-soft">{isStructure ? 'Chemical structure' : 'What it looks like'}</span>
+                <span className="absolute left-3 top-3 rounded-full bg-lake-950/85 px-3 py-1 text-xs font-extrabold uppercase tracking-[0.16em] text-sun-soft">{isStructure ? 'Chemical structure' : 'What it looks like'}</span>
               </div>
-              <figcaption className="mt-3 text-xs leading-5 text-teal-50/70">
+              <figcaption className="mt-3 text-xs leading-5 text-teal-50/85">
                 Image: {credit.artist ? `${credit.artist} · ` : ''}{credit.license} ·{' '}
                 <a className="underline underline-offset-2 hover:text-white" href={credit.page} target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>. Appearance varies; illicit products may look different or be counterfeit.
               </figcaption>
@@ -70,7 +71,7 @@ export function SubstanceProfilePage({ profile }: { profile: Profile | undefined
       />
       <main className="mx-auto max-w-7xl space-y-8 px-5 py-12 sm:px-8 lg:py-16">
         <nav aria-label="On this page" className="flex flex-wrap gap-2 border-b border-border pb-5">
-          {[['How it works', 'mechanism'], ['Effects', 'effects'], ['Risks', 'risks']].map(([label, id]) => (
+          {[['How it works', 'mechanism'], ['Effects', 'effects'], ['Emergency help', 'emergency'], ['Risks', 'risks']].map(([label, id]) => (
             <a key={id} href={`#${id}`} className="inline-flex min-h-11 items-center rounded-full border border-border bg-card px-4 text-sm font-semibold text-teal-900 transition hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-800">{label}</a>
           ))}
         </nav>
@@ -78,7 +79,7 @@ export function SubstanceProfilePage({ profile }: { profile: Profile | undefined
           <article className="rounded-3xl border border-slate-900/5 bg-white p-7 shadow-xl shadow-slate-900/5 sm:p-10">
             <p className="mb-2 text-xs font-extrabold uppercase tracking-[0.2em] text-teal-700">How it works</p>
             <h2 className="mb-6 text-balance font-display text-3xl font-extrabold tracking-tight text-lake-950 sm:text-4xl">{activeProfile.mechanismTitle}</h2>
-            <p className="text-base leading-8 text-slate-700">{activeProfile.mechanism}</p>
+            <p className="text-pretty text-base leading-8 text-slate-700">{activeProfile.mechanism}</p>
           </article>
           <aside className="relative overflow-hidden rounded-3xl bg-lake-950 p-7 text-white shadow-xl shadow-slate-900/10 sm:p-10">
             <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(24rem_14rem_at_100%_0%,rgba(255,122,69,0.32),transparent_70%)]" />
@@ -91,7 +92,7 @@ export function SubstanceProfilePage({ profile }: { profile: Profile | undefined
         </section>
 
         <section id="effects" className="scroll-mt-24 rounded-3xl border border-slate-900/5 bg-white p-7 shadow-xl shadow-slate-900/5 sm:p-10">
-          <p className="mb-2 text-xs font-extrabold uppercase tracking-[0.2em] text-teal-700">Immediate effects</p>
+          <p className="mb-2 text-xs font-extrabold uppercase tracking-[0.2em] text-teal-700">Signs and effects</p>
           <h2 className="mb-8 text-balance font-display text-3xl font-extrabold tracking-tight text-lake-950 sm:text-4xl">Recognize the effects</h2>
           <div className="grid gap-6 md:grid-cols-3">
             {tabs.map(([title, items]) => (
@@ -110,23 +111,23 @@ export function SubstanceProfilePage({ profile }: { profile: Profile | undefined
           </div>
         </section>
 
-        <section aria-labelledby="urgent-guidance" className="scroll-mt-24 rounded-3xl border-l-4 border-sun bg-secondary p-7 text-secondary-foreground sm:p-9">
+        <section id="emergency" aria-labelledby="urgent-guidance" className="scroll-mt-24 rounded-3xl border-l-4 border-sun bg-secondary p-7 text-secondary-foreground sm:p-9">
           <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-sun-deep">Urgent safety guidance</p>
           <h2 id="urgent-guidance" className="mt-2 text-balance font-display text-2xl font-extrabold text-lake-950 sm:text-3xl">When to get emergency help</h2>
-          <p className="mt-4 text-base leading-7">{activeProfile.emergency}</p>
-          <p className="mt-3 text-sm leading-6 text-muted-foreground">{activeProfile.emergencyNote}</p>
-          <div className="mt-5 flex flex-wrap gap-3">
-            <a href="tel:911" className="inline-flex min-h-11 items-center rounded-full bg-lake-950 px-5 font-bold text-white underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2">Call 911 for an emergency</a>
-            <a href="/naloxone-locations" className="inline-flex min-h-11 items-center rounded-full border border-teal-800/30 px-5 font-bold text-teal-900 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2">Find naloxone</a>
+          <p className="mt-4 max-w-3xl text-pretty text-base leading-7">{activeProfile.emergency}</p>
+          <p className="mt-3 max-w-3xl text-pretty text-sm leading-6 text-slate-700">{activeProfile.emergencyNote}</p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a href="tel:911" className="inline-flex min-h-11 items-center rounded-full bg-lake-950 px-5 font-bold text-white underline underline-offset-4 transition hover:bg-lake-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-950">Call 911 for an emergency</a>
+            <Link href="/naloxone-locations" className="inline-flex min-h-11 items-center rounded-full border border-teal-800/30 bg-white/60 px-5 font-bold text-teal-900 underline underline-offset-4 transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-800">Find naloxone</Link>
           </div>
         </section>
 
         <section id="risks" className="scroll-mt-24 overflow-hidden rounded-3xl border border-slate-900/5 bg-white shadow-xl shadow-slate-900/5">
           <div aria-hidden="true" className="h-1.5 bg-gradient-to-r from-teal-400 via-sun-soft to-sun-bright" />
           <div className="p-7 sm:p-10">
-            <p className="mb-2 text-xs font-extrabold uppercase tracking-[0.2em] text-orange-700">Long-term consequences</p>
+            <p className="mb-2 text-xs font-extrabold uppercase tracking-[0.2em] text-orange-700">Risks to know</p>
             <h2 className="mb-6 max-w-3xl text-balance font-display text-3xl font-extrabold tracking-tight text-lake-950 sm:text-4xl">{activeProfile.riskTitle}</h2>
-            <p className="max-w-4xl text-base leading-8 text-slate-700">{activeProfile.risk}</p>
+            <p className="max-w-3xl text-pretty text-base leading-8 text-slate-700">{activeProfile.risk}</p>
           </div>
         </section>
 
