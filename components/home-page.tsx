@@ -6,19 +6,9 @@ import { Phone, MapPin, Globe, Search, X, ArrowRight, BookOpen, Users, HeartHand
 import { Footer } from '@/components/footer';
 import { ContactForm } from '@/components/contact-form';
 import { SpinningLogo } from '@/components/spinning-logo';
+import { ContactLines } from '@/components/contact-lines';
+import { getPrimaryContact, splitAddressParts, toMapsQuery } from '@/lib/contact-format';
 import type { Resource, Location } from '@/lib/resources';
-
-function PhoneLink({ phoneNumber, displayText }: { phoneNumber: string; displayText: string }) {
-  return (
-    <a
-      href={`tel:${phoneNumber}`}
-      className="text-teal-700 font-bold hover:underline"
-      title="Click to call"
-    >
-      {displayText}
-    </a>
-  );
-}
 
 
 // Second Chance Employment Modal Component
@@ -907,20 +897,25 @@ export function HomePage({ resources, locations }: { resources: Resource[]; loca
                             <span className="text-xs text-gray-500">(Click for address and direct phone number)</span>
                           </div>
                         ) : (
-                          <a 
-                            href={`https://maps.google.com/?q=${encodeURIComponent(resource.address.replace(/<[^>]*>/g, ''))}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-teal-700 hover:underline"
-                            dangerouslySetInnerHTML={{ __html: resource.address }}
-                          ></a>
+                          <div className="flex min-w-0 flex-col gap-1.5">
+                            {splitAddressParts(resource.address).map((part) => (
+                              <a
+                                key={part}
+                                href={`https://maps.google.com/?q=${encodeURIComponent(toMapsQuery(part))}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-teal-700 hover:underline"
+                                dangerouslySetInnerHTML={{ __html: part }}
+                              ></a>
+                            ))}
+                          </div>
                         )}
                       </div>
                     )}
                     {resource.phone && resource.phone !== "See Locations" && (
-                      <div className="flex gap-3 items-center">
+                      <div className="flex gap-3 items-start">
                         {resource.name !== "Smile Help Now" && <span className={`flex size-8 shrink-0 items-center justify-center rounded-lg ${accent.icon}`}><Phone size={16} /></span>}
-                        <PhoneLink phoneNumber={resource.phone} displayText={resource.phone} />
+                        <ContactLines value={resource.phone} />
                       </div>
                     )}
                     {resource.website && (
@@ -966,9 +961,9 @@ export function HomePage({ resources, locations }: { resources: Resource[]; loca
                       </div>
                     )}
                     {resource.officePhone && (
-                      <div className="flex gap-3 items-center">
+                      <div className="flex gap-3 items-start">
                         <span className={`flex size-8 shrink-0 items-center justify-center rounded-lg ${accent.icon}`}><Phone size={16} /></span>
-                        <PhoneLink phoneNumber={resource.officePhone} displayText={resource.officePhone} />
+                        <ContactLines value={resource.officePhone} />
                       </div>
                     )}
                     {resource.officeWebsite && (
@@ -1002,7 +997,7 @@ export function HomePage({ resources, locations }: { resources: Resource[]; loca
                         See Locations
                       </button>
                     </Link>
-                  ) : !resource.phone && resource.website ? (
+                  ) : !getPrimaryContact(resource.phone) && resource.website ? (
                     <a
                       href={resource.website}
                       target="_blank"
@@ -1013,21 +1008,27 @@ export function HomePage({ resources, locations }: { resources: Resource[]; loca
                       Visit Website
                     </a>
                   ) : (
-                    <a 
-                      href={`tel:${resource.phone}`}
-                      onClick={(e) => {
-                        const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-                        if (!isMobile) {
-                          e.preventDefault();
-                          navigator.clipboard.writeText(resource.phone);
-                          alert(`Phone number copied: ${resource.phone}`);
-                        }
-                      }}
-                      className={`mt-auto inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-br ${accent.btn} px-5 py-3 text-center text-sm font-bold text-white shadow-lg transition duration-200 hover:-translate-y-0.5 hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-800`}
-                    >
-                      <Phone size={16} aria-hidden="true" />
-                      Call Now
-                    </a>
+                    (() => {
+                      const primary = getPrimaryContact(resource.phone);
+                      if (!primary) return null;
+                      return (
+                        <a
+                          href={primary.href}
+                          onClick={(e) => {
+                            const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+                            if (!isMobile) {
+                              e.preventDefault();
+                              navigator.clipboard.writeText(primary.number);
+                              alert(`Phone number copied: ${primary.number}`);
+                            }
+                          }}
+                          className={`mt-auto inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-br ${accent.btn} px-5 py-3 text-center text-sm font-bold text-white shadow-lg transition duration-200 hover:-translate-y-0.5 hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-800`}
+                        >
+                          <Phone size={16} aria-hidden="true" />
+                          {primary.kind === 'sms' ? 'Text Now' : 'Call Now'}
+                        </a>
+                      );
+                    })()
                   )}
                 </article>
                 </Fragment>
