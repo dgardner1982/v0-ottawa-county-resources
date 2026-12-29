@@ -2,7 +2,13 @@
 
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from 'recharts'
 import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from '@/components/ui/chart'
-import { overdoseAnnualDeaths, overdoseMonthlyDeaths2025, overdoseSubgroupRates } from '@/lib/overdose-report-data'
+import {
+  overdoseAnnualDeaths,
+  overdoseComparison2024To2025,
+  overdoseComparisonNotes,
+  overdoseMonthlyDeaths2025,
+  overdoseSubgroupRates,
+} from '@/lib/overdose-report-data'
 
 const annualConfig = { deaths: { label: 'Deaths', color: 'var(--chart-1)' } } satisfies ChartConfig
 const subgroupConfig = { rate: { label: 'Rate per 100,000', color: 'var(--chart-2)' } } satisfies ChartConfig
@@ -38,6 +44,39 @@ export function OverdoseDataDashboard() {
           <p className="mt-1 leading-6 text-muted-foreground">of overdose deaths</p>
         </article>
       </section>
+
+      <DataChart title="2024 to 2025: what changed" description="Ottawa County resident overdose deaths, compared year over year using figures published in the 2025 report.">
+        <div className="mt-5 overflow-x-auto">
+          <table className="w-full min-w-0 border-collapse text-left text-sm">
+            <caption className="sr-only">Ottawa County overdose measures, 2024 compared with 2025</caption>
+            <thead>
+              <tr className="border-b border-border text-muted-foreground">
+                <th scope="col" className="py-2 pr-3 font-semibold">Measure</th>
+                <th scope="col" className="px-3 py-2 font-semibold">2024</th>
+                <th scope="col" className="px-3 py-2 font-semibold">2025</th>
+                <th scope="col" className="py-2 pl-3 font-semibold">Change</th>
+              </tr>
+            </thead>
+            <tbody>
+              {overdoseComparison2024To2025.map((row) => (
+                <tr key={row.measure} className="border-b border-border align-top last:border-0">
+                  <th scope="row" className="py-3 pr-3 font-semibold text-lake-950">
+                    {row.measure}
+                    <span className="block text-xs font-normal text-muted-foreground">{row.unit}</span>
+                  </th>
+                  <td className="px-3 py-3 font-display text-lg font-bold text-muted-foreground">{row.value2024}</td>
+                  <td className="px-3 py-3 font-display text-lg font-bold text-lake-950">{row.value2025}</td>
+                  <td className="py-3 pl-3 leading-6 text-secondary-foreground">{row.change}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <h3 className="mt-6 font-display text-base font-bold text-lake-950">How to read this comparison</h3>
+        <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-muted-foreground">
+          {overdoseComparisonNotes.map((note) => <li key={note}>{note}</li>)}
+        </ul>
+      </DataChart>
 
       <DataChart title="A long rise, a recent decline" description="Annual number of Ottawa County resident deaths by overdose, 2000–2025. These are counts, not population-adjusted rates.">
         <ChartContainer config={annualConfig} className="mt-6 h-[280px] w-full min-w-0 sm:h-[340px]">
