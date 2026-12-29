@@ -1,6 +1,7 @@
 "use client"
 
 import { FormEvent, useState } from "react"
+import { SpamGuardFields } from "@/components/spam-guard-fields"
 
 export default function ContactForm({ onCancel }: { onCancel: () => void }) {
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle")
@@ -19,10 +20,12 @@ export default function ContactForm({ onCancel }: { onCancel: () => void }) {
         name: form.get("name"),
         email: form.get("email"),
         message: form.get("message"),
+        company_website: form.get("company_website"),
+        form_started_at: form.get("form_started_at"),
       }),
     })
 
-    const result = await response.json()
+    const result = await response.json().catch(() => ({}))
     if (!response.ok) {
       setErrorMessage(result.error || "We could not send your message. Please try again.")
       setStatus("error")
@@ -38,6 +41,7 @@ export default function ContactForm({ onCancel }: { onCancel: () => void }) {
 
   return (
     <form onSubmit={handleSubmit} className="mt-6 grid gap-5" id="contact-form">
+      <SpamGuardFields />
       <div className="grid gap-5 sm:grid-cols-2">
         <label className="grid gap-2 text-sm font-semibold text-slate-200">Name<input required name="name" type="text" autoComplete="name" className="rounded-xl border border-slate-600 bg-slate-950/70 px-4 py-3 font-normal text-white outline-none focus:border-cyan-200" /></label>
         <label className="grid gap-2 text-sm font-semibold text-slate-200">Email<input required name="email" type="email" autoComplete="email" className="rounded-xl border border-slate-600 bg-slate-950/70 px-4 py-3 font-normal text-white outline-none focus:border-cyan-200" /></label>

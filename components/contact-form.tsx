@@ -2,6 +2,7 @@
 
 import { FormEvent, useState } from 'react'
 import { Send } from 'lucide-react'
+import { SpamGuardFields } from '@/components/spam-guard-fields'
 
 const fieldClass =
   'rounded-2xl border border-white/15 bg-white/8 px-4 py-3.5 font-normal text-white outline-none transition placeholder:text-teal-50/40 focus:border-sun-soft focus:bg-white/12 focus:ring-4 focus:ring-sun-soft/20'
@@ -48,6 +49,7 @@ export function ContactForm() {
       </div>
 
       <form onSubmit={handleSubmit} className="relative grid gap-5">
+        <SpamGuardFields />
         <div className="grid gap-5 md:grid-cols-2">
           <label className="grid gap-2 text-sm font-bold" htmlFor="contact-name">
             Name

@@ -7,6 +7,8 @@ import { NavigationHistoryManager } from '@/components/navigation-history-manage
 import { AccessibilityControls } from '@/components/accessibility-controls'
 import { LanguageTranslator } from '@/components/language-translator'
 import { SiteGuideChat } from '@/components/site-guide-chat'
+import { SiteJsonLd } from '@/components/site-json-ld'
+import { SITE_DESCRIPTION, SITE_NAME, SITE_SHORT_NAME, getSiteUrl } from '@/lib/site'
 import './globals.css'
 
 const geist = Geist({ subsets: ['latin'], variable: '--font-geist-sans' })
@@ -18,10 +20,28 @@ const bricolage = Bricolage_Grotesque({
 })
 
 export const metadata: Metadata = {
-  title: 'Ottawa County Recovery Resource and Education Hub | Community Directory',
-  description: 'One-stop guide for recovery resources in Ottawa County MI. Find mental health, substance recovery, housing, food, employment, harm reduction and overdose prevention services. Includes education on emerging substances.',
+  metadataBase: new URL(getSiteUrl()),
+  title: {
+    default: 'Ottawa County Recovery Resource and Education Hub | Community Directory',
+    template: `%s | ${SITE_SHORT_NAME}`,
+  },
+  description: SITE_DESCRIPTION,
   generator: 'v0.app',
   keywords: ['recovery', 'resources', 'Ottawa County', 'mental health', 'substance recovery', 'housing', 'food assistance', 'harm reduction', 'overdose prevention'],
+  alternates: { canonical: '/' },
+  openGraph: {
+    type: 'website',
+    siteName: SITE_NAME,
+    title: SITE_NAME,
+    description: SITE_DESCRIPTION,
+    url: '/',
+    locale: 'en_US',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: SITE_NAME,
+    description: SITE_DESCRIPTION,
+  },
   icons: {
     icon: [
       {
@@ -59,13 +79,13 @@ export default function RootLayout({
         <a href="#main-content" className="sr-only z-[100] rounded-md bg-white px-4 py-3 font-bold text-slate-950 focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Skip to main content</a>
         <nav aria-label="Primary navigation" className="sticky top-0 z-[60] border-b border-slate-900/5 bg-white/80 px-4 py-3 shadow-[0_8px_30px_-18px_rgba(6,32,44,0.35)] backdrop-blur-xl">
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
-            <Link href="/" className="group flex min-w-0 items-center gap-3" aria-label="Go to Ottawa County Recovery Alliance homepage">
+            <Link href="/" className="group flex min-w-0 items-center gap-3">
               <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-teal-500 via-teal-700 to-lake-900 text-white shadow-lg shadow-teal-900/25 ring-1 ring-white/30 transition duration-300 group-hover:-translate-y-0.5 group-hover:rotate-3 group-hover:shadow-orange-500/30">
                 <Home aria-hidden="true" className="h-5 w-5" />
               </span>
-              <span className="hidden min-w-0 sm:block">
+              <span className="sr-only min-w-0 sm:not-sr-only sm:block">
                 <span className="block truncate font-display text-base font-bold tracking-tight text-lake-950">Ottawa County Recovery Alliance</span>
-                <span className="block text-xs font-semibold text-sun">Find your next step</span>
+                <span className="block text-xs font-semibold text-sun-deep">Find your next step</span>
               </span>
             </Link>
             <Link href="/calendar" className="btn-sun" aria-label="Open Ottawa County Recovery Events Calendar">
@@ -90,6 +110,7 @@ export default function RootLayout({
         <AccessibilityControls />
         <SiteGuideChat />
         <AnalyticsWrapper />
+        <SiteJsonLd />
       </body>
     </html>
   )

@@ -1,6 +1,7 @@
 'use client'
 
 import { FormEvent, useState } from 'react'
+import { SpamGuardFields } from '@/components/spam-guard-fields'
 
 export function EventSubmissionForm() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')
@@ -27,6 +28,7 @@ export function EventSubmissionForm() {
 
   return (
     <form onSubmit={handleSubmit} className="grid gap-5 rounded-[1.5rem] bg-slate-950 p-6 text-white shadow-xl sm:p-10">
+      <SpamGuardFields />
       <div className="grid gap-5 sm:grid-cols-2">
         <label className="grid gap-2 text-sm font-bold" htmlFor="event-name">Your name<input id="event-name" name="name" required className="rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 font-normal text-white outline-none focus:border-teal-300" /></label>
         <label className="grid gap-2 text-sm font-bold" htmlFor="event-email">Your email<input id="event-email" name="email" type="email" required className="rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 font-normal text-white outline-none focus:border-teal-300" /></label>

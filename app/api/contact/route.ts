@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server"
 import { Resend } from "resend"
 import { z } from "zod"
+import { guardFormSubmission, singleLine } from "@/lib/form-security"
 
 const contactSchema = z.object({
   name: z.string().trim().min(1).max(120),
@@ -10,8 +11,10 @@ const contactSchema = z.object({
 
 export async function POST(request: Request) {
   try {
-    const body = await request.json()
-    const result = contactSchema.safeParse(body)
+    const guard = await guardFormSubmission(request, "contact")
+    if (!guard.ok) return guard.response
+
+    const result = contactSchema.safeParse(guard.body)
 
     if (!result.success) {
       return NextResponse.json({ error: "Please complete all fields with valid information." }, { status: 400 })
@@ -22,23 +25,15 @@ export async function POST(request: Request) {
 
     const { error } = await resend.emails.send({
       from: "Ottawa County Resources <onboarding@resend.dev>",
-      to: ["dgardnerjr36@outlook.com"],
+      to: [process.env.CONTACT_TO_EMAIL ?? "dgardnerjr36@outlook.com"],
       replyTo: email,
-      subject: `Recovery Alliance inquiry from ${name}`,
+      subject: `Recovery Alliance inquiry from ${singleLine(name)}`,
       text: `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`,
     })
 
     if (error) {
       console.error("[v0] Resend submission failed:", error)
-      const isDomainVerificationError = error.statusCode === 403
-      return NextResponse.json(
-        {
-          error: isDomainVerificationError
-            ? "Resend is still in testing mode. This form can only send to the Resend account email until a sending domain is verified."
-            : "We could not send your message. Please try again.",
-        },
-        { status: 502 },
-      )
+      return NextResponse.json({ error: "We could not send your message. Please try again." }, { status: 502 })
     }
 
     return NextResponse.json({ success: true })

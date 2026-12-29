@@ -104,7 +104,7 @@ export function LanguageTranslator() {
   }
 
   return (
-    <div className="border-b border-slate-900/5 bg-gradient-to-r from-teal-50 via-white to-orange-50 px-5 py-2 sm:px-8">
+    <div role="region" aria-label="Page translation" className="border-b border-slate-900/5 bg-gradient-to-r from-teal-50 via-white to-orange-50 px-5 py-2 sm:px-8">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-end gap-3">
         <label htmlFor="site-language" className="text-sm font-semibold text-slate-700">Translate this page</label>
         <select
@@ -135,7 +135,7 @@ export function LanguageTranslator() {
           Original
         </button>
         <p role="status" aria-live="polite" className="sr-only">{status}</p>
-        <div id="google-translate-widget" className="sr-only" aria-hidden="true" />
+        <div id="google-translate-widget" className="sr-only" inert />
       </div>
     </div>
   )

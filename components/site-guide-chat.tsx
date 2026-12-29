@@ -101,7 +101,7 @@ export function SiteGuideChat() {
           <p className="px-4 pb-3 text-xs leading-5 text-slate-600">Messages go to an AI provider and may be retained. Avoid sharing names or sensitive details. For life-threatening emergencies call 911. The guide may be wrong; confirm details with providers.</p>
         </section>
       )}
-      <button ref={triggerRef} type="button" aria-expanded={open} aria-controls={open ? 'site-guide-panel' : undefined} aria-label={open ? 'Close site guide' : 'Open site guide'} onClick={() => setOpen((value) => !value)} className="inline-flex min-h-12 min-w-12 items-center justify-center gap-2 rounded-full border-2 border-white bg-teal-800 px-3 py-3 font-bold text-white shadow-xl focus-visible:outline-offset-4 sm:px-5">
+      <button ref={triggerRef} type="button" aria-expanded={open} aria-controls={open ? 'site-guide-panel' : undefined} aria-label={open ? 'Close guide' : 'Ask the site guide'} onClick={() => setOpen((value) => !value)} className="inline-flex min-h-12 min-w-12 items-center justify-center gap-2 rounded-full border-2 border-white bg-teal-800 px-3 py-3 font-bold text-white shadow-xl focus-visible:outline-offset-4 sm:px-5">
         {open ? <X aria-hidden="true" size={18} /> : <MessageCircle aria-hidden="true" size={18} />}
         <span className="hidden sm:inline">{open ? 'Close guide' : 'Ask the site guide'}</span>
       </button>
